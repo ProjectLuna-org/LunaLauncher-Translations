@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import { showTranslations } from './translation-view.js';
+import { showTranslations } from './translation-view.js?v=2';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
