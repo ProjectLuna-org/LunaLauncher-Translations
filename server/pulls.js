@@ -102,9 +102,14 @@ export async function pullTranslations(number, token, file) {
   if (!revision(start)) throw new Error('Missing PR merge base');
   const snapshots = new Map();
   const read = (name, sha) => {
-    const path = `${repository}/contents/${encodeURI(name)}?ref=${sha}`;
-    if (!snapshots.has(path)) snapshots.set(path, github(token, path, { raw: true, missing: true }));
-    return snapshots.get(path);
+    const path = encodeURI(name);
+    const key = sha + '/' + path;
+    if (!snapshots.has(key)) {
+      snapshots.set(key, token
+        ? github(token, `${repository}/contents/${path}?ref=${sha}`, { raw: true, missing: true })
+        : readPublicSnapshot(key));
+    }
+    return snapshots.get(key);
   };
   const oldPath = change.previousName ?? file;
   if (catalogType(oldPath) !== type) throw new InputError('这个文件的格式有变更，请查看文件差异。', 422);
@@ -124,6 +129,13 @@ export async function pullTranslations(number, token, file) {
   } catch {
     throw new InputError('此文件无法解析为词条，请查看文件差异。', 422);
   }
+}
+
+async function readPublicSnapshot(path) {
+  const response = await fetch(`https://raw.githubusercontent.com/${upstream}/${path}`, { redirect: 'manual' });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('GitHub snapshot unavailable');
+  return response.text();
 }
 
 export async function submitComment(session, number, payload) {

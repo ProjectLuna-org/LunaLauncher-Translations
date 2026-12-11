@@ -3,6 +3,8 @@
 /neo/*
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
+/pulls/*
+  Cache-Control: no-cache
 /*.class
   Cache-Control: public, max-age=31536000, immutable
 /*

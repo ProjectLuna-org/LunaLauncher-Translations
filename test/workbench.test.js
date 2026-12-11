@@ -162,7 +162,7 @@ test('PRs and discussion are public, and review checks current write access and 
   let mergeCount = 0;
   const credentials = [];
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    credentials.push(init.headers.Authorization);
+    credentials.push(init.headers?.Authorization);
     const { pathname } = new URL(url);
     if (pathname === '/login/oauth/access_token') return Response.json({ access_token: 'reviewer-token', scope: 'public_repo' });
     if (pathname === '/user') return Response.json({ id: 42, login: 'reviewer' });
@@ -194,6 +194,12 @@ test('PRs and discussion are public, and review checks current write access and 
     }
     if (pathname === upstream + '/contents/classic/zh.ts') {
       const ref = new URL(url).searchParams.get('ref');
+      assert.ok([base, commit].includes(ref));
+      return new Response(`<TS><context><name>APIPage</name><message><source>Mirrors &amp; API</source><translation>${ref === base ? '' : '镜像和 API'}</translation></message></context></TS>`);
+    }
+    if (new URL(url).hostname === 'raw.githubusercontent.com') {
+      assert.equal(init.headers, undefined);
+      const ref = pathname.split('/')[3];
       assert.ok([base, commit].includes(ref));
       return new Response(`<TS><context><name>APIPage</name><message><source>Mirrors &amp; API</source><translation>${ref === base ? '' : '镜像和 API'}</translation></message></context></TS>`);
     }
