@@ -50,13 +50,13 @@ export async function recordSubmission(db, session, submission, pr, draftRevisio
   if (!db) return;
   const { project, locale, edits } = submission;
   const markers = JSON.stringify(await hashKeys(edits));
-  const batch = [db.prepare(`INSERT OR IGNORE INTO submissions(pr,user_id,project,locale,markers,keys_json)
-      VALUES(?,?,?,?,?,?)`).bind(pr.number, session.user.id, project, locale, markers,
-      JSON.stringify(edits.map(edit => JSON.stringify(edit.key))))];
+  const batch = [db.prepare(`INSERT OR IGNORE INTO submissions(pr,user_id,project,locale,markers,keys_json,submitted_edits)
+      VALUES(?,?,?,?,?,?,?)`).bind(pr.number, session.user.id, project, locale, markers,
+      JSON.stringify(edits.map(edit => JSON.stringify(edit.key))), JSON.stringify(edits))];
   if (typeof draftRevision === 'string' && tokenID.test(draftRevision)) {
     batch.push(db.prepare(`UPDATE drafts SET revision=?, edits='[]', markers='[]'
-      WHERE user_id=? AND project=? AND locale=? AND revision=?`)
-      .bind(crypto.randomUUID().replaceAll('-', ''), session.user.id, project, locale, draftRevision));
+      WHERE user_id=? AND project=? AND locale=? AND revision=? AND edits=?`)
+      .bind(crypto.randomUUID().replaceAll('-', ''), session.user.id, project, locale, draftRevision, JSON.stringify(edits)));
   }
   await db.batch(batch);
 }

@@ -9,6 +9,7 @@ test('D1 drafts, public markers, submitted PR and authoritative merged translati
   const database = new DatabaseSync(':memory:');
   t.after(() => database.close());
   database.exec(readFileSync(new URL('../migrations/0001_drafts.sql', import.meta.url), 'utf8'));
+  database.exec(readFileSync(new URL('../migrations/0002_submission_snapshot.sql', import.meta.url), 'utf8'));
   const db = {
     prepare(sql) {
       const statement = database.prepare(sql);
@@ -46,6 +47,7 @@ test('D1 drafts, public markers, submitted PR and authoritative merged translati
     return Response.json({ system: { welcome: '合并后的实际译文' } });
   });
   await recordSubmission(db, { user: author }, draft, { number: 5 }, revision);
+  assert.deepEqual(JSON.parse(database.prepare('SELECT submitted_edits FROM submissions WHERE pr=5').get().submitted_edits), [edit]);
   assert.deepEqual((await loadDrafts(db, author)).drafts[0].edits, []);
   await assert.rejects(storeDraft(db, author, { ...draft, revision }), { status: 409 });
   const opened = await activity();

@@ -68,7 +68,8 @@ export function draftCloud(request, post, onChange) {
         }
       }
       for (const [key, bucket] of Object.entries(fromGuest)) {
-        if (!drafts[key] && Object.keys(bucket.edits).length) {
+        // Any cloud row, including an emptied one, means this account already managed this bucket.
+        if (!drafts[key] && !revisions[key] && Object.keys(bucket.edits).length) {
           drafts[key] = { ...bucket, unsynced: true };
         }
       }
