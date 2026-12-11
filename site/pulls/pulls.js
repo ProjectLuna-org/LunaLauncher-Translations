@@ -115,17 +115,19 @@ function renderReview() {
   const visible = Boolean(canReview && prInfo?.state === 'open' && !prInfo.draft);
   $('review-box').hidden = !visible;
   if (!visible) return;
-  const ownPull = account?.login && account.login === prInfo.author;
-  $('review-body').disabled = $('approve').disabled = $('reject').disabled = Boolean(ownPull || !revisions || submitting);
-  $('review-hint').replaceChildren(ownPull ? '你是这个 PR 的作者，审核需由其他维护者提交。'
-    : revisions ? '审核将关联你查看的提交版本。'
-      : link('先查看文件变更', `?pr=${number}&tab=files`));
+  const ownPull = account?.id === prInfo.authorID;
+  $('review-body').hidden = $('review-body').labels[0].hidden = $('approve').hidden = $('reject').hidden = ownPull;
+  $('merge').hidden = !ownPull;
+  $('review-body').disabled = $('approve').disabled = $('reject').disabled = $('merge').disabled = !revisions || submitting;
+  $('review-hint').replaceChildren(!revisions ? link('先查看文件变更', `?pr=${number}&tab=files`)
+    : ownPull ? '你可以按 GitHub 的分支规则合并这个 PR。' : '审核将关联你查看的提交版本。');
 }
 
 async function loadDetail() {
   const version = ++sequence;
   const content = $('content');
   revisions = null;
+  $('refresh').disabled = true;
   renderReview();
   content.replaceChildren(el('p', '正在加载…', 'empty'));
   notice('');
@@ -160,6 +162,8 @@ async function loadDetail() {
     renderReview();
   } catch (error) {
     if (version === sequence) content.replaceChildren(el('p', error.message, 'error'));
+  } finally {
+    if (version === sequence) $('refresh').disabled = false;
   }
 }
 
@@ -187,7 +191,8 @@ if (number) {
   $('files').href = '?pr=' + number + '&tab=files';
   $(tab).setAttribute('aria-current', 'page');
   $('refresh').addEventListener('click', loadDetail);
-  for (const [id, event, title] of [['approve', 'APPROVE', '批准 PR'], ['reject', 'REQUEST_CHANGES', '请求修改']]) {
+  for (const [id, event, title] of [['approve', 'APPROVE', '批准 PR'],
+    ['reject', 'REQUEST_CHANGES', '请求修改'], ['merge', 'MERGE', '合并 PR']]) {
     $(id).addEventListener('click', () => {
       if (event === 'REQUEST_CHANGES' && !$('review-body').value.trim()) {
         notice('请填写请求修改的原因。');
@@ -196,6 +201,9 @@ if (number) {
       }
       reviewEvent = event;
       $('confirm-title').textContent = `${title} #${number}`;
+      $('confirm-description').textContent = event === 'MERGE'
+        ? `将通过 GitHub 把这个 PR 合并到 ${prInfo.baseBranch}。` : '审核会以当前 GitHub 账户的身份发布到这个 PR。';
+      $('confirm-action').textContent = event === 'MERGE' ? '确认合并' : '发布审核';
       $('confirm-review').returnValue = 'cancel';
       $('confirm-review').showModal();
     });
@@ -205,10 +213,21 @@ if (number) {
     submitting = true;
     renderReview();
     try {
-      await api(endpoint + '/review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...revisions, event: reviewEvent, body: $('review-body').value }) });
-      $('review-body').value = '';
-      notice('已发布审核。可在「讨论」中查看。');
+      const merging = reviewEvent === 'MERGE';
+      const payload = merging ? revisions : { ...revisions, event: reviewEvent, body: $('review-body').value };
+      await api(endpoint + (merging ? '/merge' : '/review'), { method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (merging) {
+        await loadDetail();
+        if (prInfo.state === 'open') {
+          prInfo.state = 'merged';
+          $('metadata').firstChild.replaceWith(badge('merged'));
+        }
+        notice('PR 已合并。');
+      } else {
+        $('review-body').value = '';
+        notice('已发布审核。可在「讨论」中查看。');
+      }
     } catch (error) { notice(error.message); }
     finally { submitting = false; renderReview(); }
   });

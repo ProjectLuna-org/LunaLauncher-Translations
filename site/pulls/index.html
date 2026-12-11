@@ -50,6 +50,7 @@
         <div class="pull-toolbar">
           <button id="reject">请求修改</button>
           <button id="approve" class="primary">批准</button>
+          <button id="merge" class="primary" hidden>合并 PR</button>
         </div>
       </section>
     </section>
@@ -57,8 +58,8 @@
   <dialog id="confirm-review">
     <form method="dialog">
       <h2 id="confirm-title"></h2>
-      <p>审核会以当前 GitHub 账户的身份发布到这个 PR。</p>
-      <div class="dialog-actions"><button value="cancel">返回</button><button value="confirm" class="primary">发布审核</button></div>
+      <p id="confirm-description"></p>
+      <div class="dialog-actions"><button value="cancel">返回</button><button id="confirm-action" value="confirm" class="primary">确认</button></div>
     </form>
   </dialog>
 </body>

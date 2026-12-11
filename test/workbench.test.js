@@ -158,13 +158,14 @@ test('PRs and discussion are public, and review checks current write access and 
     changed_files: 1 };
   let canPush = true;
   let reviewCount = 0;
+  let mergeCount = 0;
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     const { pathname } = new URL(url);
     if (pathname === '/login/oauth/access_token') return Response.json({ access_token: 'reviewer-token', scope: 'public_repo' });
     if (pathname === '/user') return Response.json({ id: 42, login: 'reviewer' });
     if (pathname === upstream) {
       assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
-      return Response.json({ permissions: { push: canPush } });
+      return Response.json({ permissions: { push: canPush }, allow_squash_merge: true });
     }
     if (pathname === upstream + '/pulls') {
       assert.equal(init.headers.Authorization, undefined);
@@ -183,6 +184,13 @@ test('PRs and discussion are public, and review checks current write access and 
       assert.deepEqual(JSON.parse(init.body), { event: 'APPROVE', body: '', commit_id: commit });
       reviewCount++;
       return Response.json({ state: 'APPROVED' });
+    }
+    if (pathname === upstream + '/pulls/4/merge') {
+      assert.equal(init.method, 'PUT');
+      assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
+      assert.deepEqual(JSON.parse(init.body), { sha: commit, merge_method: 'squash' });
+      mergeCount++;
+      return Response.json({ merged: true, sha: base });
     }
     assert.fail('Unexpected GitHub request ' + pathname);
   });
@@ -215,4 +223,16 @@ test('PRs and discussion are public, and review checks current write access and 
   assert.equal(reviewCount, 0);
   assert.equal((await (await submit()).json()).state, 'APPROVED');
   assert.equal(reviewCount, 1);
+  const merge = (options = {}, payload = { head: commit, base }) => invoke('/api/pulls/4/merge',
+    { cookies: cookie, origin: site, body: payload, ...options });
+  assert.equal((await merge()).status, 403);
+  pr.user.id = 42;
+  canPush = false;
+  assert.equal((await merge()).status, 403);
+  canPush = true;
+  assert.equal((await merge({ origin: 'https://elsewhere.example' })).status, 403);
+  assert.equal((await merge({}, { head: commit, base: commit })).status, 409);
+  assert.equal(mergeCount, 0);
+  assert.equal((await (await merge()).json()).merged, true);
+  assert.equal(mergeCount, 1);
 });

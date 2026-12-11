@@ -2,24 +2,25 @@
 import { InputError, parseSubmission } from '../../server/catalog.js';
 import { github, submitTranslation } from '../../server/github.js';
 import { callback, clearSession, configured, login, readSession } from '../../server/oauth.js';
-import { conversation, listPulls, pullDetails, pullFiles, reviewerAccess, submitReview } from '../../server/pulls.js';
+import { conversation, listPulls, mergeOwnPull, pullDetails, pullFiles, reviewerAccess, submitReview } from '../../server/pulls.js';
 
 function json(value, status = 200, additional = {}) {
   return Response.json(value, { status, headers: { 'Cache-Control': 'no-store', ...additional } });
 }
 
 async function pullRequestRoute(request, env, url) {
-  const match = /^\/api\/pulls\/([1-9][0-9]{0,8})(?:\/(conversation|files|review))?$/.exec(url.pathname);
+  const match = /^\/api\/pulls\/([1-9][0-9]{0,8})(?:\/(conversation|files|review|merge))?$/.exec(url.pathname);
   const isList = url.pathname === '/api/pulls';
   const isAccess = url.pathname === '/api/pulls/access';
   if (!match && !isList && !isAccess) return json({ error: '页面不存在。' }, 404);
   const number = Number(match?.[1]);
   const section = match?.[2];
   const review = section === 'review';
+  const write = review || section === 'merge';
   try {
-    if (review || isAccess) {
-      if (request.method !== (review ? 'POST' : 'GET')) return json({ error: '请求方式无效。' }, 405);
-      if (url.origin !== env.SITE_ORIGIN || (review && request.headers.get('Origin') !== url.origin)) {
+    if (write || isAccess) {
+      if (request.method !== (write ? 'POST' : 'GET')) return json({ error: '请求方式无效。' }, 405);
+      if (url.origin !== env.SITE_ORIGIN || (write && request.headers.get('Origin') !== url.origin)) {
         return json({ error: '当前页面来源无法提交请求。' }, 403);
       }
       const session = await readSession(env, request);
@@ -29,18 +30,36 @@ async function pullRequestRoute(request, env, url) {
         return json({ error: '请求格式无效。' }, 415);
       }
       let payload;
-      try { payload = await request.json(); }
+      try {
+        const stream = request.body?.getReader();
+        const decoder = new TextDecoder();
+        let length = 0;
+        let text = '';
+        for (;;) {
+          const { value, done } = await stream.read();
+          if (done) break;
+          length += value.byteLength;
+          if (length > 65536) {
+            await stream.cancel();
+            return json({ error: '提交的内容太长。' }, 413);
+          }
+          text += decoder.decode(value, { stream: true });
+        }
+        payload = JSON.parse(text + decoder.decode());
+      }
       catch { return json({ error: '无法读取审核内容。' }, 400); }
-      const result = await submitReview(session, number, payload);
-      const conversationURL = new URL(`/api/pulls/${number}/conversation`, url.origin);
-      try { await globalThis.caches?.default?.delete(conversationURL.href); } catch {}
+      const result = await (review ? submitReview : mergeOwnPull)(session, number, payload);
+      const paths = [`/api/pulls/${number}/conversation`];
+      if (!review) paths.push(`/api/pulls/${number}`, '/api/pulls?state=open&page=1', '/api/pulls?state=closed&page=1', '/api/pulls?state=all&page=1');
+      await Promise.allSettled(paths.map(path => globalThis.caches?.default?.delete(new URL(path, url.origin).href)));
       return json(result);
     }
     if (request.method !== 'GET') return json({ error: '请求方式无效。' }, 405);
     // Only public GitHub data is cached, with a short lifetime for recent discussions.
     const cacheURL = new URL(url.pathname, url.origin);
-    if (isList) for (const key of ['state', 'page']) {
-      if (url.searchParams.has(key)) cacheURL.searchParams.set(key, url.searchParams.get(key));
+    if (isList) {
+      cacheURL.searchParams.set('state', url.searchParams.get('state') ?? 'open');
+      cacheURL.searchParams.set('page', String(Number(url.searchParams.get('page') ?? '1')));
     }
     const cache = globalThis.caches?.default;
     const cached = await cache?.match(cacheURL.href);
