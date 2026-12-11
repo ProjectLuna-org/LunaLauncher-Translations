@@ -15,6 +15,8 @@ Luna Launcher 的 Classic UI 和 NeoUI 翻译资源。翻译通过 GitHub pull r
 
 Classic 的模板来自主项目，新增或修改源字符串时先从主项目更新模板，再用 `scripts/merge-classic.py TEMPLATE LOCALE --language LOCALE_CODE` 将现有译文合并到新模板。NeoUI 的英文 JSON 用作已有键的占位符校验基准，简体中文独有的键也保留在资源中。同步来源和许可见 [NOTICE.md](NOTICE.md)。
 
+Luna 独有组件直接使用同一套资源，例如 Classic 的 YukariConnect、Terracotta、authlib-injector 和统一通行证都在 `classic/zh.ts`。迁移旧中文 PO 时，在合并命令里传入 `--po PO_FILE` 及使用 `lupdate -locations absolute` 提取的 `--po-locations QT_TEMPLATE`，可以按源码位置匹配重复原文。PO 导入需要 Python 的 `polib`。
+
 ## 同步 Prism 翻译
 
 [Sync Prism translations](https://github.com/ProjectLuna-org/LunaLauncher-Translations/actions/workflows/sync-prism.yml) 每天约北京时间 02:23 运行，也支持从 `main` 手动触发。它读取 [PrismLauncher/Translations](https://github.com/PrismLauncher/Translations) 的 `master`，按上下文、源文本、消歧义注释和复数标记匹配 Classic 词条，补齐空白条目，并更新仍与上次上游版本一致的译文。上游版本记录在 [classic/prism-revision.txt](classic/prism-revision.txt)。
