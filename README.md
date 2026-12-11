@@ -41,6 +41,6 @@ Cloudflare Pages 使用 Direct Upload，项目生产分支为 `main`。从仓库
 
 在 Cloudflare Pages 绑定 `i18n.sirrus.cc`，并在 `sirrus.cc` 的 DNS 中把 `i18n` 的 CNAME 指向 `luna-launcher-translations.pages.dev`。在 GitHub OAuth App 设置中将 Authorization callback URL 设为 `https://i18n.sirrus.cc/api/auth/callback`。
 
-`wrangler.toml` 中的 `SITE_ORIGIN` 指定生产域名。通过 Pages 生产环境的变量或 secret 设置 `GITHUB_CLIENT_ID`，通过 secret 设置 `GITHUB_CLIENT_SECRET` 和 `SESSION_KEY`。会话密钥可用 `node -p "require('node:crypto').randomBytes(32).toString('hex')"` 生成。四项都配置后站点会开放登录。OAuth token 由 Pages Functions 使用，存放在服务器密钥加密的 HttpOnly 会话 cookie 中。
+`wrangler.toml` 中的 `SITE_ORIGIN` 和 `GITHUB_CLIENT_ID` 指定生产域名和 OAuth 应用。通过 Pages 生产环境的 secret 设置 `GITHUB_CLIENT_SECRET` 和 `SESSION_KEY`。会话密钥可用 `node -p "require('node:crypto').randomBytes(32).toString('hex')"` 生成。四项都配置后站点会开放登录。OAuth token 由 Pages Functions 使用，存放在服务器密钥加密的 HttpOnly 会话 cookie 中。
 
 本地开发可复制 `.dev.vars.example` 到 `.dev.vars` 后运行 `npm run dev`。构建 `dist/` 后可以浏览和编辑草稿。若需测试真实登录，使用回调指向本地开发源的独立 OAuth App。启动器仍需接入新的语言包地址。

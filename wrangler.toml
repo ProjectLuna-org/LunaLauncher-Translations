@@ -4,3 +4,4 @@ compatibility_date = "2026-12-01"
 
 [vars]
 SITE_ORIGIN = "https://i18n.sirrus.cc"
+GITHUB_CLIENT_ID = "Ov23liEKlFVBnz8pctAt"
