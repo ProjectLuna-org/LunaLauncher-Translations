@@ -1,0 +1,77 @@
+name: Sync Prism translations
+
+on:
+  schedule:
+    - cron: '23 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prism-translation-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    env:
+      SYNC_BRANCH: automation/prism-translations
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: PrismLauncher/Translations
+          ref: master
+          path: prism-source
+          persist-credentials: false
+
+      - name: Merge Prism translations
+        shell: bash
+        run: |
+          previous=$(cat classic/prism-revision.txt)
+          revision=$(git -C prism-source rev-parse HEAD)
+          if [[ ! "$previous" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid Prism baseline in classic/prism-revision.txt"
+            exit 1
+          fi
+          baseline=prism-source
+          if [[ "$previous" != "$revision" ]]; then
+            baseline=$(mktemp -d)
+            git -C prism-source fetch --no-tags --depth=1 origin "$previous"
+            git -C prism-source archive "$previous" | tar -x -C "$baseline"
+          fi
+          python3 scripts/sync-prism.py prism-source "$baseline" "$revision"
+          git add -- classic
+          if ! git diff --cached --quiet; then
+            echo "changes=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install Qt Linguist tools
+        if: env.changes == 'true'
+        run: sudo apt-get update && sudo apt-get install -y qt6-l10n-tools
+
+      - name: Validate and build the synchronized packs
+        if: env.changes == 'true'
+        run: python3 scripts/build.py --lrelease /usr/lib/qt6/bin/lrelease
+
+      - name: Update the review branch
+        if: env.changes == 'true'
+        shell: bash
+        run: |
+          ref="refs/heads/$SYNC_BRANCH"
+          remote_ref=$(git ls-remote --heads origin "$ref")
+          remote_sha=""
+          if [[ -n "$remote_ref" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            remote_sha=$(git rev-parse FETCH_HEAD)
+          fi
+          if [[ -z "$remote_sha" ]] || [[ "$(git rev-parse "$remote_sha^{tree}")" != "$(git write-tree)" ]]; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Sync Prism Classic translations" -m "Upstream: PrismLauncher/Translations@$(cat classic/prism-revision.txt)"
+            git push "--force-with-lease=$ref:$remote_sha" origin "HEAD:$ref"
+          fi
+          printf '[Review the Prism translation sync](%s/%s/compare/main...%s?expand=1)\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$SYNC_BRANCH" >> "$GITHUB_STEP_SUMMARY"

@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 QT_ARGS = re.compile(r"%L?(?:[1-9]\d*|n)")
+QT_LOCALE = re.compile(r"[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*")
 VUE_ARGS = re.compile(r"\{(?:[A-Za-z_][\w-]*|\d+)\}")
 
 
@@ -103,7 +104,7 @@ def main():
     for path in sorted((ROOT / "classic").glob("*.ts")):
         if path.stem == "template":
             continue
-        if not re.fullmatch(r"[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*", path.stem):
+        if not QT_LOCALE.fullmatch(path.stem):
             errors.append(f"Invalid Qt locale: {path.name}")
             continue
         classic_files[path] = qt_stats(path, template, errors)
