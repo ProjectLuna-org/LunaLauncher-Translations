@@ -5,3 +5,7 @@
   Access-Control-Allow-Origin: *
 /*.class
   Cache-Control: public, max-age=31536000, immutable
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

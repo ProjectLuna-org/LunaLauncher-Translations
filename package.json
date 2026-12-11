@@ -1,0 +1,27 @@
+{
+  "name": "luna-launcher-translations",
+  "version": "1.0.0",
+  "description": "Luna Launcher 的 Classic UI 和 NeoUI 翻译资源。翻译通过 GitHub pull request 审阅，合并后由 GitHub Actions 构建语言包。",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy dist",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProjectLuna-org/LunaLauncher-Translations.git"
+  },
+  "license": "MPL-2.0",
+  "bugs": {
+    "url": "https://github.com/ProjectLuna-org/LunaLauncher-Translations/issues"
+  },
+  "homepage": "https://github.com/ProjectLuna-org/LunaLauncher-Translations#readme",
+  "dependencies": {
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  },
+  "type": "module",
+  "private": true
+}

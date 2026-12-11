@@ -1,0 +1,6 @@
+name = "luna-launcher-translations"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_ORIGIN = "https://i18n.sirrus.cc"
