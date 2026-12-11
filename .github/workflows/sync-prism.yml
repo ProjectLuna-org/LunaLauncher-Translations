@@ -2,7 +2,7 @@ name: Sync Prism translations
 
 on:
   schedule:
-    - cron: '23 18 * * *'
+    - cron: '23 2 1 * *' # 10:23 Beijing time on the first of each month
   workflow_dispatch:
 
 permissions:
