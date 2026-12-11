@@ -25,31 +25,31 @@
         </message>
         <message>
             <source>Download &amp;Mirrors</source>
-            <translation type="unfinished" />
+            <translation>下载镜像(&amp;M)</translation>
         </message>
         <message>
             <source>Mirror &amp;Source</source>
-            <translation type="unfinished" />
+            <translation>镜像来源(&amp;S)</translation>
         </message>
         <message>
             <source>Download &amp;Backend</source>
-            <translation type="unfinished" />
+            <translation>下载后端(&amp;B)</translation>
         </message>
         <message>
             <source>Select a download mirror source and download backend. Custom mirror mode allows individual URL configuration below.</source>
-            <translation type="unfinished" />
+            <translation>选择下载镜像来源和下载后端。使用自定义镜像时，可在下方分别配置各项地址。</translation>
         </message>
         <message>
             <source>Open Mirror Configuration Directory</source>
-            <translation type="unfinished" />
+            <translation>打开镜像配置目录</translation>
         </message>
         <message>
             <source>Advanced JavaScript Mirror Management…</source>
-            <translation type="unfinished" />
+            <translation>高级 JavaScript 镜像管理…</translation>
         </message>
         <message>
             <source>Mod Platform API Mirrors</source>
-            <translation type="unfinished" />
+            <translation>模组平台 API 镜像</translation>
         </message>
         <message>
             <source>Modrinth API</source>
@@ -61,7 +61,7 @@
         </message>
         <message>
             <source>Modrinth Custom API URL</source>
-            <translation type="unfinished" />
+            <translation>Modrinth 自定义 API 地址</translation>
         </message>
         <message>
             <source>https://api.modrinth.com/v2</source>
@@ -69,7 +69,7 @@
         </message>
         <message>
             <source>CurseForge Custom API URL</source>
-            <translation type="unfinished" />
+            <translation>CurseForge 自定义 API 地址</translation>
         </message>
         <message>
             <source>https://api.curseforge.com/v1</source>
@@ -77,11 +77,11 @@
         </message>
         <message>
             <source>Modrinth CDN Prefix</source>
-            <translation type="unfinished" />
+            <translation>Modrinth CDN 前缀</translation>
         </message>
         <message>
             <source>Optional. Replaces https://cdn.modrinth.com/ when downloading mod files, for example when a blocked CurseForge mod is downloaded from Modrinth instead. Leave empty to use the official CDN.</source>
-            <translation type="unfinished" />
+            <translation>可选。下载模组文件时替换 https://cdn.modrinth.com/，例如改从 Modrinth 下载受限的 CurseForge 模组。留空则使用官方 CDN。</translation>
         </message>
         <message>
             <source>https://cdn.modrinth.com/</source>
@@ -89,7 +89,7 @@
         </message>
         <message>
             <source>Base URL that replaces https://cdn.modrinth.com/ in file download links.</source>
-            <translation type="unfinished" />
+            <translation>用于替换文件下载链接中 https://cdn.modrinth.com/ 的基础地址。</translation>
         </message>
         <message>
             <source>Meta&amp;data Server</source>
@@ -109,27 +109,27 @@
         </message>
         <message>
             <source>Libraries Server</source>
-            <translation type="unfinished" />
+            <translation>库文件服务器</translation>
         </message>
         <message>
             <source>You can set this to another server if you have problems with downloading libraries.</source>
-            <translation type="unfinished" />
+            <translation>如果下载库文件时遇到问题，可以改用其他服务器。</translation>
         </message>
         <message>
             <source>FML Libraries Server</source>
-            <translation type="unfinished" />
+            <translation>FML 库文件服务器</translation>
         </message>
         <message>
             <source>You can set this to another server if you have problems with downloading FML libraries (legacy Forge only).</source>
-            <translation type="unfinished" />
+            <translation>如果下载 FML 库文件时遇到问题，可以改用其他服务器（仅适用于旧版 Forge）。</translation>
         </message>
         <message>
             <source>Mojang Downloads Mirror</source>
-            <translation type="unfinished" />
+            <translation>Mojang 下载镜像</translation>
         </message>
         <message>
             <source>For custom mirrors: URL to replace Mojang's download URLs in version JSON (e.g., client JAR, asset index). This replaces launcher.mojang.com and piston-data.mojang.com URLs.</source>
-            <translation type="unfinished" />
+            <translation>仅用于自定义镜像。替换版本 JSON 中 Mojang 下载地址（如客户端 JAR、资源索引）的基础地址。它会替换 launcher.mojang.com 和 piston-data.mojang.com 的地址。</translation>
         </message>
         <message>
             <source>User Agent</source>
@@ -173,11 +173,11 @@
         </message>
         <message>
             <source>Restricted file download pages:</source>
-            <translation type="unfinished" />
+            <translation>受限文件下载页面：</translation>
         </message>
         <message>
             <source>The embedded browser and external tool import files only after the launcher verifies them.</source>
-            <translation type="unfinished" />
+            <translation>通过内置浏览器或外部工具下载的文件，须经启动器验证后才会导入。</translation>
         </message>
         <message>
             <source>&amp;Technic</source>
@@ -189,7 +189,7 @@
         </message>
         <message>
             <source>Official</source>
-            <translation type="unfinished" />
+            <translation>官方</translation>
         </message>
         <message>
             <source>BMCLAPI</source>
@@ -197,7 +197,7 @@
         </message>
         <message>
             <source>Custom</source>
-            <translation type="unfinished" />
+            <translation>自定义</translation>
         </message>
         <message>
             <source>FastMinecraftMirror</source>
@@ -205,7 +205,7 @@
         </message>
         <message>
             <source>HKMC Mirror (Main)</source>
-            <translation type="unfinished" />
+            <translation>HKMC 镜像（主站）</translation>
         </message>
         <message>
             <source>MCIM</source>
@@ -213,27 +213,27 @@
         </message>
         <message>
             <source>Embedded browser</source>
-            <translation type="unfinished" />
+            <translation>内置浏览器</translation>
         </message>
         <message>
             <source>System browser</source>
-            <translation type="unfinished" />
+            <translation>系统浏览器</translation>
         </message>
         <message>
             <source>External tool</source>
-            <translation type="unfinished" />
+            <translation>外部工具</translation>
         </message>
         <message>
             <source>The embedded CurseForge browser was not built or is unavailable.</source>
-            <translation type="unfinished" />
+            <translation>内置 CurseForge 浏览器未编译或不可用。</translation>
         </message>
         <message>
             <source>Configure and enable the CurseForge external download tool on the Tools settings page.</source>
-            <translation type="unfinished" />
+            <translation>请在「工具」设置页配置并启用 CurseForge 外部下载工具。</translation>
         </message>
         <message>
             <source>Qt (Built-in)</source>
-            <translation type="unfinished" />
+            <translation>Qt（内置）</translation>
         </message>
         <message>
             <source>aria2</source>
@@ -245,43 +245,43 @@
         </message>
         <message>
             <source>PCL.Download library was not built or is unavailable: %1</source>
-            <translation type="unfinished" />
+            <translation>PCL.Download 库未编译或不可用：%1</translation>
         </message>
         <message>
             <source>Mirror configuration</source>
-            <translation type="unfinished" />
+            <translation>镜像配置</translation>
         </message>
         <message>
             <source>The directory was opened, but the tutorial files could not be created. You can find the same documentation in the install directory's resource/jsapi folder.</source>
-            <translation type="unfinished" />
+            <translation>已打开目录，但无法创建教程文件。你可以在安装目录的 resource/jsapi 文件夹中找到相同的文档。</translation>
         </message>
         <message>
             <source>Open mirror configuration</source>
-            <translation type="unfinished" />
+            <translation>打开镜像配置</translation>
         </message>
         <message>
             <source>Could not open the mirror configuration directory.</source>
-            <translation type="unfinished" />
+            <translation>无法打开镜像配置目录。</translation>
         </message>
         <message>
             <source>Advanced JavaScript Mirror Management</source>
-            <translation type="unfinished" />
+            <translation>高级 JavaScript 镜像管理</translation>
         </message>
         <message>
             <source>Combine multiple mirrors by resource category. A user rule that handles a category takes precedence over the matching basic mirror rule; failed downloads continue through the remaining candidates and then the official URL.</source>
-            <translation type="unfinished" />
+            <translation>按资源类别组合多个镜像。某个类别有用户规则时，优先使用用户规则。下载失败后，依次尝试其余候选地址，最后尝试官方地址。</translation>
         </message>
         <message>
             <source>Launcher</source>
-            <translation type="unfinished" />
+            <translation>启动器</translation>
         </message>
         <message>
             <source>Libraries</source>
-            <translation type="unfinished" />
+            <translation>库文件</translation>
         </message>
         <message>
             <source>Assets</source>
-            <translation type="unfinished" />
+            <translation>资源文件</translation>
         </message>
         <message>
             <source>Java</source>
@@ -309,15 +309,15 @@
         </message>
         <message>
             <source>Order</source>
-            <translation type="unfinished" />
+            <translation>顺序</translation>
         </message>
         <message>
             <source>Mirror source</source>
-            <translation type="unfinished" />
+            <translation>镜像来源</translation>
         </message>
         <message>
             <source>Move</source>
-            <translation type="unfinished" />
+            <translation>移动</translation>
         </message>
         <message>
             <source>↑</source>
@@ -329,15 +329,15 @@
         </message>
         <message>
             <source>BMCLAPI (auto)</source>
-            <translation type="unfinished" />
+            <translation>BMCLAPI（自动）</translation>
         </message>
         <message>
             <source>FastMinecraftMirror (auto)</source>
-            <translation type="unfinished" />
+            <translation>FastMinecraftMirror（自动）</translation>
         </message>
         <message>
             <source>HKMC Mirror (auto)</source>
-            <translation type="unfinished" />
+            <translation>HKMC 镜像（自动）</translation>
         </message>
         <message>
             <source>Services</source>
@@ -1465,119 +1465,119 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         <name>Aria2Page</name>
         <message>
             <source>Download Backend</source>
-            <translation type="unfinished" />
+            <translation>下载后端</translation>
         </message>
         <message>
             <source>Use aria2 for direct file downloads</source>
-            <translation type="unfinished" />
+            <translation>使用 aria2 直接下载文件</translation>
         </message>
         <message>
             <source>Automatically download aria2 when it is missing</source>
-            <translation type="unfinished" />
+            <translation>缺少 aria2 时自动下载</translation>
         </message>
         <message>
             <source>Fall back to the built-in downloader when aria2 is unavailable</source>
-            <translation type="unfinished" />
+            <translation>aria2 不可用时改用内置下载器</translation>
         </message>
         <message>
             <source>Browse...</source>
-            <translation type="unfinished" />
+            <translation>浏览…</translation>
         </message>
         <message>
             <source>Detect</source>
-            <translation type="unfinished" />
+            <translation>检测</translation>
         </message>
         <message>
             <source>Auto Setup</source>
-            <translation type="unfinished" />
+            <translation>自动配置</translation>
         </message>
         <message>
             <source>Download</source>
-            <translation type="unfinished" />
+            <translation>下载</translation>
         </message>
         <message>
             <source>Remove Downloaded</source>
-            <translation type="unfinished" />
+            <translation>删除已下载的版本</translation>
         </message>
         <message>
             <source>aria2c path:</source>
-            <translation type="unfinished" />
+            <translation>aria2c 路径：</translation>
         </message>
         <message>
             <source>Manage:</source>
-            <translation type="unfinished" />
+            <translation>管理：</translation>
         </message>
         <message>
             <source>System:</source>
-            <translation type="unfinished" />
+            <translation>系统版本：</translation>
         </message>
         <message>
             <source>Downloaded:</source>
-            <translation type="unfinished" />
+            <translation>下载版本：</translation>
         </message>
         <message>
             <source>Using:</source>
-            <translation type="unfinished" />
+            <translation>正在使用：</translation>
         </message>
         <message>
             <source>Transfer Options</source>
-            <translation type="unfinished" />
+            <translation>传输选项</translation>
         </message>
         <message>
             <source>Follow launcher download limits</source>
-            <translation type="unfinished" />
+            <translation>遵循启动器的下载限制</translation>
         </message>
         <message>
             <source>Resume partial aria2 downloads</source>
-            <translation type="unfinished" />
+            <translation>续传未完成的 aria2 下载</translation>
         </message>
         <message>
             <source>Random</source>
-            <translation type="unfinished" />
+            <translation>随机</translation>
         </message>
         <message>
             <source> ms</source>
-            <translation type="unfinished" />
+            <translation> 毫秒</translation>
         </message>
         <message>
             <source>Max active downloads:</source>
-            <translation type="unfinished" />
+            <translation>最大同时下载数：</translation>
         </message>
         <message>
             <source>Connections per server:</source>
-            <translation type="unfinished" />
+            <translation>每台服务器的连接数：</translation>
         </message>
         <message>
             <source>Split count:</source>
-            <translation type="unfinished" />
+            <translation>分段数：</translation>
         </message>
         <message>
             <source>Minimum split size:</source>
-            <translation type="unfinished" />
+            <translation>最小分段大小：</translation>
         </message>
         <message>
             <source>File allocation:</source>
-            <translation type="unfinished" />
+            <translation>文件预分配：</translation>
         </message>
         <message>
             <source>RPC port:</source>
-            <translation type="unfinished" />
+            <translation>RPC 端口：</translation>
         </message>
         <message>
             <source>Monitor refresh:</source>
-            <translation type="unfinished" />
+            <translation>监视器刷新间隔：</translation>
         </message>
         <message>
             <source>Proxy</source>
-            <translation type="unfinished" />
+            <translation>代理</translation>
         </message>
         <message>
             <source>Use launcher proxy settings</source>
-            <translation type="unfinished" />
+            <translation>使用启动器的代理设置</translation>
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>无</translation>
         </message>
         <message>
             <source>HTTP</source>
@@ -1589,51 +1589,51 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>aria2 proxy type:</source>
-            <translation type="unfinished" />
+            <translation>aria2 代理类型：</translation>
         </message>
         <message>
             <source>Host:</source>
-            <translation type="unfinished" />
+            <translation>主机：</translation>
         </message>
         <message>
             <source>Port:</source>
-            <translation type="unfinished" />
+            <translation>端口：</translation>
         </message>
         <message>
             <source>User:</source>
-            <translation type="unfinished" />
+            <translation>用户名：</translation>
         </message>
         <message>
             <source>Password:</source>
-            <translation type="unfinished" />
+            <translation>密码：</translation>
         </message>
         <message>
             <source>Advanced</source>
-            <translation type="unfinished" />
+            <translation>高级</translation>
         </message>
         <message>
             <source>--option=value, one argument per line</source>
-            <translation type="unfinished" />
+            <translation>--option=value，每行一个参数</translation>
         </message>
         <message>
             <source>Extra aria2c arguments:</source>
-            <translation type="unfinished" />
+            <translation>附加 aria2c 参数：</translation>
         </message>
         <message>
             <source>Select aria2c</source>
-            <translation type="unfinished" />
+            <translation>选择 aria2c</translation>
         </message>
         <message>
             <source>Not found</source>
-            <translation type="unfinished" />
+            <translation>未找到</translation>
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished" />
+            <translation>不可用</translation>
         </message>
         <message>
             <source>Not installed (%1)</source>
-            <translation type="unfinished" />
+            <translation>未安装（%1）</translation>
         </message>
         <message>
             <source>aria2</source>
@@ -1641,11 +1641,11 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>A usable aria2c executable was found.</source>
-            <translation type="unfinished" />
+            <translation>已找到可用的 aria2c 可执行文件。</translation>
         </message>
         <message>
             <source>aria2 was downloaded successfully.</source>
-            <translation type="unfinished" />
+            <translation>aria2 下载成功。</translation>
         </message>
     </context>
     <context>
@@ -10491,15 +10491,15 @@ Are you sure?</source>
         <name>PclDownloadPage</name>
         <message>
             <source>Download Engine</source>
-            <translation type="unfinished" />
+            <translation>下载引擎</translation>
         </message>
         <message>
             <source>Use PCL.Download for direct file downloads</source>
-            <translation type="unfinished" />
+            <translation>使用 PCL.Download 直接下载文件</translation>
         </message>
         <message>
             <source>Fall back to the built-in downloader when PCL.Download is unavailable</source>
-            <translation type="unfinished" />
+            <translation>PCL.Download 不可用时改用内置下载器</translation>
         </message>
         <message>
             <source>Status:</source>
@@ -10583,7 +10583,7 @@ Are you sure?</source>
         </message>
         <message>
             <source>Not built in (build_pcl_download=false).</source>
-            <translation type="unfinished" />
+            <translation>未编译进启动器（build_pcl_download=false）。</translation>
         </message>
         <message>
             <source>PCL.Download library loaded.</source>
@@ -10591,7 +10591,7 @@ Are you sure?</source>
         </message>
         <message>
             <source>PCL.Download library not found: %1</source>
-            <translation type="unfinished" />
+            <translation>未找到 PCL.Download 库：%1</translation>
         </message>
         <message>
             <source>基础文件：%1
@@ -20186,23 +20186,23 @@ Please set up your account according to %1.</source>
         <name>YukariConnectDownload</name>
         <message>
             <source>Checking YukariConnect version...</source>
-            <translation type="unfinished" />
+            <translation>正在检查 YukariConnect 的版本…</translation>
         </message>
         <message>
             <source>Failed to fetch YukariConnect release info: %1</source>
-            <translation type="unfinished" />
+            <translation>无法获取 YukariConnect 的发布信息：%1</translation>
         </message>
         <message>
             <source>Failed to parse YukariConnect release info: %1</source>
-            <translation type="unfinished" />
+            <translation>无法解析 YukariConnect 的发布信息：%1</translation>
         </message>
         <message>
             <source>Could not find YukariConnect download for current platform</source>
-            <translation type="unfinished" />
+            <translation>未找到适用于当前平台的 YukariConnect 下载项</translation>
         </message>
         <message>
             <source>Downloading YukariConnect (%1)...</source>
-            <translation type="unfinished" />
+            <translation>正在下载 YukariConnect（%1）…</translation>
         </message>
         <message>
             <source>%1 / %2 MB</source>
@@ -20210,11 +20210,11 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Failed to download YukariConnect: %1</source>
-            <translation type="unfinished" />
+            <translation>无法下载 YukariConnect：%1</translation>
         </message>
         <message>
             <source>Failed to open YukariConnect for writing: %1</source>
-            <translation type="unfinished" />
+            <translation>无法打开 YukariConnect 文件进行写入：%1</translation>
         </message>
     </context>
     <context>
