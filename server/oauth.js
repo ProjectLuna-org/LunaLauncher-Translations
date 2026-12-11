@@ -79,10 +79,11 @@ export async function login(env, request) {
   const challenge = base64(await crypto.subtle.digest('SHA-256', bytes.encode(verifier)));
   const project = url.searchParams.get('project');
   const locale = url.searchParams.get('locale');
+  const reviewPR = url.searchParams.get('pr');
   const query = new URLSearchParams();
   if (['classic', 'neo'].includes(project)) query.set('project', project);
   if (locale && /^[a-zA-Z0-9_@-]{1,30}$/.test(locale)) query.set('locale', locale);
-  const returnTo = query.size ? '/?' + query : '/';
+  const returnTo = /^[1-9][0-9]{0,8}$/.test(reviewPR ?? '') ? '/pulls/?pr=' + reviewPR : query.size ? '/?' + query : '/';
   const value = await seal(env, stateCookie, { state, verifier, returnTo, expiry: Date.now() + 600000 });
   const authorize = new URL('https://github.com/login/oauth/authorize');
   authorize.search = new URLSearchParams({
