@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luna Launcher 翻译</title>
   <link rel="stylesheet" href="/workbench.css">
-  <script type="module" src="/workbench.js"></script>
+  <script type="module" src="/workbench.js?v=2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -28,8 +28,10 @@
         <span id="progress-label"></span>
         <span id="missing-label" class="status missing" hidden></span>
       </div>
+      <button id="draft-count" hidden>有草稿</button>
       <button id="review" class="primary" disabled>提交 PR</button>
     </section>
+    <div id="my-pulls" class="my-pulls" hidden></div>
     <p id="notice" class="notice" role="status" hidden></p>
     <div class="workspace">
       <aside class="groups" aria-label="组件">
@@ -47,6 +49,7 @@
             <option value="unfinished">待核对</option>
             <option value="done">已翻译</option>
             <option value="draft">有草稿</option>
+            <option value="pending">待合入</option>
           </select>
         </div>
         <div id="entry-labels" class="entry-labels"><span>原文</span><span>状态</span></div>

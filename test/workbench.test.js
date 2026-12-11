@@ -155,7 +155,9 @@ test('OAuth validates state and PKCE, and submits via the user fork with retry s
 
 test('PRs and discussion are public, and review checks current write access and revisions', async t => {
   const pr = { number: 4, title: 'Translate Classic UI into zh', user: { login: 'author', id: 100 },
-    state: 'open', draft: false, base: { sha: base, ref: 'main' }, head: { sha: commit, label: 'author:translations' },
+    state: 'open', draft: false, base: { sha: base, ref: 'main' },
+    head: { sha: commit, label: 'author:translations', ref: 'translations',
+      repo: { full_name: 'contributor/LunaLauncher-Translations', private: false, default_branch: 'main' } },
     changed_files: 1 };
   let canPush = true;
   let reviewCount = 0;
@@ -196,6 +198,26 @@ test('PRs and discussion are public, and review checks current write access and 
       const ref = new URL(url).searchParams.get('ref');
       assert.ok([base, commit].includes(ref));
       return new Response(`<TS><context><name>APIPage</name><message><source>Mirrors &amp; API</source><translation>${ref === base ? '' : '镜像和 API'}</translation></message></context></TS>`);
+    }
+    if (pathname === fork + '/contents/classic/zh.ts') {
+      assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
+      return new Response('<TS><context><name>APIPage</name><message><source>Mirrors &amp; API</source><translation>镜像和 API</translation></message></context></TS>');
+    }
+    if (pathname === fork + '/git/commits/' + commit) return Response.json({ tree: { sha: 'tree' } });
+    if (pathname === fork + '/git/trees') {
+      const body = JSON.parse(init.body);
+      assert.equal(body.base_tree, 'tree');
+      assert.match(body.tree[0].content, /<translation>镜像与 API<\/translation>/);
+      return Response.json({ sha: 'edited-tree' });
+    }
+    if (pathname === fork + '/git/commits') {
+      assert.deepEqual(JSON.parse(init.body).parents, [commit]);
+      return Response.json({ sha: 'edited-commit' });
+    }
+    if (pathname === fork + '/git/refs/heads/translations') {
+      assert.equal(init.method, 'PATCH');
+      assert.deepEqual(JSON.parse(init.body), { sha: 'edited-commit', force: false });
+      return Response.json({});
     }
     if (new URL(url).hostname === 'raw.githubusercontent.com') {
       assert.equal(init.headers, undefined);
@@ -279,6 +301,15 @@ test('PRs and discussion are public, and review checks current write access and 
   assert.equal(mergeCount, 0);
   assert.equal((await (await merge()).json()).merged, true);
   assert.equal(mergeCount, 1);
+  const update = { file: 'classic/zh.ts', head: commit, edits: [
+    { key: ['APIPage', 'Mirrors & API', '', false], before: changes.changes[0].proposed, after: ['镜像与 API'] },
+  ] };
+  const edit = (body = update) => invoke('/api/pulls/4/edit', { cookies: cookie, origin: site, body });
+  assert.equal((await edit({ ...update, head: base })).status, 409);
+  pr.user.id = 100;
+  assert.equal((await edit()).status, 403);
+  pr.user.id = 42;
+  assert.equal((await (await edit()).json()).head, 'edited-commit');
 });
 
 test('translation diffs align nested NeoUI keys and keep Qt review state and plural forms', () => {

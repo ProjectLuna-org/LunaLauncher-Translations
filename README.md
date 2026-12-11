@@ -13,9 +13,9 @@ Luna Launcher 的 Classic UI 和 NeoUI 翻译资源。翻译通过 GitHub pull r
 2. Classic UI 使用 Qt Linguist，保留 `context`、`source`、`comment` 和复数标记，确认完成的译文可去掉 `type="unfinished"`。NeoUI 保留 JSON 键及嵌套结构，新增语言以 `en-US.json` 为参考。两个界面均需保留源文的占位符，例如 `%1`、`%n` 和 `{name}`。
 3. 运行 `python scripts/build.py --check`，然后向本仓库的 `main` 提交 PR。PR 会自动校验并构建语言包。使用 LLM 起草时，请在提交前审阅术语、上下文和变量。
 
-也可以在 Luna 翻译工作台搜索词条、保存草稿并用 GitHub 账户提交 PR。登录使用 GitHub OAuth App 的 `public_repo` 权限。工作台会在投稿人自己的公开 fork 创建分支，并向本仓库提交 PR。草稿存在当前浏览器，提交成功后清除。每次可以提交同一个语言文件的最多 100 条译文。[打开工作台](https://i18n.sirrus.cc/)
+也可以在 Luna 翻译工作台搜索词条、保存草稿并用 GitHub 账户提交 PR。工作台会在投稿人自己的公开 fork 创建分支，并向本仓库提交 PR。登录后的草稿同步到 Cloudflare D1。浏览者可以看到草稿标记和待合入 PR，草稿正文对作者可见。每次最多提交同一语言文件的 100 条译文。PR 合入后主页读取主分支译文并更新状态。[打开工作台](https://i18n.sirrus.cc/)
 
-PR 清单向访客开放，可按状态浏览或按编号打开。详情页默认按词条对照原文、旧译文和新译文，也提供 GitHub 讨论、审核记录和文件差异。登录后使用当前用户的 GitHub 授权读取 PR，可发表评论和回复行内讨论。有翻译仓库写权限的维护者可批准其他人发起的 PR 或请求修改，也可按 GitHub 的分支规则合并自己发起的 PR。[查看翻译 PR](https://i18n.sirrus.cc/pulls/)
+PR 清单向访客开放，可按状态浏览或按编号打开。详情页默认按词条对照原文、旧译文和新译文，也提供 GitHub 讨论、审核记录和文件差异。登录后使用当前用户的 GitHub 授权。作者和拥有投稿分支写权限的维护者可编辑这个 PR 中已有的译文，修改提交到原分支。有翻译仓库写权限的维护者可批准其他人的 PR、请求修改或按分支规则合并自己的 PR。[查看翻译 PR](https://i18n.sirrus.cc/pulls/)
 
 Classic 和 NeoUI 翻译采用 [Apache 2.0](LICENSE)。工作台与 OAuth 代码采用 [MPL 2.0](LICENSE-MPL-2.0)。详细来源见 [NOTICE.md](NOTICE.md)。
 
@@ -46,3 +46,5 @@ Cloudflare Pages 使用 Direct Upload，项目生产分支为 `main`。从仓库
 `wrangler.toml` 中的 `SITE_ORIGIN` 和 `GITHUB_CLIENT_ID` 指定生产域名和 OAuth 应用。通过 Pages 生产环境的 secret 设置 `GITHUB_CLIENT_SECRET` 和 `SESSION_KEY`。会话密钥可用 `node -p "require('node:crypto').randomBytes(32).toString('hex')"` 生成。四项都配置后站点会开放登录。OAuth token 由 Pages Functions 使用，存放在服务器密钥加密的 HttpOnly 会话 cookie 中。
 
 本地开发可复制 `.dev.vars.example` 到 `.dev.vars` 后运行 `npm run dev`。构建 `dist/` 后可以浏览和编辑草稿。若需测试真实登录，使用回调指向本地开发源的独立 OAuth App。启动器仍需接入新的语言包地址。
+
+云端草稿使用 `wrangler.toml` 中的 `DRAFTS` D1 绑定。首次配置时运行 `npx wrangler d1 migrations apply luna-translation-drafts --remote`，本地测试使用 `--local`。

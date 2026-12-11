@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import { InputError } from './catalog.js';
+import { InputError, parseSubmission, patchClassic, patchNeo } from './catalog.js';
 import { github, upstream } from './github.js';
 import { catalogType, translationDiff } from './translation-diff.js';
 
@@ -32,8 +32,12 @@ export async function listPulls(query, token) {
 
 export async function pullDetails(number, token) {
   const pr = await pull(number, token);
+  const proposal = editableHead(pr);
+  const canEdit = Boolean(token && proposal && (
+    proposal.repo === upstream || pr.maintainer_can_modify) && (await github(token, repository)).permissions?.push);
   return { ...summarize(pr), body: pr.body, head: pr.head.sha, base: pr.base.sha, headBranch: pr.head.label,
-    baseBranch: pr.base.ref, files: pr.changed_files, additions: pr.additions, deletions: pr.deletions };
+    baseBranch: pr.base.ref, files: pr.changed_files, additions: pr.additions, deletions: pr.deletions,
+    editableByAuthor: Boolean(proposal), canEdit };
 }
 
 async function collect(endpoint, maxPages, token) {
@@ -149,6 +153,61 @@ export async function submitComment(session, number, payload) {
     : `${repository}/pulls/${number}/comments/${thread}/replies`;
   const posted = await github(session.token, endpoint, { method: 'POST', body: { body: body.trim() } });
   return message(posted, thread === undefined ? 'comment' : 'inline');
+}
+
+function editableHead(pr) {
+  const repo = pr.head.repo?.full_name;
+  const branch = pr.head.ref;
+  if (pr.state !== 'open' || !repo || !branch || pr.head.repo.private
+      || branch === pr.head.repo.default_branch || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return null;
+  return { repo, branch };
+}
+
+export async function editPullTranslations(session, number, payload) {
+  const { file, head, edits } = payload ?? {};
+  const project = catalogType(typeof file === 'string' ? file : '');
+  const locale = project && file.split('/')[1].replace(/\.(ts|json)$/, '');
+  if (!project || !revision(head)) throw new InputError('请选择有效的语言文件。', 422);
+  parseSubmission({ project, locale, edits, id: '0'.repeat(32) });
+  const { token, user } = session;
+  const pr = await pull(number, token);
+  const destination = editableHead(pr);
+  if (!destination) throw new InputError('此 PR 的分支无法在网页上编辑。', 409);
+  if (pr.head.sha !== head) throw new InputError('PR 已有新提交，请刷新后再编辑。', 409);
+  if (pr.user.id !== user.id) {
+    const canWrite = (await github(token, repository)).permissions?.push;
+    if (!canWrite || (destination.repo !== upstream && !pr.maintainer_can_modify)) {
+      throw new InputError('只有 PR 作者，或获得作者授权的维护者，可以修改这个分支。', 403);
+    }
+  }
+  const changed = await pullTranslations(number, token, file);
+  if (changed.head !== head) throw new InputError('PR 已有新提交，请刷新后再编辑。', 409);
+  const editable = new Set(changed.changes.filter(row => row.proposed).map(row => JSON.stringify(row.key)));
+  if (edits.some(edit => !editable.has(JSON.stringify(edit.key)))) {
+    throw new InputError('请编辑这个 PR 中已有的译文变更。', 422);
+  }
+  const root = '/repos/' + destination.repo;
+  const raw = name => github(token, `${root}/contents/${encodeURI(name)}?ref=${head}`, { raw: true });
+  const source = await raw(file);
+  const result = project === 'classic' ? patchClassic(source, edits)
+    : patchNeo(source, (await Promise.all([raw('neo/en-US.json'), raw('neo/zh-CN.json')])).map(JSON.parse), edits);
+  if (source === result) throw new InputError('译文没有变化。', 422);
+  const original = await github(token, `${root}/git/commits/${head}`);
+  try {
+    const tree = await github(token, root + '/git/trees', { method: 'POST', body: {
+      base_tree: original.tree.sha, tree: [{ path: file, mode: '100644', type: 'blob', content: result }],
+    } });
+    const commit = await github(token, root + '/git/commits', { method: 'POST', body: {
+      message: `Revise ${locale} translations in PR #${number}`, tree: tree.sha, parents: [head],
+    } });
+    const ref = destination.branch.split('/').map(encodeURIComponent).join('/');
+    await github(token, `${root}/git/refs/heads/${ref}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
+    return { head: commit.sha };
+  } catch (error) {
+    if ([403, 404].includes(error.status)) throw new InputError('GitHub 未授权当前账户写入这个 PR 的分支。', 403);
+    if ([409, 422].includes(error.status)) throw new InputError('GitHub 未接受更新。请刷新 PR 并检查分支规则。', 409);
+    throw error;
+  }
 }
 
 async function mayReview(session) {

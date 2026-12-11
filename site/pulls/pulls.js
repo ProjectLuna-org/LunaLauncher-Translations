@@ -18,6 +18,8 @@ let canReview = false;
 let account;
 let reviewEvent;
 let submitting = false;
+let editing;
+let editedFile;
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -174,6 +176,7 @@ function showFileSelector(content, pr, files, version) {
     option.value = file.name;
     return option;
   }));
+  if (supported.some(file => file.name === editedFile)) selector.value = editedFile;
   const label = el('label', '语言文件 ');
   label.htmlFor = selector.id;
   label.append(selector);
@@ -192,7 +195,10 @@ function showFileSelector(content, pr, files, version) {
       const result = await api(endpoint + '/translations?' + new URLSearchParams({ file }));
       if (version !== sequence || current !== selection) return;
       if (result.head !== pr.head || result.base !== pr.base) throw new Error('PR 已更新，请刷新页面。');
-      showTranslations(rows, result.changes, el);
+      await accountReady;
+      if (version !== sequence || current !== selection) return;
+      const canEdit = pr.canEdit || (pr.editableByAuthor && account?.id === pr.authorID);
+      showTranslations(rows, result.changes, el, canEdit ? row => openTranslationEdit(row, file, result.head) : null);
       revisions = { head: result.head, base: result.base };
     } catch (error) {
       if (version === sequence && current === selection) rows.replaceChildren(el('p', error.message, 'error'));
@@ -202,6 +208,22 @@ function showFileSelector(content, pr, files, version) {
   };
   selector.addEventListener('change', show);
   return show();
+}
+
+function openTranslationEdit(row, file, head) {
+  editing = { row, file, head };
+  $('edit-source').textContent = row.source ?? row.note;
+  $('edit-error').hidden = true;
+  $('edit-forms').replaceChildren(...row.proposed.values.map((value, index) => {
+    const label = el('label', row.plural ? '复数形式 ' + (index + 1) : '新译文');
+    const field = el('textarea');
+    field.value = value;
+    field.rows = 4;
+    field.maxLength = 16000;
+    label.append(field);
+    return label;
+  }));
+  $('edit-translation').showModal();
 }
 
 function renderReview() {
@@ -290,6 +312,25 @@ if (number) {
   $('files').href = '?pr=' + number + '&tab=diff';
   $(tab).setAttribute('aria-current', 'page');
   $('refresh').addEventListener('click', loadDetail);
+  $('edit-translation').addEventListener('cancel', event => { if ($('edit-save').disabled) event.preventDefault(); });
+  $('edit-save').addEventListener('click', async () => {
+    const { row, file, head } = editing;
+    const after = [...$('edit-forms').querySelectorAll('textarea')].map(field => field.value);
+    const error = $('edit-error');
+    error.hidden = true;
+    $('edit-save').disabled = $('edit-cancel').disabled = true;
+    try {
+      await api(endpoint + '/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ file, head, edits: [{ key: row.key, before: row.proposed, after }] }) });
+      editedFile = file;
+      $('edit-translation').close();
+      await loadDetail();
+      notice('新译文已提交到 PR。');
+    } catch (problem) {
+      error.textContent = problem.message;
+      error.hidden = false;
+    } finally { $('edit-save').disabled = $('edit-cancel').disabled = false; }
+  });
   $('comment-form').addEventListener('submit', event => {
     event.preventDefault();
     postComment(event.currentTarget, $('comment-body'));
@@ -348,4 +389,4 @@ if (number) {
   loadList();
 }
 if (query.has('auth')) notice('GitHub 登录未完成，请重新登录。');
-loadAccountState();
+const accountReady = loadAccountState();

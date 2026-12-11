@@ -7,7 +7,7 @@ export function catalogType(path) {
   return null;
 }
 
-function classicRows(text) {
+export function classicRows(text) {
   return new Map(Array.from(qtCatalog(text), ([id, message]) => {
     const [group, source, note, plural] = JSON.parse(id);
     const { translation } = message;
@@ -16,7 +16,7 @@ function classicRows(text) {
   }));
 }
 
-function neoRows(text) {
+export function neoRows(text) {
   const rows = new Map();
   function walk(node, path) {
     if (typeof node === 'string' && path.length) {
@@ -45,7 +45,7 @@ export function translationDiff(type, previous, proposed, references = []) {
     const next = after.get(key);
     if (old && next && old.unfinished === next.unfinished && JSON.stringify(old.values) === JSON.stringify(next.values)) continue;
     const { group, source, note, plural } = next ?? old;
-    changes.push({ group, source: source ?? original.get(key) ?? null, note, plural: Boolean(plural),
+    changes.push({ key: JSON.parse(key), group, source: source ?? original.get(key) ?? null, note, plural: Boolean(plural),
       previous: old ? { values: old.values, unfinished: Boolean(old.unfinished) } : null,
       proposed: next ? { values: next.values, unfinished: Boolean(next.unfinished) } : null });
   }

@@ -12,11 +12,15 @@ export class InputError extends Error {
   }
 }
 
+export function validLanguage(project, locale) {
+  const language = project === 'classic' ? /^[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*$/ : /^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/;
+  return ['classic', 'neo'].includes(project) && typeof locale === 'string' && locale.length <= 30
+    && language.test(locale) && !(project === 'classic' && locale === 'template');
+}
+
 export function parseSubmission(body) {
   const { project, locale, id, edits } = body ?? {};
-  const language = project === 'classic' ? /^[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*$/ : /^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/;
-  if (!['classic', 'neo'].includes(project) || typeof locale !== 'string' || !language.test(locale)
-      || locale.length > 30 || typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id) || !Array.isArray(edits)
+  if (!validLanguage(project, locale) || typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id) || !Array.isArray(edits)
       || edits.length < 1 || edits.length > 100) {
     throw new InputError('请选择语言，每次提交 1 到 100 条译文。');
   }

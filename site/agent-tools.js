@@ -20,7 +20,7 @@ export async function registerAgentTools(context, api) {
         project: projectField, locale: localeField,
         query: { type: 'string', description: 'Search source text, key, or translation.' },
         component: { type: 'string', description: 'Optional exact component name.' },
-        filter: { type: 'string', enum: ['all', 'missing', 'unfinished', 'done', 'draft'], default: 'missing' },
+        filter: { type: 'string', enum: ['all', 'missing', 'unfinished', 'done', 'draft', 'pending'], default: 'missing' },
         offset: { type: 'integer', minimum: 0, default: 0 },
         limit: { type: 'integer', minimum: 1, maximum: 40, default: 20 },
       } },

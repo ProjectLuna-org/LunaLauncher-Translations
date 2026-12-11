@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import { registerAgentTools } from './agent-tools.js';
+import { draftCloud, markActivity } from './draft-cloud.js';
 
 const $ = id => document.getElementById(id);
 const request = async (url, options) => {
@@ -16,16 +17,13 @@ const make = (tag, className, content) => {
   if (content != null) node.textContent = content;
   return node;
 };
-const statusNames = { missing: '未翻译', unfinished: '待核对', done: '已翻译', draft: '草稿' };
+const statusNames = { missing: '未翻译', unfinished: '待核对', done: '已翻译', draft: '草稿', pending: '待合入' };
 const projectNames = { classic: 'Classic UI', neo: 'NeoUI' };
 const indexes = { classic: '/index_v2.json', neo: '/neo/index.json' };
 const defaults = { classic: 'zh', neo: 'zh-CN' };
-const storageKey = 'luna-translations-drafts-v1';
 const pageSize = 45;
 const displayNames = new Intl.DisplayNames(['zh-CN'], { type: 'language', fallback: 'none' });
 const cache = new Map();
-let drafts = {};
-try { drafts = JSON.parse(localStorage.getItem(storageKey) ?? '{}') ?? {}; } catch {}
 const state = {
   project: 'classic', locale: '', group: '', rows: [], selected: null, page: 0,
   load: 0, pluralForms: null, session: { enabled: false, user: null }, sending: false,
@@ -59,22 +57,29 @@ function notify(message, link) {
 }
 
 function draftBucket() {
-  return drafts[`${state.project}/${state.locale}`] ?? { edits: {} };
+  return cloud.bucket(`${state.project}/${state.locale}`) ?? { edits: {} };
 }
 
-function writeBucket(bucket) {
-  const key = `${state.project}/${state.locale}`;
-  if (Object.keys(bucket.edits).length) drafts[key] = bucket;
-  else delete drafts[key];
-  try { localStorage.setItem(storageKey, JSON.stringify(drafts)); }
-  catch { notify('浏览器无法保存草稿。当前草稿将在关闭页面后清除。'); }
-  const count = Object.keys(bucket.edits).length;
-  $('review').textContent = count ? `提交 PR (${count})` : '提交 PR';
-  $('review').disabled = !count || !state.locale || state.sending;
+const cloud = draftCloud(request, post, error => {
+  if (error) notify(error);
+  else {
+    renderCoverage();
+    renderEntries();
+    renderEditor();
+    renderMyPulls();
+  }
+});
+
+function writeBucket(bucket, sync = true) {
+  cloud.write(state.project, state.locale, bucket, sync);
+  renderCoverage();
+  if (sync) refreshActivity();
 }
 
 function status(row, bucket) {
   if (Object.hasOwn(bucket.edits, row.id)) return 'draft';
+  if (row.pendingPR) return 'pending';
+  if (row.publicDraft) return 'draft';
   return publishedStatus(row);
 }
 
@@ -97,8 +102,53 @@ function renderCoverage() {
   $('missing-label').hidden = missing === 0;
   $('missing-label').textContent = `未翻译 ${missing.toLocaleString()}`;
   const count = Object.keys(draftBucket().edits).length;
-  $('review').disabled = !count;
+  $('review').disabled = !count || state.sending;
   $('review').textContent = count ? `提交 PR (${count})` : '提交 PR';
+  const bucket = draftBucket();
+  const drafts = state.rows.filter(row => row.publicDraft || Object.hasOwn(bucket.edits, row.id)).length;
+  $('draft-count').hidden = !drafts;
+  $('draft-count').textContent = `有草稿 (${drafts})`;
+}
+
+function renderMyPulls() {
+  const node = $('my-pulls');
+  const submissions = cloud.getSubmissions().slice(0, 5);
+  node.hidden = !submissions.length;
+  node.replaceChildren('我的投稿', ...submissions.map(pr => {
+    const anchor = make('a', null, `#${pr.pr} · ${projectNames[pr.project]} · ${pr.locale} · ${{ open: '待合入', merged: '已合入', closed: '已关闭' }[pr.state]}`);
+    anchor.href = '/pulls/?pr=' + pr.pr;
+    return anchor;
+  }));
+}
+
+let activityVersion = 0;
+async function refreshActivity() {
+  if (!state.locale) return;
+  const version = ++activityVersion;
+  const { project, locale, rows } = state;
+  try {
+    const activity = await request('/api/translation-activity?' + new URLSearchParams({ project, locale }), { cache: 'no-store' });
+    if (version !== activityVersion || rows !== state.rows) return;
+    const copy = rows.map(row => ({ ...row }));
+    await markActivity(copy, activity);
+    if (version !== activityVersion || rows !== state.rows) return;
+    let selectedUpdated = false;
+    for (const [index, row] of copy.entries()) {
+      if (rows[index] === state.selected) {
+        selectedUpdated = JSON.stringify(rows[index].values) !== JSON.stringify(row.values)
+          || rows[index].unfinished !== row.unfinished || rows[index].pendingPR !== row.pendingPR || rows[index].publicDraft !== row.publicDraft;
+      }
+      Object.assign(rows[index], row);
+    }
+    renderGroups();
+    renderEntries();
+    renderCoverage();
+    if (state.session.user && activity.recent) {
+      cloud.setSubmissions(activity.recent);
+      renderMyPulls();
+    }
+    if (selectedUpdated && !$('editor').contains(document.activeElement)) renderEditor();
+  } catch {}
 }
 
 function renderGroups() {
@@ -183,6 +233,13 @@ function renderEditor() {
   heading.append(make('h2', null, row.group), make('span', 'status ' + rowStatus, statusNames[rowStatus]));
   pane.replaceChildren(heading, make('p', 'source-label', '原文'), make('pre', 'source-text', row.source));
   if (row.note) pane.append(make('p', 'key-note', row.note));
+  if (row.pendingPR) {
+    const link = make('a', 'key-note', `在 PR #${row.pendingPR} 中等待合入`);
+    link.href = '/pulls/?pr=' + row.pendingPR;
+    pane.append(link);
+  } else if (row.publicDraft && !draft) {
+    pane.append(make('p', 'key-note', '有贡献者正在翻译这个词条。'));
+  }
   const unsupported = row.plural && !state.pluralForms;
   const forms = row.plural ? (state.pluralForms || row.values.length || 1) : 1;
   const fields = [];
@@ -276,6 +333,7 @@ async function load(project, locale) {
     renderGroups();
     renderEntries();
     renderCoverage();
+    refreshActivity();
   } catch {
     if (sequence !== state.load) return;
     $('entries').replaceChildren(make('p', 'empty', '词条加载失败，请刷新页面重试。'));
@@ -289,9 +347,11 @@ async function loadSession() {
   $('logout').hidden = !user;
   $('identity').hidden = !user;
   $('identity').textContent = user ? '@' + user.login : '';
+  try { await cloud.useAccount(user); } catch {}
 }
 
 function saveDrafts({ project, locale, entries }) {
+  if (state.sending) throw new Error('请等待当前投稿完成。');
   if (!state.locale || project !== state.project || locale !== state.locale) {
     throw new Error('请先打开要编辑的语言。');
   }
@@ -377,6 +437,16 @@ if (Object.hasOwn(authErrors, params.get('auth'))) notify(authErrors[params.get(
 $('project').value = initialProject;
 load(initialProject, params.get('locale'));
 loadSession();
+window.addEventListener('focus', refreshActivity);
+setInterval(() => { if (!document.hidden) refreshActivity(); }, 45000);
+$('draft-count').addEventListener('click', () => {
+  $('filter').value = 'draft';
+  state.group = '';
+  $('search').value = '';
+  state.page = 0;
+  renderGroups();
+  renderEntries();
+});
 $('project').addEventListener('change', () => load($('project').value));
 $('locale').addEventListener('change', () => load(state.project, $('locale').value));
 for (const [id, event] of [['search', 'input'], ['filter', 'change']]) {
@@ -415,12 +485,20 @@ $('submit').addEventListener('click', async () => {
   $('submit').disabled = $('cancel').disabled = true;
   $('submit').textContent = '正在创建…';
   $('submission-error').hidden = true;
-  writeBucket(bucket);
+  writeBucket(bucket, false);
   try {
+    const draftRevision = await cloud.beforeSubmit(state.project, state.locale);
     const response = await post('/api/submit', {
-      project: state.project, locale: state.locale, id: bucket.id, edits: Object.values(bucket.edits),
+      project: state.project, locale: state.locale, id: bucket.id, edits: Object.values(bucket.edits), draftRevision,
     });
-    writeBucket({ edits: {} });
+    if (response.recorded === false) {
+      notify('GitHub PR 已创建，云端记录保存失败。草稿保留，可重新提交以补写记录。', response);
+      $('submission').close();
+      return;
+    }
+    writeBucket({ edits: {} }, false);
+    cloud.afterSubmit(state.project, state.locale).catch(error => notify(error.message));
+    refreshActivity();
     $('submission').close();
     renderEntries();
     renderEditor();

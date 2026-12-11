@@ -5,3 +5,8 @@ compatibility_date = "2026-12-01"
 [vars]
 SITE_ORIGIN = "https://i18n.sirrus.cc"
 GITHUB_CLIENT_ID = "Ov23liEKlFVBnz8pctAt"
+
+[[d1_databases]]
+binding = "DRAFTS"
+database_name = "luna-translation-drafts"
+database_id = "a50ca3f8-d580-4c63-808a-a2c5cde88ba8"

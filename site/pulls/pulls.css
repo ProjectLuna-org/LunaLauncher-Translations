@@ -47,6 +47,10 @@
 #content:not(.can-comment) .inline-reply { display: none; }
 .inline-reply form { margin-top: 8px; }
 .inline-reply textarea { width: 100%; display: block; margin-bottom: 6px; }
+#edit-translation { width: min(620px, calc(100% - 30px)); }
+#edit-forms label { display: block; margin-top: 10px; }
+#edit-forms textarea { display: block; width: 100%; margin-top: 5px; resize: vertical; }
+.translation-edit { margin-top: 12px; }
 @media (max-width: 740px) {
   .translation-review { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
   .translation-review .groups { max-height: 110px; border-bottom: 1px solid var(--line); }

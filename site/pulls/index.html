@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>翻译 PR · Luna Launcher</title>
   <link rel="stylesheet" href="/workbench.css">
-  <link rel="stylesheet" href="/pulls/pulls.css?v=2">
-  <script type="module" src="/pulls/pulls.js?v=2"></script>
+  <link rel="stylesheet" href="/pulls/pulls.css?v=3">
+  <script type="module" src="/pulls/pulls.js?v=3"></script>
 </head>
 <body>
   <header class="site-header">
@@ -70,6 +70,16 @@
       <h2 id="confirm-title"></h2>
       <p id="confirm-description"></p>
       <div class="dialog-actions"><button value="cancel">返回</button><button id="confirm-action" value="confirm" class="primary">确认</button></div>
+    </form>
+  </dialog>
+  <dialog id="edit-translation">
+    <form method="dialog">
+      <h2>编辑新译文</h2>
+      <p id="edit-source" class="source-text"></p>
+      <div id="edit-forms"></div>
+      <p id="edit-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="edit-cancel" value="cancel">返回</button>
+        <button id="edit-save" type="button" class="primary">提交到 PR</button></div>
     </form>
   </dialog>
 </body>

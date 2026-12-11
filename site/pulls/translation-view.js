@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-export function showTranslations(container, changes, el) {
+export function showTranslations(container, changes, el, edit) {
   if (!changes.length) {
     container.replaceChildren(el('p', '这个文件没有词条内容变更。', 'empty'));
     return;
@@ -82,6 +82,11 @@ export function showTranslations(container, changes, el) {
       el('pre', row.source ?? '没有可用的参考原文。', 'source-text'));
     if (row.note) pane.append(el('p', row.note, 'key-note'));
     pane.append(pair);
+    if (edit && row.proposed && row.proposed.values.length) {
+      const button = el('button', '编辑新译文', 'translation-edit');
+      button.addEventListener('click', () => edit(row));
+      pane.append(button);
+    }
   }
 
   function renderEntries() {
