@@ -115,8 +115,14 @@ export async function translationActivity(db, requestURL, project, locale, sessi
   const [drafts, proposals, latest, merged] = await Promise.all([
     db.prepare(`SELECT DISTINCT value AS marker FROM drafts, json_each(markers)
       WHERE project=? AND locale=?`).bind(project, locale).all(),
-    db.prepare(`SELECT value AS marker, MIN(pr) AS pr FROM submissions, json_each(markers)
-      WHERE project=? AND locale=? AND state='open' GROUP BY value`).bind(project, locale).all(),
+    db.prepare(`WITH pending AS (
+      SELECT marker.value AS marker, MIN(pr) AS pr
+      FROM submissions, json_each(markers) AS marker
+      WHERE project=? AND locale=? AND state='open' GROUP BY marker.value
+    )
+    SELECT pending.marker, pending.pr, json_extract(submissions.submitted_edits, '$[' || marker.key || '].after') AS preview
+    FROM pending JOIN submissions ON submissions.pr=pending.pr
+      JOIN json_each(submissions.markers) AS marker ON marker.value=pending.marker`).bind(project, locale).all(),
     db.prepare(`SELECT merge_sha FROM submissions WHERE project=? AND locale=? AND state='merged'
       ORDER BY merged_at DESC LIMIT 1`).bind(project, locale).first(),
     db.prepare(`SELECT DISTINCT value AS key FROM submissions, json_each(keys_json)
@@ -126,5 +132,6 @@ export async function translationActivity(db, requestURL, project, locale, sessi
   try { published = await mergedValues(requestURL, project, locale, latest, merged.results.map(row => row.key)); } catch {}
   const recent = session ? (await db.prepare(
     'SELECT pr, project, locale, state FROM submissions WHERE user_id=? ORDER BY pr DESC LIMIT 5').bind(session.user.id).all()).results : [];
-  return { drafts: drafts.results.map(row => row.marker), pending: proposals.results, published, recent };
+  const pending = proposals.results.map(({ marker, pr, preview }) => ({ marker, pr, values: JSON.parse(preview) }));
+  return { drafts: drafts.results.map(row => row.marker), pending, published, recent };
 }

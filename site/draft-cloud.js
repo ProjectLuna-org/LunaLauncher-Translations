@@ -134,7 +134,7 @@ const hashes = new Map();
 const bytes = new TextEncoder();
 export async function markActivity(rows, activity) {
   const drafts = new Set(activity.drafts);
-  const pending = new Map(activity.pending.map(row => [row.marker, row.pr]));
+  const pending = new Map(activity.pending.map(row => [row.marker, row]));
   const published = new Map((activity.published ?? []).map(([key, values, unfinished]) => [key, { values, unfinished }]));
   await Promise.all(rows.map(async row => {
     let key;
@@ -146,7 +146,8 @@ export async function markActivity(rows, activity) {
       key = await hashes.get(row.id);
     }
     row.publicDraft = drafts.has(key);
-    row.pendingPR = pending.get(key);
+    row.pendingPR = pending.get(key)?.pr;
+    row.pendingValues = pending.get(key)?.values;
     if (published.has(row.id)) Object.assign(row, published.get(row.id));
   }));
 }

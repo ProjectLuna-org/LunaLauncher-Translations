@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import { registerAgentTools } from './agent-tools.js?v=2';
-import { draftCloud, markActivity } from './draft-cloud.js?v=2';
+import { draftCloud, markActivity } from './draft-cloud.js?v=3';
 
 const $ = id => document.getElementById(id);
 const request = async (url, options) => {
@@ -24,6 +24,7 @@ const defaults = { classic: 'zh', neo: 'zh-CN' };
 const pageSize = 45;
 const displayNames = new Intl.DisplayNames(['zh-CN'], { type: 'language', fallback: 'none' });
 const cache = new Map();
+const pendingCatalogs = new Map();
 const state = {
   project: 'classic', locale: '', group: '', rows: [], selected: null, page: 0,
   load: 0, pluralForms: null, session: { enabled: false, user: null }, sending: false,
@@ -64,6 +65,7 @@ const cloud = draftCloud(request, post, error => {
   if (error) notify(error);
   else {
     renderCoverage();
+    if (state.locale) renderGroups();
     renderEntries();
     renderEditor();
     renderMyPulls();
@@ -73,6 +75,7 @@ const cloud = draftCloud(request, post, error => {
 function writeBucket(bucket, sync = true) {
   cloud.write(state.project, state.locale, bucket, sync);
   renderCoverage();
+  renderGroups();
   if (sync) refreshActivity();
 }
 
@@ -88,26 +91,35 @@ function publishedStatus(row) {
   return row.unfinished ? 'unfinished' : 'done';
 }
 
+const emptyCounts = () => ({ done: 0, draft: 0, pending: 0, unfinished: 0, missing: 0 });
+
+function progressSegments(counts) {
+  return Object.entries(counts).filter(([, count]) => count > 0).map(([status, count]) => {
+    const segment = make('span');
+    segment.dataset.status = status;
+    segment.style.flexGrow = count;
+    return segment;
+  });
+}
+
 function renderCoverage() {
-  let done = 0;
-  let missing = 0;
-  for (const row of state.rows) {
-    const current = publishedStatus(row);
-    if (current === 'done') done++;
-    if (current === 'missing') missing++;
-  }
-  $('progress').max = state.rows.length || 1;
-  $('progress').value = done;
-  $('progress-label').textContent = state.rows.length ? `已翻译 ${done.toLocaleString()} / ${state.rows.length.toLocaleString()}` : '';
-  $('missing-label').hidden = missing === 0;
-  $('missing-label').textContent = `未翻译 ${missing.toLocaleString()}`;
-  const count = Object.keys(draftBucket().edits).length;
+  const bucket = draftBucket();
+  const counts = emptyCounts();
+  for (const row of state.rows) counts[status(row, bucket)]++;
+  $('coverage-bar').replaceChildren(...progressSegments(counts));
+  const label = (id, count, value) => {
+    $(id).hidden = count === 0;
+    $(id).textContent = value;
+  };
+  const format = number => number.toLocaleString();
+  label('progress-label', state.rows.length, `已翻译 ${format(counts.done)} / ${format(state.rows.length)}`);
+  label('draft-count', counts.draft, `有草稿 ${format(counts.draft)}`);
+  label('pending-label', counts.pending, `待合入 ${format(counts.pending)}`);
+  label('unfinished-label', counts.unfinished, `待核对 ${format(counts.unfinished)}`);
+  label('missing-label', counts.missing, `未翻译 ${format(counts.missing)}`);
+  const count = Object.keys(bucket.edits).length;
   $('review').disabled = !count || state.sending;
   $('review').textContent = count ? `提交 PR (${count})` : '提交 PR';
-  const bucket = draftBucket();
-  const drafts = state.rows.filter(row => row.publicDraft || Object.hasOwn(bucket.edits, row.id)).length;
-  $('draft-count').hidden = !drafts;
-  $('draft-count').textContent = `有草稿 (${drafts})`;
 }
 
 function renderMyPulls() {
@@ -136,7 +148,9 @@ async function refreshActivity() {
     for (const [index, row] of copy.entries()) {
       if (rows[index] === state.selected) {
         selectedUpdated = JSON.stringify(rows[index].values) !== JSON.stringify(row.values)
-          || rows[index].unfinished !== row.unfinished || rows[index].pendingPR !== row.pendingPR || rows[index].publicDraft !== row.publicDraft;
+          || rows[index].unfinished !== row.unfinished || rows[index].pendingPR !== row.pendingPR
+          || JSON.stringify(rows[index].pendingValues) !== JSON.stringify(row.pendingValues)
+          || rows[index].publicDraft !== row.publicDraft;
       }
       Object.assign(rows[index], row);
     }
@@ -152,27 +166,32 @@ async function refreshActivity() {
 }
 
 function renderGroups() {
-  const counts = new Map();
-  const overall = { done: 0, total: state.rows.length };
+  const groups = new Map();
+  const overall = emptyCounts();
+  const bucket = draftBucket();
   for (const row of state.rows) {
-    if (!counts.has(row.group)) counts.set(row.group, { done: 0, total: 0 });
-    const component = counts.get(row.group);
-    component.total++;
-    if (publishedStatus(row) === 'done') {
-      component.done++;
-      overall.done++;
-    }
+    if (!groups.has(row.group)) groups.set(row.group, emptyCounts());
+    const current = status(row, bucket);
+    groups.get(row.group)[current]++;
+    overall[current]++;
   }
-  const ordered = [['', overall], ...[...counts].sort(([a], [b]) => a.localeCompare(b))];
-  $('groups').replaceChildren(...ordered.map(([group, { done, total }]) => {
+  const ordered = [['', overall], ...[...groups].sort(([a], [b]) => a.localeCompare(b))];
+  $('groups').replaceChildren(...ordered.map(([group, counts]) => {
+    const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
     const name = group || '全部组件';
     const button = make('button', 'group');
     button.type = 'button';
     button.setAttribute('aria-pressed', String(state.group === group));
-    button.title = `${name} · 已翻译 ${done} / ${total}`;
-    const count = make('span', null, `${done.toLocaleString()} / ${total.toLocaleString()}`);
-    count.setAttribute('aria-label', `已翻译 ${done} 条，共 ${total} 条`);
-    button.append(make('span', null, name), count);
+    const breakdown = Object.entries(counts).filter(([key, count]) => key !== 'done' && count > 0)
+      .map(([key, count]) => `${statusNames[key]} ${count} 条`).join('，');
+    const summary = `已翻译 ${counts.done} 条，共 ${total} 条` + (breakdown ? '，' + breakdown : '');
+    button.title = name + ' · ' + summary;
+    const count = make('span', null, `${counts.done.toLocaleString()} / ${total.toLocaleString()}`);
+    count.setAttribute('aria-label', summary);
+    const bar = make('span', 'coverage-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(...progressSegments(counts));
+    button.append(make('span', null, name), count, bar);
     button.addEventListener('click', () => {
       state.group = group;
       state.page = 0;
@@ -191,7 +210,7 @@ function renderEntries() {
   const filter = $('filter').value;
   const rows = state.rows.filter(row => (!state.group || row.group === state.group)
     && (filter === 'all' || status(row, bucket) === filter)
-    && (!query || [row.source, row.label, ...row.values, ...(bucket.edits[row.id]?.after ?? [])]
+    && (!query || [row.source, row.label, ...row.values, ...(row.pendingValues ?? []), ...(bucket.edits[row.id]?.after ?? [])]
       .some(value => value?.toLocaleLowerCase().includes(query))));
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   state.page = Math.min(state.page, pages - 1);
@@ -219,6 +238,34 @@ function renderEntries() {
   if (!rows.length && state.locale) $('entries').append(make('p', 'empty', '没有符合条件的词条。'));
 }
 
+function pendingPreview(row) {
+  const preview = make('section', 'pending-preview');
+  preview.setAttribute('aria-label', '待合入译文');
+  const heading = make('p', 'source-label', '待合入译文');
+  const body = make('div');
+  const link = make('a', 'key-note', `查看 PR #${row.pendingPR}`);
+  link.href = '/pulls/?pr=' + row.pendingPR;
+  preview.append(heading, body, link);
+  const show = (values, message) => {
+    if (values?.length) body.replaceChildren(...values.map(value => make('pre', 'source-text', value || '—')));
+    else body.replaceChildren(make('p', 'empty', message));
+  };
+  show(row.pendingValues, '正在读取 PR 中的译文…');
+  const file = state.project === 'classic' ? `classic/${state.locale}.ts` : `neo/${state.locale}.json`;
+  const url = `/api/pulls/${row.pendingPR}/translations?` + new URLSearchParams({ file });
+  let cached = pendingCatalogs.get(url);
+  if (!cached || cached.expires <= Date.now()) {
+    cached = { expires: Date.now() + 30000, data: request(url, { cache: 'no-store' })
+      .then(({ changes }) => new Map(changes.map(change => [JSON.stringify(change.key), change.proposed?.values]))) };
+    pendingCatalogs.set(url, cached);
+  }
+  cached.data.then(changes => show(changes.get(row.id), '该词条在当前 PR 中已无待合入译文。'), () => {
+    if (row.pendingValues?.length) heading.textContent = '待合入译文（提交时）';
+    else show(null, '暂时无法读取译文，请打开 GitHub PR 查看。');
+  });
+  return preview;
+}
+
 function renderEditor() {
   const pane = $('editor');
   const row = state.selected;
@@ -234,9 +281,7 @@ function renderEditor() {
   pane.replaceChildren(heading, make('p', 'source-label', '原文'), make('pre', 'source-text', row.source));
   if (row.note) pane.append(make('p', 'key-note', row.note));
   if (row.pendingPR) {
-    const link = make('a', 'key-note', `在 PR #${row.pendingPR} 中等待合入`);
-    link.href = '/pulls/?pr=' + row.pendingPR;
-    pane.append(link);
+    pane.append(pendingPreview(row));
   } else if (row.publicDraft && !draft) {
     pane.append(make('p', 'key-note', '有贡献者正在翻译这个词条。'));
   }
@@ -439,14 +484,16 @@ load(initialProject, params.get('locale'));
 loadSession();
 window.addEventListener('focus', refreshActivity);
 setInterval(() => { if (!document.hidden) refreshActivity(); }, 45000);
-$('draft-count').addEventListener('click', () => {
-  $('filter').value = 'draft';
-  state.group = '';
-  $('search').value = '';
-  state.page = 0;
-  renderGroups();
-  renderEntries();
-});
+for (const [id, filter] of [['draft-count', 'draft'], ['pending-label', 'pending']]) {
+  $(id).addEventListener('click', () => {
+    $('filter').value = filter;
+    state.group = '';
+    $('search').value = '';
+    state.page = 0;
+    renderGroups();
+    renderEntries();
+  });
+}
 $('project').addEventListener('change', () => load($('project').value));
 $('locale').addEventListener('change', () => load(state.project, $('locale').value));
 for (const [id, event] of [['search', 'input'], ['filter', 'change']]) {

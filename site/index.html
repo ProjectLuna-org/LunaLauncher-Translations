@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luna Launcher 翻译</title>
-  <link rel="stylesheet" href="/workbench.css?v=2">
-  <script type="module" src="/workbench.js?v=3"></script>
+  <link rel="stylesheet" href="/workbench.css?v=4">
+  <script type="module" src="/workbench.js?v=5"></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,12 +23,14 @@
     <section class="workspace-bar" aria-label="翻译选择">
       <label>项目 <select id="project"><option value="classic">Classic UI</option><option value="neo">NeoUI</option></select></label>
       <label>语言 <select id="locale" disabled></select></label>
-      <div class="coverage">
-        <progress id="progress" max="1" value="0" aria-label="翻译进度"></progress>
-        <span id="progress-label"></span>
+      <div class="coverage" role="group" aria-label="翻译进度">
+        <span id="coverage-bar" class="coverage-bar" aria-hidden="true"></span>
+        <span id="progress-label" class="status done" hidden></span>
+        <button id="draft-count" class="status draft" type="button" hidden></button>
+        <button id="pending-label" class="status pending" type="button" hidden></button>
+        <span id="unfinished-label" class="status unfinished" hidden></span>
         <span id="missing-label" class="status missing" hidden></span>
       </div>
-      <button id="draft-count" hidden>有草稿</button>
       <button id="review" class="primary" disabled>提交 PR</button>
     </section>
     <div id="my-pulls" class="my-pulls" hidden></div>

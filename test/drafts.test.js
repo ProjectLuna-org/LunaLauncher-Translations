@@ -51,7 +51,7 @@ test('D1 drafts, public markers, submitted PR and authoritative merged translati
   assert.deepEqual((await loadDrafts(db, author)).drafts[0].edits, []);
   await assert.rejects(storeDraft(db, author, { ...draft, revision }), { status: 409 });
   const opened = await activity();
-  assert.deepEqual(opened.pending.map(row => ({ ...row })), [{ marker: shared.drafts[0], pr: 5 }]);
+  assert.deepEqual(opened.pending, [{ marker: shared.drafts[0], pr: 5, values: [edit.after[0]] }]);
   assert.equal(opened.drafts.length, 0);
   assert.equal(opened.published, null);
   await markMerge(db, 5, mainSha);

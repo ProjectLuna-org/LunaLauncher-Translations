@@ -47,8 +47,16 @@ main { padding: 16px 24px 0; max-width: 1760px; margin: 0 auto; }
 }
 .workspace-bar label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .workspace-bar select { min-width: 124px; max-width: 250px; }
-.coverage { margin-right: auto; display: flex; align-items: center; gap: 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
-progress { width: 100px; height: 9px; accent-color: var(--green); }
+.coverage { margin-right: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.coverage-bar { display: flex; width: 112px; height: 8px; margin-right: 4px; overflow: hidden; border-radius: 8px; background: var(--line); }
+.coverage-bar span { flex-basis: 0; min-width: 2px; }
+.coverage-bar [data-status="done"] { background: var(--green); }
+.coverage-bar [data-status="draft"] { background: var(--accent); }
+.coverage-bar [data-status="pending"] { background: #bf7e14; }
+.coverage-bar [data-status="unfinished"] { background: #8150a8; }
+.coverage-bar [data-status="missing"] { background: #bfc8d3; }
+.coverage button.status { border: 1px solid transparent; min-height: 0; }
+.coverage button.status:hover { border-color: currentColor; }
 .notice {
   padding: 10px 13px; margin: 0 0 12px; border: 1px solid #c9d9ef; background: var(--selected);
   border-radius: 5px; line-height: 1.45;
@@ -67,8 +75,10 @@ progress { width: 100px; height: 9px; accent-color: var(--green); }
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline;
   width: 100%; min-height: 36px; text-align: left; border-radius: 0; border: 0; padding: 8px 13px;
 }
-.group span:first-child, .entry-context { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.group span:last-child { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.group > span:first-child, .entry-context { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.group > span:nth-child(2) { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group .coverage-bar { grid-column: 1 / -1; width: 100%; height: 4px; margin: 0; }
+#groups .group { gap: 5px 8px; }
 .group[aria-pressed="true"], .entry[aria-pressed="true"] { background: var(--selected); box-shadow: inset 3px 0 var(--accent); }
 .group:focus-visible, .entry:focus-visible { outline-offset: -3px; }
 .filters { padding: 10px; display: flex; gap: 8px; border-bottom: 1px solid var(--line); }
@@ -84,7 +94,7 @@ progress { width: 100px; height: 9px; accent-color: var(--green); }
 .status.done { color: var(--green); background: #e8f6ee; }
 .status.done::before, .status.unfinished::before, .status.draft::before { background: currentColor; }
 .status.missing { color: #49566a; background: #eef1f5; }
-.status.unfinished { color: var(--amber); background: #fff3d8; }
+.status.unfinished { color: #694087; background: #f5edfc; }
 .status.draft { color: var(--accent); background: #eaf2ff; }
 .pagination { border-top: 1px solid var(--line); display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
 .pagination span { margin-right: auto; font-size: 12px; color: var(--muted); }
@@ -101,6 +111,8 @@ progress { width: 100px; height: 9px; accent-color: var(--green); }
 .editor textarea[readonly] { background: var(--bg); }
 .key-note, .empty, .editor-footer { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .key-note { overflow-wrap: anywhere; margin: 12px 0; }
+.pending-preview .source-text { background: #fff8e8; }
+.pending-preview .source-text + .source-text { margin-top: 5px; }
 .empty { padding: 8px 12px; }
 .editor > .empty { padding: 0; }
 .editor-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -128,6 +140,7 @@ dialog::backdrop { background: #18283e55; }
   .groups h2 { display: none; }
   #groups { display: flex; overflow: auto; }
   .group { display: flex; width: auto; flex-shrink: 0; }
+  #groups .group { display: grid; }
   .group[aria-pressed="true"] { box-shadow: inset 0 -2px var(--accent); }
   .entries { border-right: 0; height: 270px; border-bottom: 1px solid var(--line); }
   .workspace-bar { gap: 8px 12px; }
