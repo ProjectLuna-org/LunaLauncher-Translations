@@ -52,7 +52,7 @@ function notify(message, link) {
   node.replaceChildren(message);
   if (link) {
     const anchor = make('a', null, `查看 PR #${link.number}`);
-    anchor.href = link.url;
+    anchor.href = '/pulls/?pr=' + link.number;
     node.append(' ', anchor);
   }
   node.hidden = !message;

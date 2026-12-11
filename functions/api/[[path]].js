@@ -2,13 +2,73 @@
 import { InputError, parseSubmission } from '../../server/catalog.js';
 import { github, submitTranslation } from '../../server/github.js';
 import { callback, clearSession, configured, login, readSession } from '../../server/oauth.js';
+import { conversation, listPulls, pullDetails, pullFiles, reviewerAccess, submitReview } from '../../server/pulls.js';
 
 function json(value, status = 200, additional = {}) {
   return Response.json(value, { status, headers: { 'Cache-Control': 'no-store', ...additional } });
 }
 
+async function pullRequestRoute(request, env, url) {
+  const match = /^\/api\/pulls\/([1-9][0-9]{0,8})(?:\/(conversation|files|review))?$/.exec(url.pathname);
+  const isList = url.pathname === '/api/pulls';
+  const isAccess = url.pathname === '/api/pulls/access';
+  if (!match && !isList && !isAccess) return json({ error: '页面不存在。' }, 404);
+  const number = Number(match?.[1]);
+  const section = match?.[2];
+  const review = section === 'review';
+  try {
+    if (review || isAccess) {
+      if (request.method !== (review ? 'POST' : 'GET')) return json({ error: '请求方式无效。' }, 405);
+      if (url.origin !== env.SITE_ORIGIN || (review && request.headers.get('Origin') !== url.origin)) {
+        return json({ error: '当前页面来源无法提交请求。' }, 403);
+      }
+      const session = await readSession(env, request);
+      if (isAccess) return json(await reviewerAccess(session));
+      if (!session) return json({ error: '请先登录 GitHub。' }, 401);
+      if (!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type') ?? '')) {
+        return json({ error: '请求格式无效。' }, 415);
+      }
+      let payload;
+      try { payload = await request.json(); }
+      catch { return json({ error: '无法读取审核内容。' }, 400); }
+      const result = await submitReview(session, number, payload);
+      const conversationURL = new URL(`/api/pulls/${number}/conversation`, url.origin);
+      try { await globalThis.caches?.default?.delete(conversationURL.href); } catch {}
+      return json(result);
+    }
+    if (request.method !== 'GET') return json({ error: '请求方式无效。' }, 405);
+    // Only public GitHub data is cached, with a short lifetime for recent discussions.
+    const cacheURL = new URL(url.pathname, url.origin);
+    if (isList) for (const key of ['state', 'page']) {
+      if (url.searchParams.has(key)) cacheURL.searchParams.set(key, url.searchParams.get(key));
+    }
+    const cache = globalThis.caches?.default;
+    const cached = await cache?.match(cacheURL.href);
+    if (cached) return cached;
+    const load = { conversation, files: pullFiles }[section] ?? pullDetails;
+    const value = isList ? await listPulls(url.searchParams) : await load(number);
+    const response = json(value, 200, { 'Cache-Control': 'public, max-age=20' });
+    if (cache) {
+      try { await cache.put(cacheURL.href, response.clone()); } catch {}
+    }
+    return response;
+  } catch (error) {
+    if (error instanceof InputError) return json({ error: error.message }, error.status);
+    if (error.status === 401) return json({ error: 'GitHub 授权已失效，请重新登录。' }, 401,
+      { 'Set-Cookie': clearSession(request) });
+    if (error.status === 404) return json({ error: '找不到这个 PR。' }, 404);
+    if (review && error.status === 422) return json({ error: 'GitHub 未接受审核，请刷新或在 GitHub 上查看。' }, 422);
+    if ([403, 429].includes(error.status)) return json({ error: '暂时无法访问 GitHub，请稍后重试。' }, 503);
+    console.error('GitHub PR request failed', error.status ?? error.name);
+    return json({ error: '暂时无法读取或提交 PR，请稍后重试。' }, 502);
+  }
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
+  if (url.pathname === '/api/pulls' || url.pathname.startsWith('/api/pulls/')) {
+    return pullRequestRoute(request, env, url);
+  }
   if (request.method === 'GET') {
     if (url.pathname === '/api/auth/login') return login(env, request);
     if (url.pathname === '/api/auth/callback') return callback(env, request, token => github(token, '/user'));

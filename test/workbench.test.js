@@ -151,3 +151,68 @@ test('OAuth validates state and PKCE, and submits via the user fork with retry s
   assert.equal(writes, 1);
   assert.equal(JSON.parse(translated).menu.welcome, '欢迎，{name}');
 });
+
+test('PRs and discussion are public, and review checks current write access and revisions', async t => {
+  const pr = { number: 4, title: 'Translate Classic UI into zh', user: { login: 'author', id: 100 },
+    state: 'open', draft: false, base: { sha: base, ref: 'main' }, head: { sha: commit, label: 'author:translations' },
+    changed_files: 1 };
+  let canPush = true;
+  let reviewCount = 0;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    const { pathname } = new URL(url);
+    if (pathname === '/login/oauth/access_token') return Response.json({ access_token: 'reviewer-token', scope: 'public_repo' });
+    if (pathname === '/user') return Response.json({ id: 42, login: 'reviewer' });
+    if (pathname === upstream) {
+      assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
+      return Response.json({ permissions: { push: canPush } });
+    }
+    if (pathname === upstream + '/pulls') {
+      assert.equal(init.headers.Authorization, undefined);
+      return Response.json([pr]);
+    }
+    if (pathname === upstream + '/pulls/4') return Response.json(pr);
+    if (pathname === upstream + '/pulls/4/files') return Response.json([{ filename: 'classic/zh.ts', patch: '-old\n+new' }]);
+    if (pathname === upstream + '/issues/4/comments') return Response.json([{ id: 1, body: 'Discussion' }]);
+    if (pathname === upstream + '/pulls/4/comments') return Response.json([
+      { id: 2, path: 'classic/zh.ts', body: 'Inline comment' },
+      { id: 3, in_reply_to_id: 2, body: 'Inline reply' },
+    ]);
+    if (pathname === upstream + '/pulls/4/reviews') {
+      if (init.method === 'GET') return Response.json([{ id: 4, body: 'Previous review', state: 'COMMENTED' }]);
+      assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
+      assert.deepEqual(JSON.parse(init.body), { event: 'APPROVE', body: '', commit_id: commit });
+      reviewCount++;
+      return Response.json({ state: 'APPROVED' });
+    }
+    assert.fail('Unexpected GitHub request ' + pathname);
+  });
+
+  assert.equal((await (await invoke('/api/pulls')).json()).pulls[0].number, 4);
+  assert.equal((await (await invoke('/api/pulls/4/files')).json()).files[0].patch, '-old\n+new');
+  const { messages } = await (await invoke('/api/pulls/4/conversation')).json();
+  assert.deepEqual(messages.map(message => message.kind), ['comment', 'review', 'inline']);
+  assert.equal(messages[2].replies[0].body, 'Inline reply');
+
+  const start = await invoke('/api/auth/login?pr=4');
+  const oauthState = new URL(start.headers.get('Location')).searchParams.get('state');
+  const oauthCookie = start.headers.getSetCookie()[0].split(';')[0];
+  const finish = await invoke('/api/auth/callback?code=code&state=' + oauthState, { cookies: oauthCookie });
+  assert.equal(finish.headers.get('Location'), '/pulls/?pr=4');
+  const cookie = finish.headers.getSetCookie()[1].split(';')[0];
+  const body = { event: 'APPROVE', head: commit, base };
+  const submit = (options = {}, payload = body) => invoke('/api/pulls/4/review', { cookies: cookie, origin: site, body: payload, ...options });
+  assert.equal((await submit({ cookies: null })).status, 401);
+  assert.equal((await submit({ origin: 'https://elsewhere.example' })).status, 403);
+  assert.equal((await (await invoke('/api/pulls/access', { cookies: cookie })).json()).canReview, true);
+  canPush = false;
+  assert.equal((await submit()).status, 403);
+  canPush = true;
+  pr.user.id = 42;
+  assert.equal((await submit()).status, 403);
+  pr.user.id = 100;
+  assert.equal((await submit({}, { ...body, head: base })).status, 409);
+  assert.equal((await submit({}, { ...body, event: 'REQUEST_CHANGES' })).status, 422);
+  assert.equal(reviewCount, 0);
+  assert.equal((await (await submit()).json()).state, 'APPROVED');
+  assert.equal(reviewCount, 1);
+});

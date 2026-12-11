@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import { InputError, patchClassic, patchNeo } from './catalog.js';
 
-const upstream = 'ProjectLuna-org/LunaLauncher-Translations';
+export const upstream = 'ProjectLuna-org/LunaLauncher-Translations';
 const main = 'main';
 const apiURL = 'https://api.github.com';
 
@@ -17,7 +17,7 @@ export async function github(token, path, { method = 'GET', body, raw = false, m
     method,
     headers: {
       Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
-      Authorization: 'Bearer ' + token,
+      ...(token ? { Authorization: 'Bearer ' + token } : {}),
       'Content-Type': 'application/json',
       'User-Agent': 'LunaLauncher-Translations',
       'X-GitHub-Api-Version': '2022-11-28',

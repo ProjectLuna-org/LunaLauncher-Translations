@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻译 PR · Luna Launcher</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/pulls/pulls.css">
+  <script type="module" src="/pulls/pulls.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◐</span><span>Luna Launcher</span><span class="brand-section">翻译 PR</span></div>
+    <nav aria-label="项目链接">
+      <a href="/">翻译工作台</a>
+      <a id="login" class="button" href="/api/auth/login" hidden>登录 GitHub</a>
+      <span id="identity" hidden></span>
+    </nav>
+  </header>
+  <main class="pulls">
+    <a id="back" href="/pulls/" hidden>← 全部 PR</a>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="list" hidden>
+      <h1>翻译 PR</h1>
+      <div class="pull-toolbar">
+        <label>状态 <select id="state"><option value="open">开放中</option><option value="closed">已关闭 / 已合并</option><option value="all">全部</option></select></label>
+        <form id="find"><label for="number" class="sr-only">PR 编号</label><input id="number" type="number" min="1" max="999999999" required placeholder="PR 编号"><button>打开</button></form>
+      </div>
+      <ul id="pull-list" class="pull-list"></ul>
+      <div class="pull-toolbar pagination"><button id="previous">上一页</button><button id="next">下一页</button></div>
+    </section>
+    <section id="detail" hidden>
+      <h1 id="title"></h1>
+      <div class="pull-toolbar">
+        <div id="metadata"></div>
+        <a id="github">在 GitHub 查看 ↗</a>
+      </div>
+      <nav class="pull-tabs" aria-label="PR 详情">
+        <a id="discussion">讨论</a>
+        <a id="files">文件变更</a>
+        <button id="refresh">刷新</button>
+      </nav>
+      <div id="content" aria-live="polite"></div>
+      <section id="review-box" class="pull-review" hidden>
+        <h2>审核译文</h2>
+        <p id="review-hint"></p>
+        <label for="review-body">审核说明</label>
+        <textarea id="review-body" rows="4" maxlength="10000"></textarea>
+        <div class="pull-toolbar">
+          <button id="reject">请求修改</button>
+          <button id="approve" class="primary">批准</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="confirm-review">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p>审核会以当前 GitHub 账户的身份发布到这个 PR。</p>
+      <div class="dialog-actions"><button value="cancel">返回</button><button value="confirm" class="primary">发布审核</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

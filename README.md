@@ -15,6 +15,8 @@ Luna Launcher 的 Classic UI 和 NeoUI 翻译资源。翻译通过 GitHub pull r
 
 也可以在 Luna 翻译工作台搜索词条、保存草稿并用 GitHub 账户提交 PR。登录使用 GitHub OAuth App 的 `public_repo` 权限。工作台会在投稿人自己的公开 fork 创建分支，并向本仓库提交 PR。草稿存在当前浏览器，提交成功后清除。每次可以提交同一个语言文件的最多 100 条译文。[打开工作台](https://i18n.sirrus.cc/)
 
+PR 清单向访客开放，可按状态浏览或按编号打开。详情页从 GitHub 显示 PR 说明、讨论、行内评论、审核和文件变更。有翻译仓库写权限的维护者登录后，可在文件变更页批准 PR 或请求修改，审核记录会写回对应 GitHub PR。[查看翻译 PR](https://i18n.sirrus.cc/pulls/)
+
 Classic 和 NeoUI 翻译采用 [Apache 2.0](LICENSE)。工作台与 OAuth 代码采用 [MPL 2.0](LICENSE-MPL-2.0)。详细来源见 [NOTICE.md](NOTICE.md)。
 
 ## 浏览器 Agent
