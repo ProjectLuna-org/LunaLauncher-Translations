@@ -2009,35 +2009,35 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished" />
+            <translation>状态</translation>
         </message>
         <message>
             <source>Installed:</source>
-            <translation type="unfinished" />
+            <translation>已安装：</translation>
         </message>
         <message>
             <source>Checking...</source>
-            <translation type="unfinished" />
+            <translation>正在检查…</translation>
         </message>
         <message>
             <source>Version:</source>
-            <translation type="unfinished" />
+            <translation>版本：</translation>
         </message>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>File Size:</source>
-            <translation type="unfinished" />
+            <translation>文件大小：</translation>
         </message>
         <message>
             <source>Location:</source>
-            <translation type="unfinished" />
+            <translation>位置：</translation>
         </message>
         <message>
             <source>Download</source>
-            <translation type="unfinished" />
+            <translation>下载</translation>
         </message>
         <message>
             <source>Download Source:</source>
@@ -2049,11 +2049,11 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>Download / Update</source>
-            <translation type="unfinished" />
+            <translation>下载 / 更新</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation type="unfinished" />
+            <translation>删除</translation>
         </message>
         <message>
             <source>Usage</source>
@@ -2073,27 +2073,27 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>Yes</source>
-            <translation type="unfinished" />
+            <translation>是</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished" />
+            <translation>未知</translation>
         </message>
         <message>
             <source>%1 MB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 MB（%2 字节）</translation>
         </message>
         <message>
             <source>%1 KB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 KB（%2 字节）</translation>
         </message>
         <message>
             <source>No</source>
-            <translation type="unfinished" />
+            <translation>否</translation>
         </message>
         <message>
             <source>Download Complete</source>
-            <translation type="unfinished" />
+            <translation>下载完成</translation>
         </message>
         <message>
             <source>authlib-injector has been successfully downloaded.</source>
@@ -2101,7 +2101,7 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>Download Failed</source>
-            <translation type="unfinished" />
+            <translation>下载失败</translation>
         </message>
         <message>
             <source>Failed to download authlib-injector. Please check your internet connection and try again.</source>
@@ -2109,7 +2109,7 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>File Not Found</source>
-            <translation type="unfinished" />
+            <translation>文件未找到</translation>
         </message>
         <message>
             <source>authlib-injector is not installed.</source>
@@ -2129,7 +2129,7 @@ This will prevent Yggdrasil authentication from working until you download it ag
         </message>
         <message>
             <source>Deleted</source>
-            <translation type="unfinished" />
+            <translation>已删除</translation>
         </message>
         <message>
             <source>authlib-injector has been deleted.</source>
@@ -2137,7 +2137,7 @@ This will prevent Yggdrasil authentication from working until you download it ag
         </message>
         <message>
             <source>Delete Failed</source>
-            <translation type="unfinished" />
+            <translation>删除失败</translation>
         </message>
         <message>
             <source>Failed to delete authlib-injector.
@@ -2151,7 +2151,7 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>authlib-injector</source>
-            <translation type="unfinished" />
+            <translation>authlib-injector</translation>
         </message>
     </context>
     <context>
@@ -9650,39 +9650,39 @@ Please update %1!</source>
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished" />
+            <translation>状态</translation>
         </message>
         <message>
             <source>Installed:</source>
-            <translation type="unfinished" />
+            <translation>已安装：</translation>
         </message>
         <message>
             <source>Checking...</source>
-            <translation type="unfinished" />
+            <translation>正在检查…</translation>
         </message>
         <message>
             <source>File Size:</source>
-            <translation type="unfinished" />
+            <translation>文件大小：</translation>
         </message>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>Location:</source>
-            <translation type="unfinished" />
+            <translation>位置：</translation>
         </message>
         <message>
             <source>Download</source>
-            <translation type="unfinished" />
+            <translation>下载</translation>
         </message>
         <message>
             <source>Download / Update</source>
-            <translation type="unfinished" />
+            <translation>下载 / 更新</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation type="unfinished" />
+            <translation>删除</translation>
         </message>
         <message>
             <source>Usage</source>
@@ -9694,23 +9694,23 @@ Please update %1!</source>
         </message>
         <message>
             <source>Yes</source>
-            <translation type="unfinished" />
+            <translation>是</translation>
         </message>
         <message>
             <source>%1 MB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 MB（%2 字节）</translation>
         </message>
         <message>
             <source>%1 KB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 KB（%2 字节）</translation>
         </message>
         <message>
             <source>No</source>
-            <translation type="unfinished" />
+            <translation>否</translation>
         </message>
         <message>
             <source>Download Complete</source>
-            <translation type="unfinished" />
+            <translation>下载完成</translation>
         </message>
         <message>
             <source>nide8auth has been successfully downloaded.</source>
@@ -9718,7 +9718,7 @@ Please update %1!</source>
         </message>
         <message>
             <source>Download Failed</source>
-            <translation type="unfinished" />
+            <translation>下载失败</translation>
         </message>
         <message>
             <source>Failed to download nide8auth. Please check your internet connection and try again.</source>
@@ -9726,7 +9726,7 @@ Please update %1!</source>
         </message>
         <message>
             <source>File Not Found</source>
-            <translation type="unfinished" />
+            <translation>文件未找到</translation>
         </message>
         <message>
             <source>nide8auth is not installed.</source>
@@ -9746,7 +9746,7 @@ This will prevent UnifiedPass authentication from working until you download it 
         </message>
         <message>
             <source>Deleted</source>
-            <translation type="unfinished" />
+            <translation>已删除</translation>
         </message>
         <message>
             <source>nide8auth has been deleted.</source>
@@ -9754,7 +9754,7 @@ This will prevent UnifiedPass authentication from working until you download it 
         </message>
         <message>
             <source>Delete Failed</source>
-            <translation type="unfinished" />
+            <translation>删除失败</translation>
         </message>
         <message>
             <source>Failed to delete nide8auth.
@@ -9768,7 +9768,7 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>nide8auth</source>
-            <translation type="unfinished" />
+            <translation>nide8auth</translation>
         </message>
     </context>
     <context>
@@ -16899,11 +16899,11 @@ inheritsFrom is missing</source>
         </message>
         <message>
             <source>Now monitoring for player changes...</source>
-            <translation type="unfinished" />
+            <translation>开始监控玩家变化...</translation>
         </message>
         <message>
             <source>Player list updated (index: %1)</source>
-            <translation type="unfinished" />
+            <translation>玩家列表已更新（索引：%1）</translation>
         </message>
         <message>
             <source>Terracotta is not running.</source>
@@ -16911,11 +16911,11 @@ inheritsFrom is missing</source>
         </message>
         <message>
             <source>Not Running</source>
-            <translation type="unfinished" />
+            <translation>未运行</translation>
         </message>
         <message>
             <source>Refreshing state...</source>
-            <translation type="unfinished" />
+            <translation>正在刷新状态…</translation>
         </message>
         <message>
             <source>Failed to fetch state. Is Terracotta server running?</source>
@@ -16923,11 +16923,11 @@ inheritsFrom is missing</source>
         </message>
         <message>
             <source>Error</source>
-            <translation type="unfinished" />
+            <translation>错误</translation>
         </message>
         <message>
             <source>Start Server</source>
-            <translation type="unfinished" />
+            <translation>启动服务器</translation>
         </message>
         <message>
             <source>Start the Terracotta server</source>
@@ -16943,39 +16943,39 @@ inheritsFrom is missing</source>
         </message>
         <message>
             <source>Missing Player Name</source>
-            <translation type="unfinished" />
+            <translation>缺少玩家名称</translation>
         </message>
         <message>
             <source>Please enter a player name.</source>
-            <translation type="unfinished" />
+            <translation>请输入玩家名称。</translation>
         </message>
         <message>
             <source>Starting scanning mode for player: %1</source>
-            <translation type="unfinished" />
+            <translation>为玩家启动扫描模式：%1</translation>
         </message>
         <message>
             <source>Successfully entered scanning mode. Waiting for room creation...</source>
-            <translation type="unfinished" />
+            <translation>已成功进入扫描模式。等待创建房间...</translation>
         </message>
         <message>
             <source>Failed to enter scanning mode.</source>
-            <translation type="unfinished" />
+            <translation>进入扫描模式失败。</translation>
         </message>
         <message>
             <source>Missing Room Code</source>
-            <translation type="unfinished" />
+            <translation>缺少房间码</translation>
         </message>
         <message>
             <source>Please enter a room code.</source>
-            <translation type="unfinished" />
+            <translation>请输入房间码。</translation>
         </message>
         <message>
             <source>Joining room: %1 as player: %2</source>
-            <translation type="unfinished" />
+            <translation>加入房间：%1，玩家：%2</translation>
         </message>
         <message>
             <source>Successfully joined room. Waiting for connection...</source>
-            <translation type="unfinished" />
+            <translation>已成功加入房间。等待连接...</translation>
         </message>
         <message>
             <source>Failed to join room. Check the room code and try again.</source>
@@ -16983,7 +16983,7 @@ inheritsFrom is missing</source>
         </message>
         <message>
             <source>Join Failed</source>
-            <translation type="unfinished" />
+            <translation>加入失败</translation>
         </message>
         <message>
             <source>Failed to join the room. The room code may be invalid or the room is full.</source>
@@ -16991,15 +16991,15 @@ inheritsFrom is missing</source>
         </message>
         <message>
             <source>Closing room and returning to idle...</source>
-            <translation type="unfinished" />
+            <translation>关闭房间并返回空闲状态...</translation>
         </message>
         <message>
             <source>Room closed successfully. Back to idle state.</source>
-            <translation type="unfinished" />
+            <translation>房间关闭成功。返回空闲状态。</translation>
         </message>
         <message>
             <source>Failed to close room.</source>
-            <translation type="unfinished" />
+            <translation>关闭房间失败。</translation>
         </message>
         <message>
             <source>Are you sure you want to stop the Terracotta server?
@@ -17023,7 +17023,7 @@ This will gracefully shut down the server and close all connections.</source>
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished" />
+            <translation>已停止</translation>
         </message>
         <message>
             <source>Starting Terracotta server...</source>
@@ -17031,7 +17031,7 @@ This will gracefully shut down the server and close all connections.</source>
         </message>
         <message>
             <source>Cleaning up existing process...</source>
-            <translation type="unfinished" />
+            <translation>正在清理现有进程...</translation>
         </message>
         <message>
             <source>Terracotta server started successfully.</source>
@@ -17039,7 +17039,7 @@ This will gracefully shut down the server and close all connections.</source>
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished" />
+            <translation>已连接</translation>
         </message>
         <message>
             <source>Failed to start Terracotta server. Please check if it is installed.</source>
@@ -17047,7 +17047,7 @@ This will gracefully shut down the server and close all connections.</source>
         </message>
         <message>
             <source>Failed</source>
-            <translation type="unfinished" />
+            <translation>失败</translation>
         </message>
         <message>
             <source>Are you sure you want to restart the Terracotta server?
@@ -17079,27 +17079,27 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Emergency stop initiated...</source>
-            <translation type="unfinished" />
+            <translation>正在执行紧急停止...</translation>
         </message>
         <message>
             <source>Emergency stop successful.</source>
-            <translation type="unfinished" />
+            <translation>紧急停止成功。</translation>
         </message>
         <message>
             <source>Emergency stop failed.</source>
-            <translation type="unfinished" />
+            <translation>紧急停止失败。</translation>
         </message>
         <message>
             <source>No Room Code</source>
-            <translation type="unfinished" />
+            <translation>没有房间码</translation>
         </message>
         <message>
             <source>No room code to copy. Create or join a room first.</source>
-            <translation type="unfinished" />
+            <translation>没有可复制的房间码。请先创建或加入房间。</translation>
         </message>
         <message>
             <source>Room code copied to clipboard: %1</source>
-            <translation type="unfinished" />
+            <translation>房间码已复制到剪贴板：%1</translation>
         </message>
         <message>
             <source>Fetching logs from Terracotta server...</source>
@@ -17107,15 +17107,15 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Logs fetched successfully.</source>
-            <translation type="unfinished" />
+            <translation>已获取日志。</translation>
         </message>
         <message>
             <source>Failed to fetch logs.</source>
-            <translation type="unfinished" />
+            <translation>无法获取日志。</translation>
         </message>
         <message>
             <source>&lt;h3&gt;Terracotta P2P Multiplayer&lt;/h3&gt;&lt;p&gt;&lt;b&gt;P2P Multiplayer Integration for Luna Launcher&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This feature integrates with Terracotta, a P2P multiplayer solution for Minecraft.&lt;/p&gt;&lt;h4&gt;Terracotta Project&lt;/h4&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; burningtnt&lt;br&gt;&lt;b&gt;Project URL:&lt;/b&gt; &lt;a href="https://github.com/burningtnt/Terracotta"&gt;https://github.com/burningtnt/Terracotta&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;License&lt;/h4&gt;&lt;p&gt;Terracotta is licensed under &lt;b&gt;AGPL-3.0&lt;/b&gt; with the following exception:&lt;/p&gt;&lt;p&gt;&lt;i&gt;"Your program通过本作品提供的进程间通信接口（如 HTTP API）与未经修改的本作品应用程序进行交互，不构成衍生作品。"&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Translation: "Your program's interaction with an unmodified copy of this workthrough the inter-process communication interfaces provided by this work (such as HTTP APIs)does not constitute a derivative work."&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;Integration Notice&lt;/h4&gt;&lt;p&gt;This integration communicates with the standalone Terracotta binary via its HTTP API only,which is explicitly permitted under Terracotta's license exception.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This is a temporary solution. A future version will replace this with a custom implementation.&lt;/p&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;h3&gt;Terracotta P2P 多人联机&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Luna Launcher 的 P2P 多人联机集成&lt;/b&gt;&lt;/p&gt;&lt;p&gt;此功能集成了 Terracotta，一款面向 Minecraft 的 P2P 多人联机解决方案。&lt;/p&gt;&lt;h4&gt;Terracotta 项目&lt;/h4&gt;&lt;p&gt;&lt;b&gt;开发者：&lt;/b&gt; burningtnt&lt;br&gt;&lt;b&gt;项目地址：&lt;/b&gt; &lt;a href="https://github.com/burningtnt/Terracotta"&gt;https://github.com/burningtnt/Terracotta&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;许可证&lt;/h4&gt;&lt;p&gt;Terracotta 采用 &lt;b&gt;AGPL-3.0&lt;/b&gt; 许可证，并包含以下例外条款：&lt;/p&gt;&lt;p&gt;&lt;i&gt;"Your program通过本作品提供的进程间通信接口（如 HTTP API）与未经修改的本作品应用程序进行交互，不构成衍生作品。"&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;英文译文："Your program's interaction with an unmodified copy of this work through the inter-process communication interfaces provided by this work (such as HTTP APIs) does not constitute a derivative work."&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;集成说明&lt;/h4&gt;&lt;p&gt;此集成仅通过 HTTP API 与独立运行的 Terracotta 程序通信，Terracotta 的许可例外明确允许这种用法。&lt;/p&gt;&lt;p&gt;&lt;b&gt;注意：&lt;/b&gt;这是一种临时方案，未来版本将替换为自有实现。&lt;/p&gt;</translation>
         </message>
         <message>
             <source>Terracotta server is now available.</source>
@@ -17127,51 +17127,51 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>Host</source>
-            <translation type="unfinished" />
+            <translation>房主</translation>
         </message>
         <message>
             <source>Guest</source>
-            <translation type="unfinished" />
+            <translation>访客</translation>
         </message>
         <message>
             <source>Local</source>
-            <translation type="unfinished" />
+            <translation>本机</translation>
         </message>
         <message>
             <source>Host Scanning</source>
-            <translation type="unfinished" />
+            <translation>房主正在搜索</translation>
         </message>
         <message>
             <source>Host Starting</source>
-            <translation type="unfinished" />
+            <translation>房主正在启动</translation>
         </message>
         <message>
             <source>Host Ready</source>
-            <translation type="unfinished" />
+            <translation>房主已就绪</translation>
         </message>
         <message>
             <source>Guest Connecting</source>
-            <translation type="unfinished" />
+            <translation>访客正在连接</translation>
         </message>
         <message>
             <source>Guest Starting</source>
-            <translation type="unfinished" />
+            <translation>访客正在启动</translation>
         </message>
         <message>
             <source>Guest Connected</source>
-            <translation type="unfinished" />
+            <translation>访客已连接</translation>
         </message>
         <message>
             <source>Exception</source>
-            <translation type="unfinished" />
+            <translation>异常</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished" />
+            <translation>未知</translation>
         </message>
         <message>
             <source>Open your Minecraft world, press Esc, and click 'Open to LAN' to start the LAN server.</source>
@@ -17179,15 +17179,15 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Starting your room... The server will be ready shortly.</source>
-            <translation type="unfinished" />
+            <translation>正在开启房间，服务器即将就绪。</translation>
         </message>
         <message>
             <source>Your room is ready! Share the room code with friends so they can join.</source>
-            <translation type="unfinished" />
+            <translation>房间已就绪！将房间码分享给好友即可邀请他们加入。</translation>
         </message>
         <message>
             <source>Connecting to the host room... This may take a moment.</source>
-            <translation type="unfinished" />
+            <translation>正在连接房主的房间，可能需要稍等片刻。</translation>
         </message>
         <message>
             <source>Setting up connection to the Minecraft server...</source>
@@ -17195,15 +17195,15 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Connected! You can now join the game using the connection URL above.</source>
-            <translation type="unfinished" />
+            <translation>连接成功！现在可以使用上方显示的连接地址加入游戏。</translation>
         </message>
         <message>
             <source>An error occurred. Check the logs for details and try creating or joining a room again.</source>
-            <translation type="unfinished" />
+            <translation>发生错误。请查看日志了解详情，再尝试创建或加入房间。</translation>
         </message>
         <message>
             <source>Please wait...</source>
-            <translation type="unfinished" />
+            <translation>请稍候…</translation>
         </message>
         <message>
             <source>Started polling for state changes...</source>
@@ -17211,91 +17211,91 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Cannot connect to host</source>
-            <translation type="unfinished" />
+            <translation>无法连接到房主</translation>
         </message>
         <message>
             <source>Connection to host lost</source>
-            <translation type="unfinished" />
+            <translation>与房主的连接已断开</translation>
         </message>
         <message>
             <source>EasyTier crashed (guest)</source>
-            <translation type="unfinished" />
+            <translation>EasyTier 崩溃（访客端）</translation>
         </message>
         <message>
             <source>EasyTier crashed (host)</source>
-            <translation type="unfinished" />
+            <translation>EasyTier 崩溃（房主端）</translation>
         </message>
         <message>
             <source>Minecraft server closed</source>
-            <translation type="unfinished" />
+            <translation>Minecraft 服务器已关闭</translation>
         </message>
         <message>
             <source>Invalid server response</source>
-            <translation type="unfinished" />
+            <translation>服务器响应无效</translation>
         </message>
         <message>
             <source>Unknown error</source>
-            <translation type="unfinished" />
+            <translation>未知错误</translation>
         </message>
         <message>
             <source>Easiest</source>
-            <translation type="unfinished" />
+            <translation>最简单</translation>
         </message>
         <message>
             <source>Simple</source>
-            <translation type="unfinished" />
+            <translation>简单</translation>
         </message>
         <message>
             <source>Medium</source>
-            <translation type="unfinished" />
+            <translation>中等</translation>
         </message>
         <message>
             <source>Tough</source>
-            <translation type="unfinished" />
+            <translation>困难</translation>
         </message>
         <message>
             <source>Room closed: Minecraft game has exited.</source>
-            <translation type="unfinished" />
+            <translation>房间已关闭：Minecraft 游戏已退出。</translation>
         </message>
         <message>
             <source>You can start a new room whenever you're ready to play again.</source>
-            <translation type="unfinished" />
+            <translation>准备好继续游戏后，可以随时创建新房间。</translation>
         </message>
         <message>
             <source>Connection lost: The host closed the room or disconnected.</source>
-            <translation type="unfinished" />
+            <translation>连接已断开：房主关闭了房间或已掉线。</translation>
         </message>
         <message>
             <source>Connection failed: Unable to reach the host room.</source>
-            <translation type="unfinished" />
+            <translation>连接失败：无法访问房主的房间。</translation>
         </message>
         <message>
             <source>Error: EasyTier process crashed. Reason: %1</source>
-            <translation type="unfinished" />
+            <translation>错误：EasyTier 进程崩溃。原因：%1</translation>
         </message>
         <message>
             <source>Try restarting the Terracotta server.</source>
-            <translation type="unfinished" />
+            <translation>请尝试重启 Terracotta 服务器。</translation>
         </message>
         <message>
             <source>Protocol error: Received invalid response from server.</source>
-            <translation type="unfinished" />
+            <translation>协议错误：服务器返回了无效响应。</translation>
         </message>
         <message>
             <source>Exception occurred: %1</source>
-            <translation type="unfinished" />
+            <translation>发生异常：%1</translation>
         </message>
         <message>
             <source>Resetting to idle state...</source>
-            <translation type="unfinished" />
+            <translation>正在恢复到空闲状态…</translation>
         </message>
         <message>
             <source>Successfully reset to idle state.</source>
-            <translation type="unfinished" />
+            <translation>已恢复到空闲状态。</translation>
         </message>
         <message>
             <source>Failed to reset to idle state. You may need to restart the server.</source>
-            <translation type="unfinished" />
+            <translation>无法恢复到空闲状态，可能需要重启服务器。</translation>
         </message>
         <message>
             <source>Stopped polling state.</source>
@@ -17303,11 +17303,11 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Connected to Terracotta server at: %1 (Port: %2)</source>
-            <translation type="unfinished" />
+            <translation>已连接 Terracotta 服务器：%1（端口：%2）</translation>
         </message>
         <message>
             <source>Not connected to Terracotta server</source>
-            <translation type="unfinished" />
+            <translation>尚未连接 Terracotta 服务器</translation>
         </message>
         <message>
             <source>Terracotta Online</source>
@@ -17334,35 +17334,35 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished" />
+            <translation>状态</translation>
         </message>
         <message>
             <source>Installed:</source>
-            <translation type="unfinished" />
+            <translation>已安装：</translation>
         </message>
         <message>
             <source>Checking...</source>
-            <translation type="unfinished" />
+            <translation>正在检查…</translation>
         </message>
         <message>
             <source>Version:</source>
-            <translation type="unfinished" />
+            <translation>版本：</translation>
         </message>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>File Size:</source>
-            <translation type="unfinished" />
+            <translation>文件大小：</translation>
         </message>
         <message>
             <source>Location:</source>
-            <translation type="unfinished" />
+            <translation>位置：</translation>
         </message>
         <message>
             <source>Download</source>
-            <translation type="unfinished" />
+            <translation>下载</translation>
         </message>
         <message>
             <source>Select the download source for Terracotta:</source>
@@ -17370,23 +17370,23 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Download / Update</source>
-            <translation type="unfinished" />
+            <translation>下载 / 更新</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation type="unfinished" />
+            <translation>删除</translation>
         </message>
         <message>
             <source>Settings</source>
-            <translation type="unfinished" />
+            <translation>设置</translation>
         </message>
         <message>
             <source>Server URL:</source>
-            <translation type="unfinished" />
+            <translation>服务器地址：</translation>
         </message>
         <message>
             <source>http://localhost:12580</source>
-            <translation type="unfinished" />
+            <translation>http://localhost:12580</translation>
         </message>
         <message>
             <source>Startup Mode:</source>
@@ -17398,27 +17398,27 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Polling Interval:</source>
-            <translation type="unfinished" />
+            <translation>轮询间隔：</translation>
         </message>
         <message>
             <source> ms</source>
-            <translation type="unfinished" />
+            <translation> 毫秒</translation>
         </message>
         <message>
             <source>How often to refresh player list and status</source>
-            <translation type="unfinished" />
+            <translation>刷新玩家列表和状态的时间间隔</translation>
         </message>
         <message>
             <source>Max Log Lines:</source>
-            <translation type="unfinished" />
+            <translation>最大日志行数：</translation>
         </message>
         <message>
             <source> lines</source>
-            <translation type="unfinished" />
+            <translation> 行</translation>
         </message>
         <message>
             <source>Maximum log lines (0 = unlimited)</source>
-            <translation type="unfinished" />
+            <translation>最多保留的日志行数（0 表示不限）</translation>
         </message>
         <message>
             <source>Stop Terracotta when launcher closes</source>
@@ -17430,7 +17430,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Quick Actions</source>
-            <translation type="unfinished" />
+            <translation>快捷操作</translation>
         </message>
         <message>
             <source>Use the Online menu in the main window to manage rooms and connections.</source>
@@ -17438,15 +17438,15 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Open Online Panel</source>
-            <translation type="unfinished" />
+            <translation>打开联机面板</translation>
         </message>
         <message>
             <source>GitHub (Official)</source>
-            <translation type="unfinished" />
+            <translation>GitHub (官方)</translation>
         </message>
         <message>
             <source>Gitee (Mirror for China)</source>
-            <translation type="unfinished" />
+            <translation>Gitee (国内镜像)</translation>
         </message>
         <message>
             <source>Foreground (Controllable)</source>
@@ -17458,7 +17458,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Download Complete</source>
-            <translation type="unfinished" />
+            <translation>下载完成</translation>
         </message>
         <message>
             <source>Terracotta has been successfully downloaded.</source>
@@ -17466,7 +17466,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Download Failed</source>
-            <translation type="unfinished" />
+            <translation>下载失败</translation>
         </message>
         <message>
             <source>Failed to download Terracotta. Please check your internet connection and try again.</source>
@@ -17474,7 +17474,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>File Not Found</source>
-            <translation type="unfinished" />
+            <translation>文件未找到</translation>
         </message>
         <message>
             <source>Terracotta is not installed.</source>
@@ -17494,7 +17494,7 @@ This will prevent P2P multiplayer from working until you download it again.</sou
         </message>
         <message>
             <source>Deleted</source>
-            <translation type="unfinished" />
+            <translation>已删除</translation>
         </message>
         <message>
             <source>Terracotta has been deleted.</source>
@@ -17502,7 +17502,7 @@ This will prevent P2P multiplayer from working until you download it again.</sou
         </message>
         <message>
             <source>Delete Failed</source>
-            <translation type="unfinished" />
+            <translation>删除失败</translation>
         </message>
         <message>
             <source>Failed to delete Terracotta.
@@ -17516,27 +17516,27 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>&lt;h3&gt;Terracotta P2P Multiplayer&lt;/h3&gt;&lt;p&gt;&lt;b&gt;P2P Multiplayer Integration for Luna Launcher&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This feature integrates with Terracotta, a P2P multiplayer solution for Minecraft.&lt;/p&gt;&lt;h4&gt;Terracotta Project&lt;/h4&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; burningtnt&lt;br&gt;&lt;b&gt;Project URL:&lt;/b&gt; &lt;a href="https://github.com/burningtnt/Terracotta"&gt;https://github.com/burningtnt/Terracotta&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;License&lt;/h4&gt;&lt;p&gt;Terracotta is licensed under &lt;b&gt;AGPL-3.0&lt;/b&gt; with the following exception:&lt;/p&gt;&lt;p&gt;&lt;i&gt;"Your program通过本作品提供的进程间通信接口（如 HTTP API）与未经修改的本作品应用程序进行交互，不构成衍生作品。"&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Translation: "Your program's interaction with an unmodified copy of this workthrough the inter-process communication interfaces provided by this work (such as HTTP APIs)does not constitute a derivative work."&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;Integration Notice&lt;/h4&gt;&lt;p&gt;This integration communicates with the standalone Terracotta binary via its HTTP API only,which is explicitly permitted under Terracotta's license exception.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This is a temporary solution. A future version will replace this with a custom implementation.&lt;/p&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;h3&gt;Terracotta P2P 多人联机&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Luna Launcher 的 P2P 多人联机集成&lt;/b&gt;&lt;/p&gt;&lt;p&gt;此功能集成了 Terracotta，一款面向 Minecraft 的 P2P 多人联机解决方案。&lt;/p&gt;&lt;h4&gt;Terracotta 项目&lt;/h4&gt;&lt;p&gt;&lt;b&gt;开发者：&lt;/b&gt; burningtnt&lt;br&gt;&lt;b&gt;项目地址：&lt;/b&gt; &lt;a href="https://github.com/burningtnt/Terracotta"&gt;https://github.com/burningtnt/Terracotta&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;许可证&lt;/h4&gt;&lt;p&gt;Terracotta 采用 &lt;b&gt;AGPL-3.0&lt;/b&gt; 许可证，并包含以下例外条款：&lt;/p&gt;&lt;p&gt;&lt;i&gt;"Your program通过本作品提供的进程间通信接口（如 HTTP API）与未经修改的本作品应用程序进行交互，不构成衍生作品。"&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;英文译文："Your program's interaction with an unmodified copy of this work through the inter-process communication interfaces provided by this work (such as HTTP APIs) does not constitute a derivative work."&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;集成说明&lt;/h4&gt;&lt;p&gt;此集成仅通过 HTTP API 与独立运行的 Terracotta 程序通信，Terracotta 的许可例外明确允许这种用法。&lt;/p&gt;&lt;p&gt;&lt;b&gt;注意：&lt;/b&gt;这是一种临时方案，未来版本将替换为自有实现。&lt;/p&gt;</translation>
         </message>
         <message>
             <source>Yes</source>
-            <translation type="unfinished" />
+            <translation>是</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished" />
+            <translation>未知</translation>
         </message>
         <message>
             <source>%1 MB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 MB（%2 字节）</translation>
         </message>
         <message>
             <source>%1 KB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 KB（%2 字节）</translation>
         </message>
         <message>
             <source>No</source>
-            <translation type="unfinished" />
+            <translation>否</translation>
         </message>
         <message>
             <source>Terracotta</source>
@@ -20353,7 +20353,7 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Export Log</source>
-            <translation type="unfinished" />
+            <translation>导出日志</translation>
         </message>
         <message>
             <source>Clear</source>
@@ -20369,7 +20369,7 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Starting...</source>
-            <translation type="unfinished" />
+            <translation>启动中...</translation>
         </message>
         <message>
             <source>Starting YukariConnect process...</source>
@@ -20381,7 +20381,7 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished" />
+            <translation>已连接</translation>
         </message>
         <message>
             <source>Failed to start YukariConnect process. Please check if it is installed.</source>
@@ -20389,7 +20389,7 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Failed</source>
-            <translation type="unfinished" />
+            <translation>失败</translation>
         </message>
         <message>
             <source>YukariConnect not running, starting...</source>
@@ -20401,35 +20401,35 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Not Running</source>
-            <translation type="unfinished" />
+            <translation>未运行</translation>
         </message>
         <message>
             <source>Refreshing state...</source>
-            <translation type="unfinished" />
+            <translation>刷新状态...</translation>
         </message>
         <message>
             <source>WebSocket connected. Waiting for server to push state updates...</source>
-            <translation type="unfinished" />
+            <translation>WebSocket 已连接，正在等待服务器推送状态更新…</translation>
         </message>
         <message>
             <source>Failed to connect to YukariConnect server.</source>
-            <translation type="unfinished" />
+            <translation>无法连接到 YukariConnect 服务器。</translation>
         </message>
         <message>
             <source>Error</source>
-            <translation type="unfinished" />
+            <translation>错误</translation>
         </message>
         <message>
             <source>Start Server</source>
-            <translation type="unfinished" />
+            <translation>启动服务器</translation>
         </message>
         <message>
             <source>Start YukariConnect server</source>
-            <translation type="unfinished" />
+            <translation>启动 YukariConnect 服务器</translation>
         </message>
         <message>
             <source>YukariConnect server URL not available. Please start server first.</source>
-            <translation type="unfinished" />
+            <translation>YukariConnect 服务器地址不可用。请先启动服务器。</translation>
         </message>
         <message>
             <source>Opening YukariConnect Web UI in browser: %1</source>
@@ -20437,69 +20437,71 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>Missing Player Name</source>
-            <translation type="unfinished" />
+            <translation>缺少玩家名称</translation>
         </message>
         <message>
             <source>Please enter a player name.</source>
-            <translation type="unfinished" />
+            <translation>请输入玩家名称。</translation>
         </message>
         <message>
             <source>Starting scanning mode for player: %1</source>
-            <translation type="unfinished" />
+            <translation>为玩家启动扫描模式：%1</translation>
         </message>
         <message>
             <source>Successfully entered scanning mode. Waiting for room creation...</source>
-            <translation type="unfinished" />
+            <translation>已成功进入扫描模式。等待创建房间...</translation>
         </message>
         <message>
             <source>Failed to enter scanning mode.</source>
-            <translation type="unfinished" />
+            <translation>进入扫描模式失败。</translation>
         </message>
         <message>
             <source>Missing Room Code</source>
-            <translation type="unfinished" />
+            <translation>缺少房间代码</translation>
         </message>
         <message>
             <source>Please enter a room code.</source>
-            <translation type="unfinished" />
+            <translation>请输入房间代码。</translation>
         </message>
         <message>
             <source>Joining room: %1 as player: %2</source>
-            <translation type="unfinished" />
+            <translation>加入房间：%1，玩家：%2</translation>
         </message>
         <message>
             <source>Successfully joined room. Waiting for connection...</source>
-            <translation type="unfinished" />
+            <translation>已成功加入房间。等待连接...</translation>
         </message>
         <message>
             <source>Failed to join room. Check room code and try again.</source>
-            <translation type="unfinished" />
+            <translation>加入房间失败。请检查房间码，然后重试。</translation>
         </message>
         <message>
             <source>Join Failed</source>
-            <translation type="unfinished" />
+            <translation>加入失败</translation>
         </message>
         <message>
             <source>Failed to join room. The room code may be invalid or room is full.</source>
-            <translation type="unfinished" />
+            <translation>加入房间失败。房间码可能无效，或房间已满。</translation>
         </message>
         <message>
             <source>Closing room and returning to idle...</source>
-            <translation type="unfinished" />
+            <translation>关闭房间并返回空闲状态...</translation>
         </message>
         <message>
             <source>Room closed successfully. Back to idle state.</source>
-            <translation type="unfinished" />
+            <translation>房间关闭成功。返回空闲状态。</translation>
         </message>
         <message>
             <source>Failed to close room.</source>
-            <translation type="unfinished" />
+            <translation>关闭房间失败。</translation>
         </message>
         <message>
             <source>Are you sure you want to stop YukariConnect server?
 
 This will gracefully shut down the server and close all connections.</source>
-            <translation type="unfinished" />
+            <translation>确定要停止 YukariConnect 服务器吗？
+
+服务器将正常关闭，所有连接都会断开。</translation>
         </message>
         <message>
             <source>Stopping YukariConnect server...</source>
@@ -20515,7 +20517,7 @@ This will gracefully shut down the server and close all connections.</source>
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished" />
+            <translation>已停止</translation>
         </message>
         <message>
             <source>Starting YukariConnect server...</source>
@@ -20523,7 +20525,7 @@ This will gracefully shut down the server and close all connections.</source>
         </message>
         <message>
             <source>Cleaning up existing process...</source>
-            <translation type="unfinished" />
+            <translation>正在清理现有进程...</translation>
         </message>
         <message>
             <source>YukariConnect server started successfully.</source>
@@ -20537,7 +20539,9 @@ This will gracefully shut down the server and close all connections.</source>
             <source>Are you sure you want to restart YukariConnect server?
 
 This will disconnect all active connections.</source>
-            <translation type="unfinished" />
+            <translation>确定要重启 YukariConnect 服务器吗？
+
+这会断开所有活动连接。</translation>
         </message>
         <message>
             <source>Restarting YukariConnect server...</source>
@@ -20561,27 +20565,27 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Emergency stop initiated...</source>
-            <translation type="unfinished" />
+            <translation>正在执行紧急停止...</translation>
         </message>
         <message>
             <source>Emergency stop successful.</source>
-            <translation type="unfinished" />
+            <translation>紧急停止成功。</translation>
         </message>
         <message>
             <source>Emergency stop failed.</source>
-            <translation type="unfinished" />
+            <translation>紧急停止失败。</translation>
         </message>
         <message>
             <source>No Room Code</source>
-            <translation type="unfinished" />
+            <translation>无房间代码</translation>
         </message>
         <message>
             <source>No room code to copy. Create or join a room first.</source>
-            <translation type="unfinished" />
+            <translation>没有可复制的房间代码。请先创建或加入房间。</translation>
         </message>
         <message>
             <source>Room code copied to clipboard: %1</source>
-            <translation type="unfinished" />
+            <translation>房间代码已复制到剪贴板：%1</translation>
         </message>
         <message>
             <source>Fetching logs from YukariConnect server...</source>
@@ -20589,51 +20593,51 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Logs fetched successfully.</source>
-            <translation type="unfinished" />
+            <translation>日志获取成功。</translation>
         </message>
         <message>
             <source>Failed to fetch logs.</source>
-            <translation type="unfinished" />
+            <translation>获取日志失败。</translation>
         </message>
         <message>
             <source>No Logs</source>
-            <translation type="unfinished" />
+            <translation>没有日志</translation>
         </message>
         <message>
             <source>No logs to export.</source>
-            <translation type="unfinished" />
+            <translation>没有可导出的日志。</translation>
         </message>
         <message>
             <source>Export Logs</source>
-            <translation type="unfinished" />
+            <translation>导出日志</translation>
         </message>
         <message>
             <source>Text Files (*.txt);;All Files (*.*)</source>
-            <translation type="unfinished" />
+            <translation>文本文件 (*.txt);;所有文件 (*.*)</translation>
         </message>
         <message>
             <source>Logs exported to: %1</source>
-            <translation type="unfinished" />
+            <translation>日志已导出到：%1</translation>
         </message>
         <message>
             <source>Export Failed</source>
-            <translation type="unfinished" />
+            <translation>导出失败</translation>
         </message>
         <message>
             <source>Failed to save logs to file.</source>
-            <translation type="unfinished" />
+            <translation>无法将日志保存到文件。</translation>
         </message>
         <message>
             <source>&lt;h3&gt;YukariConnect P2P Multiplayer&lt;/h3&gt;&lt;p&gt;&lt;b&gt;P2P Multiplayer Solution&lt;/b&gt;&lt;/p&gt;&lt;p&gt;YukariConnect is a P2P multiplayer solution for Minecraft that allows players to connect without port forwarding or central servers.&lt;/p&gt;&lt;h4&gt;YukariConnect Project&lt;/h4&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; AndreaFrederica  AuraElicase&lt;br&gt;&lt;b&gt;Project URL:&lt;/b&gt; &lt;a href="https://github.com/ElicaseTech/YukariConnect"&gt;https://github.com/ElicaseTech/YukariConnect&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;License&lt;/h4&gt;&lt;p&gt;YukariConnect is licensed under &lt;b&gt;Mozilla Public License 2.0 (MPL-2.0)&lt;/b&gt;.&lt;/p&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;h3&gt;YukariConnect P2P 多人联机&lt;/h3&gt;&lt;p&gt;&lt;b&gt;P2P 多人联机解决方案&lt;/b&gt;&lt;/p&gt;&lt;p&gt;YukariConnect 是一款面向 Minecraft 的 P2P 多人联机解决方案，玩家无需端口映射或中心服务器即可联机。&lt;/p&gt;&lt;h4&gt;YukariConnect 项目&lt;/h4&gt;&lt;p&gt;&lt;b&gt;开发者：&lt;/b&gt; AndreaFrederica、AuraElicase&lt;br&gt;&lt;b&gt;项目地址：&lt;/b&gt; &lt;a href="https://github.com/ElicaseTech/YukariConnect"&gt;https://github.com/ElicaseTech/YukariConnect&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;许可证&lt;/h4&gt;&lt;p&gt;YukariConnect 采用 &lt;b&gt;Mozilla Public License 2.0（MPL-2.0）&lt;/b&gt;许可。&lt;/p&gt;</translation>
         </message>
         <message>
             <source>Now monitoring for player changes...</source>
-            <translation type="unfinished" />
+            <translation>开始监控玩家变化...</translation>
         </message>
         <message>
             <source>Player list updated (index: %1)</source>
-            <translation type="unfinished" />
+            <translation>玩家列表已更新（索引：%1）</translation>
         </message>
         <message>
             <source>YukariConnect server is now available.</source>
@@ -20645,95 +20649,95 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>Host</source>
-            <translation type="unfinished" />
+            <translation>主机</translation>
         </message>
         <message>
             <source>Guest</source>
-            <translation type="unfinished" />
+            <translation>访客</translation>
         </message>
         <message>
             <source>Local</source>
-            <translation type="unfinished" />
+            <translation>本地</translation>
         </message>
         <message>
             <source>Host Scanning</source>
-            <translation type="unfinished" />
+            <translation>主机扫描中</translation>
         </message>
         <message>
             <source>Host Starting</source>
-            <translation type="unfinished" />
+            <translation>主机启动中</translation>
         </message>
         <message>
             <source>Host Ready</source>
-            <translation type="unfinished" />
+            <translation>主机就绪</translation>
         </message>
         <message>
             <source>Guest Connecting</source>
-            <translation type="unfinished" />
+            <translation>访客连接中</translation>
         </message>
         <message>
             <source>Guest Starting</source>
-            <translation type="unfinished" />
+            <translation>访客启动中</translation>
         </message>
         <message>
             <source>Guest Connected</source>
-            <translation type="unfinished" />
+            <translation>访客已连接</translation>
         </message>
         <message>
             <source>Exception</source>
-            <translation type="unfinished" />
+            <translation>异常</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished" />
+            <translation>未知</translation>
         </message>
         <message>
             <source>Open your Minecraft world, press Esc, and click 'Open to LAN' to start LAN server.</source>
-            <translation type="unfinished" />
+            <translation>进入 Minecraft 世界，按 Esc，然后点击「对局域网开放」以启动局域网服务器。</translation>
         </message>
         <message>
             <source>Starting your room... The server will be ready shortly.</source>
-            <translation type="unfinished" />
+            <translation>正在启动您的房间...服务器即将就绪。</translation>
         </message>
         <message>
             <source>Your room is ready! Share the room code with friends so they can join.</source>
-            <translation type="unfinished" />
+            <translation>您的房间已就绪！将房间代码分享给朋友让他们加入。</translation>
         </message>
         <message>
             <source>Connecting to the host room... This may take a moment.</source>
-            <translation type="unfinished" />
+            <translation>正在连接主机房间...这可能需要一点时间。</translation>
         </message>
         <message>
             <source>Setting up connection to Minecraft server...</source>
-            <translation type="unfinished" />
+            <translation>正在连接到 Minecraft 服务器…</translation>
         </message>
         <message>
             <source>Connected! You can now join the game using the connection URL above.</source>
-            <translation type="unfinished" />
+            <translation>已连接！您现在可以使用上面的连接 URL 加入游戏。</translation>
         </message>
         <message>
             <source>An error occurred. Check the logs for details and try creating or joining a room again.</source>
-            <translation type="unfinished" />
+            <translation>发生错误。请检查日志以获取详细信息，然后尝试重新创建或加入房间。</translation>
         </message>
         <message>
             <source>Please wait...</source>
-            <translation type="unfinished" />
+            <translation>请稍候...</translation>
         </message>
         <message>
             <source>WebSocket mode: Server will push state updates automatically.</source>
-            <translation type="unfinished" />
+            <translation>WebSocket 模式：服务器会自动推送状态更新。</translation>
         </message>
         <message>
             <source>Cannot connect to host</source>
-            <translation type="unfinished" />
+            <translation>无法连接到主机</translation>
         </message>
         <message>
             <source>Connection to host lost</source>
-            <translation type="unfinished" />
+            <translation>与主机的连接丢失</translation>
         </message>
         <message>
             <source>Process crashed (guest)</source>
@@ -20745,47 +20749,47 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Minecraft server closed</source>
-            <translation type="unfinished" />
+            <translation>Minecraft 服务器已关闭</translation>
         </message>
         <message>
             <source>Invalid server response</source>
-            <translation type="unfinished" />
+            <translation>无效的服务器响应</translation>
         </message>
         <message>
             <source>Unknown error</source>
-            <translation type="unfinished" />
+            <translation>未知错误</translation>
         </message>
         <message>
             <source>Easiest</source>
-            <translation type="unfinished" />
+            <translation>最简单</translation>
         </message>
         <message>
             <source>Simple</source>
-            <translation type="unfinished" />
+            <translation>简单</translation>
         </message>
         <message>
             <source>Medium</source>
-            <translation type="unfinished" />
+            <translation>中等</translation>
         </message>
         <message>
             <source>Tough</source>
-            <translation type="unfinished" />
+            <translation>困难</translation>
         </message>
         <message>
             <source>Room closed: Minecraft game has exited.</source>
-            <translation type="unfinished" />
+            <translation>房间关闭：Minecraft 游戏已退出。</translation>
         </message>
         <message>
             <source>You can start a new room whenever you're ready to play again.</source>
-            <translation type="unfinished" />
+            <translation>您可以随时准备再玩时启动新房间。</translation>
         </message>
         <message>
             <source>Connection lost: The host closed the room or disconnected.</source>
-            <translation type="unfinished" />
+            <translation>连接丢失：主机已关闭房间或断开连接。</translation>
         </message>
         <message>
             <source>Connection failed: Unable to reach the host room.</source>
-            <translation type="unfinished" />
+            <translation>连接失败：无法到达主机房间。</translation>
         </message>
         <message>
             <source>Error: Process crashed. Reason: %1</source>
@@ -20793,15 +20797,15 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Try restarting YukariConnect server.</source>
-            <translation type="unfinished" />
+            <translation>请尝试重启 YukariConnect 服务器。</translation>
         </message>
         <message>
             <source>Protocol error: Received invalid response from server.</source>
-            <translation type="unfinished" />
+            <translation>协议错误：收到来自服务器的无效响应。</translation>
         </message>
         <message>
             <source>Exception occurred: %1</source>
-            <translation type="unfinished" />
+            <translation>发生异常：%1</translation>
         </message>
         <message>
             <source>Auto-recovering from exception state...</source>
@@ -20817,7 +20821,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Stopped listening for state updates.</source>
-            <translation type="unfinished" />
+            <translation>已停止监听状态更新。</translation>
         </message>
         <message>
             <source>Connected to YukariConnect server at: %1 (Port: %2)</source>
@@ -20829,7 +20833,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Gracefully stop YukariConnect server</source>
-            <translation type="unfinished" />
+            <translation>正常关闭 YukariConnect 服务器</translation>
         </message>
         <message>
             <source>YukariConnect Online</source>
@@ -20872,7 +20876,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>File Size:</source>
@@ -20924,7 +20928,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source> ms</source>
-            <translation type="unfinished" />
+            <translation> 毫秒</translation>
         </message>
         <message>
             <source>How often to refresh player list and status</source>
@@ -20936,7 +20940,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source> lines</source>
-            <translation type="unfinished" />
+            <translation> 行</translation>
         </message>
         <message>
             <source>Maximum log lines (0 = unlimited)</source>
@@ -20972,15 +20976,15 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>GitHub (Official)</source>
-            <translation type="unfinished" />
+            <translation>GitHub (官方)</translation>
         </message>
         <message>
             <source>Gitee (Mirror for China)</source>
-            <translation type="unfinished" />
+            <translation>Gitee (国内镜像)</translation>
         </message>
         <message>
             <source>Download Complete</source>
-            <translation type="unfinished" />
+            <translation>下载完成</translation>
         </message>
         <message>
             <source>YukariConnect has been successfully downloaded.</source>
@@ -20988,7 +20992,7 @@ This will forcefully stop all P2P connections.</source>
         </message>
         <message>
             <source>Download Failed</source>
-            <translation type="unfinished" />
+            <translation>下载失败</translation>
         </message>
         <message>
             <source>Failed to download YukariConnect. Please check your internet connection and try again.</source>
@@ -21050,7 +21054,7 @@ Target: %1</source>
         </message>
         <message>
             <source>File Not Found</source>
-            <translation type="unfinished" />
+            <translation>文件未找到</translation>
         </message>
         <message>
             <source>YukariConnect is not installed.</source>
@@ -21070,7 +21074,7 @@ This will prevent P2P multiplayer from working until you download it again.</sou
         </message>
         <message>
             <source>Deleted</source>
-            <translation type="unfinished" />
+            <translation>已删除</translation>
         </message>
         <message>
             <source>YukariConnect has been deleted.</source>
@@ -21078,7 +21082,7 @@ This will prevent P2P multiplayer from working until you download it again.</sou
         </message>
         <message>
             <source>Delete Failed</source>
-            <translation type="unfinished" />
+            <translation>删除失败</translation>
         </message>
         <message>
             <source>Failed to delete YukariConnect.
@@ -21092,27 +21096,27 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>&lt;h3&gt;YukariConnect P2P Multiplayer&lt;/h3&gt;&lt;p&gt;&lt;b&gt;P2P Multiplayer Solution&lt;/b&gt;&lt;/p&gt;&lt;p&gt;YukariConnect is a P2P multiplayer solution for Minecraft that allows players to connect without port forwarding or central servers.&lt;/p&gt;&lt;h4&gt;YukariConnect Project&lt;/h4&gt;&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; AndreaFrederica  AuraElicase&lt;br&gt;&lt;b&gt;Project URL:&lt;/b&gt; &lt;a href="https://github.com/ElicaseTech/YukariConnect"&gt;https://github.com/ElicaseTech/YukariConnect&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;License&lt;/h4&gt;&lt;p&gt;YukariConnect is licensed under the &lt;b&gt;Mozilla Public License 2.0 (MPL-2.0)&lt;/b&gt;.&lt;/p&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;h3&gt;YukariConnect P2P 多人联机&lt;/h3&gt;&lt;p&gt;&lt;b&gt;P2P 多人联机解决方案&lt;/b&gt;&lt;/p&gt;&lt;p&gt;YukariConnect 是一款面向 Minecraft 的 P2P 多人联机解决方案，玩家无需端口映射或中心服务器即可联机。&lt;/p&gt;&lt;h4&gt;YukariConnect 项目&lt;/h4&gt;&lt;p&gt;&lt;b&gt;开发者：&lt;/b&gt; AndreaFrederica、AuraElicase&lt;br&gt;&lt;b&gt;项目地址：&lt;/b&gt; &lt;a href="https://github.com/ElicaseTech/YukariConnect"&gt;https://github.com/ElicaseTech/YukariConnect&lt;/a&gt;&lt;/p&gt;&lt;h4&gt;许可证&lt;/h4&gt;&lt;p&gt;YukariConnect 采用 &lt;b&gt;Mozilla Public License 2.0（MPL-2.0）&lt;/b&gt;许可。&lt;/p&gt;</translation>
         </message>
         <message>
             <source>Yes</source>
-            <translation type="unfinished" />
+            <translation>是</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished" />
+            <translation>未知</translation>
         </message>
         <message>
             <source>%1 MB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 MB (%2 字节)</translation>
         </message>
         <message>
             <source>%1 KB (%2 bytes)</source>
-            <translation type="unfinished" />
+            <translation>%1 KB (%2 字节)</translation>
         </message>
         <message>
             <source>No</source>
-            <translation type="unfinished" />
+            <translation>否</translation>
         </message>
         <message>
             <source>Config File Not Found</source>
