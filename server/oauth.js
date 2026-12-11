@@ -80,10 +80,17 @@ export async function login(env, request) {
   const project = url.searchParams.get('project');
   const locale = url.searchParams.get('locale');
   const reviewPR = url.searchParams.get('pr');
+  const reviewTab = url.searchParams.get('tab');
   const query = new URLSearchParams();
   if (['classic', 'neo'].includes(project)) query.set('project', project);
   if (locale && /^[a-zA-Z0-9_@-]{1,30}$/.test(locale)) query.set('locale', locale);
-  const returnTo = /^[1-9][0-9]{0,8}$/.test(reviewPR ?? '') ? '/pulls/?pr=' + reviewPR : query.size ? '/?' + query : '/';
+  let returnTo = query.size ? '/?' + query : '/';
+  if (/^[1-9][0-9]{0,8}$/.test(reviewPR ?? '')) {
+    returnTo = '/pulls/?pr=' + reviewPR;
+    if (reviewTab === 'discussion' || reviewTab === 'diff') returnTo += '&tab=' + reviewTab;
+  } else if (url.searchParams.get('view') === 'pulls') {
+    returnTo = '/pulls/';
+  }
   const value = await seal(env, stateCookie, { state, verifier, returnTo, expiry: Date.now() + 600000 });
   const authorize = new URL('https://github.com/login/oauth/authorize');
   authorize.search = new URLSearchParams({

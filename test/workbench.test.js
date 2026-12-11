@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parseSubmission, patchClassic, patchNeo } from '../server/catalog.js';
+import { translationDiff } from '../server/translation-diff.js';
 import { onRequest } from '../functions/api/[[path]].js';
 
 const site = 'https://translations.example.com';
@@ -159,7 +160,9 @@ test('PRs and discussion are public, and review checks current write access and 
   let canPush = true;
   let reviewCount = 0;
   let mergeCount = 0;
+  const credentials = [];
   t.mock.method(globalThis, 'fetch', async (url, init) => {
+    credentials.push(init.headers.Authorization);
     const { pathname } = new URL(url);
     if (pathname === '/login/oauth/access_token') return Response.json({ access_token: 'reviewer-token', scope: 'public_repo' });
     if (pathname === '/user') return Response.json({ id: 42, login: 'reviewer' });
@@ -168,12 +171,32 @@ test('PRs and discussion are public, and review checks current write access and 
       return Response.json({ permissions: { push: canPush }, allow_squash_merge: true });
     }
     if (pathname === upstream + '/pulls') {
-      assert.equal(init.headers.Authorization, undefined);
       return Response.json([pr]);
     }
     if (pathname === upstream + '/pulls/4') return Response.json(pr);
     if (pathname === upstream + '/pulls/4/files') return Response.json([{ filename: 'classic/zh.ts', patch: '-old\n+new' }]);
-    if (pathname === upstream + '/issues/4/comments') return Response.json([{ id: 1, body: 'Discussion' }]);
+    if (pathname === upstream + '/issues/4/comments') {
+      if (init.method === 'POST') {
+        assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
+        assert.deepEqual(JSON.parse(init.body), { body: 'New comment' });
+        return Response.json({ id: 7, body: 'New comment' });
+      }
+      return Response.json([{ id: 1, body: 'Discussion' }]);
+    }
+    if (pathname === upstream + '/pulls/4/comments/2/replies') {
+      assert.equal(init.method, 'POST');
+      assert.equal(init.headers.Authorization, 'Bearer reviewer-token');
+      assert.deepEqual(JSON.parse(init.body), { body: 'Thread reply' });
+      return Response.json({ id: 8, body: 'Thread reply' });
+    }
+    if (pathname === upstream + `/compare/${base}...${commit}`) {
+      return Response.json({ merge_base_commit: { sha: base } });
+    }
+    if (pathname === upstream + '/contents/classic/zh.ts') {
+      const ref = new URL(url).searchParams.get('ref');
+      assert.ok([base, commit].includes(ref));
+      return new Response(`<TS><context><name>APIPage</name><message><source>Mirrors &amp; API</source><translation>${ref === base ? '' : '镜像和 API'}</translation></message></context></TS>`);
+    }
     if (pathname === upstream + '/pulls/4/comments') return Response.json([
       { id: 2, path: 'classic/zh.ts', body: 'Inline comment' },
       { id: 3, in_reply_to_id: 2, body: 'Inline reply' },
@@ -200,6 +223,10 @@ test('PRs and discussion are public, and review checks current write access and 
   const { messages } = await (await invoke('/api/pulls/4/conversation')).json();
   assert.deepEqual(messages.map(message => message.kind), ['comment', 'review', 'inline']);
   assert.equal(messages[2].replies[0].body, 'Inline reply');
+  const changes = await (await invoke('/api/pulls/4/translations?file=classic%2Fzh.ts')).json();
+  assert.equal(changes.changes[0].source, 'Mirrors & API');
+  assert.deepEqual(changes.changes[0].proposed.values, ['镜像和 API']);
+  assert.ok(credentials.length && credentials.every(token => token === undefined));
 
   const start = await invoke('/api/auth/login?pr=4');
   const oauthState = new URL(start.headers.get('Location')).searchParams.get('state');
@@ -207,6 +234,17 @@ test('PRs and discussion are public, and review checks current write access and 
   const finish = await invoke('/api/auth/callback?code=code&state=' + oauthState, { cookies: oauthCookie });
   assert.equal(finish.headers.get('Location'), '/pulls/?pr=4');
   const cookie = finish.headers.getSetCookie()[1].split(';')[0];
+  for (const route of ['/api/pulls', '/api/pulls/4', '/api/pulls/4/files', '/api/pulls/4/conversation',
+    '/api/pulls/4/translations?file=classic%2Fzh.ts']) {
+    credentials.length = 0;
+    assert.equal((await invoke(route, { cookies: cookie })).status, 200);
+    assert.ok(credentials.length && credentials.every(token => token === 'Bearer reviewer-token'));
+  }
+  assert.equal((await invoke('/api/pulls/4/comment', { body: { body: 'New comment' }, origin: site })).status, 401);
+  const comment = (payload, origin = site) => invoke('/api/pulls/4/comment', { cookies: cookie, body: payload, origin });
+  assert.equal((await comment({ body: 'New comment' }, 'https://elsewhere.example')).status, 403);
+  assert.equal((await (await comment({ body: 'New comment' })).json()).id, 7);
+  assert.equal((await (await comment({ body: 'Thread reply', thread: 2 })).json()).id, 8);
   const body = { event: 'APPROVE', head: commit, base };
   const submit = (options = {}, payload = body) => invoke('/api/pulls/4/review', { cookies: cookie, origin: site, body: payload, ...options });
   assert.equal((await submit({ cookies: null })).status, 401);
@@ -235,4 +273,19 @@ test('PRs and discussion are public, and review checks current write access and 
   assert.equal(mergeCount, 0);
   assert.equal((await (await merge()).json()).merged, true);
   assert.equal(mergeCount, 1);
+});
+
+test('translation diffs align nested NeoUI keys and keep Qt review state and plural forms', () => {
+  const neo = translationDiff('neo', '{"screen":{"title":"旧","removed":"删"}}', '{"screen":{"title":"新","added":"增"}}',
+    ['{"screen":{"title":"Title","removed":"Removed","added":"Added"}}']);
+  assert.deepEqual(neo.map(row => [row.source, row.previous?.values[0], row.proposed?.values[0]]), [
+    ['Title', '旧', '新'], ['Added', undefined, '增'], ['Removed', '删', undefined],
+  ]);
+  const ts = '<TS><context><name>Window</name><message numerus="yes"><source>%n files</source><comment>count</comment><translation type="unfinished"><numerusform>%n file</numerusform><numerusform>%n files</numerusform></translation></message></context></TS>';
+  const [row] = translationDiff('classic', ts, ts.replace(' type="unfinished"', ''));
+  assert.equal(row.note, 'count');
+  assert.equal(row.plural, true);
+  assert.equal(row.previous.unfinished, true);
+  assert.equal(row.proposed.unfinished, false);
+  assert.deepEqual(row.proposed.values, ['%n file', '%n files']);
 });

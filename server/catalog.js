@@ -53,7 +53,7 @@ function xml(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('\r', '&#13;');
 }
 
-function qtCatalog(source) {
+export function qtCatalog(source) {
   const messages = new Map();
   const stack = [];
   let context = '';

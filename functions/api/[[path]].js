@@ -2,21 +2,23 @@
 import { InputError, parseSubmission } from '../../server/catalog.js';
 import { github, submitTranslation } from '../../server/github.js';
 import { callback, clearSession, configured, login, readSession } from '../../server/oauth.js';
-import { conversation, listPulls, mergeOwnPull, pullDetails, pullFiles, reviewerAccess, submitReview } from '../../server/pulls.js';
+import { conversation, listPulls, mergeOwnPull, pullDetails, pullFiles, pullTranslations, reviewerAccess,
+  submitComment, submitReview } from '../../server/pulls.js';
 
 function json(value, status = 200, additional = {}) {
   return Response.json(value, { status, headers: { 'Cache-Control': 'no-store', ...additional } });
 }
 
 async function pullRequestRoute(request, env, url) {
-  const match = /^\/api\/pulls\/([1-9][0-9]{0,8})(?:\/(conversation|files|review|merge))?$/.exec(url.pathname);
+  const match = /^\/api\/pulls\/([1-9][0-9]{0,8})(?:\/(conversation|files|translations|review|merge|comment))?$/.exec(url.pathname);
   const isList = url.pathname === '/api/pulls';
   const isAccess = url.pathname === '/api/pulls/access';
   if (!match && !isList && !isAccess) return json({ error: '页面不存在。' }, 404);
   const number = Number(match?.[1]);
   const section = match?.[2];
   const review = section === 'review';
-  const write = review || section === 'merge';
+  const writeAction = { review: submitReview, merge: mergeOwnPull, comment: submitComment }[section];
+  const write = Boolean(writeAction);
   try {
     if (write || isAccess) {
       if (request.method !== (write ? 'POST' : 'GET')) return json({ error: '请求方式无效。' }, 405);
@@ -47,36 +49,42 @@ async function pullRequestRoute(request, env, url) {
         }
         payload = JSON.parse(text + decoder.decode());
       }
-      catch { return json({ error: '无法读取审核内容。' }, 400); }
-      const result = await (review ? submitReview : mergeOwnPull)(session, number, payload);
+      catch { return json({ error: '无法读取提交的内容。' }, 400); }
+      const result = await writeAction(session, number, payload);
       const paths = [`/api/pulls/${number}/conversation`];
-      if (!review) paths.push(`/api/pulls/${number}`, '/api/pulls?state=open&page=1', '/api/pulls?state=closed&page=1', '/api/pulls?state=all&page=1');
+      if (section === 'merge') paths.push(`/api/pulls/${number}`, '/api/pulls?state=open&page=1', '/api/pulls?state=closed&page=1', '/api/pulls?state=all&page=1');
       await Promise.allSettled(paths.map(path => globalThis.caches?.default?.delete(new URL(path, url.origin).href)));
       return json(result);
     }
     if (request.method !== 'GET') return json({ error: '请求方式无效。' }, 405);
-    // Only public GitHub data is cached, with a short lifetime for recent discussions.
+    const session = url.origin === env.SITE_ORIGIN ? await readSession(env, request) : null;
+    const file = url.searchParams.get('file');
+    const load = { conversation, files: pullFiles, translations: pullTranslations }[section] ?? pullDetails;
+    const read = token => isList ? listPulls(url.searchParams, token) : load(number, token, file);
+    if (session) return json(await read(session.token));
+    // Signed-out requests share a short-lived cache of public GitHub data.
     const cacheURL = new URL(url.pathname, url.origin);
     if (isList) {
       cacheURL.searchParams.set('state', url.searchParams.get('state') ?? 'open');
       cacheURL.searchParams.set('page', String(Number(url.searchParams.get('page') ?? '1')));
     }
+    if (section === 'translations' && file) cacheURL.searchParams.set('file', file);
     const cache = globalThis.caches?.default;
     const cached = await cache?.match(cacheURL.href);
-    if (cached) return cached;
-    const load = { conversation, files: pullFiles }[section] ?? pullDetails;
-    const value = isList ? await listPulls(url.searchParams) : await load(number);
-    const response = json(value, 200, { 'Cache-Control': 'public, max-age=20' });
-    if (cache) {
+    const response = cached ?? json(await read(null), 200, { 'Cache-Control': 'public, max-age=20' });
+    if (!cached && cache) {
       try { await cache.put(cacheURL.href, response.clone()); } catch {}
     }
-    return response;
+    return new Response(response.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
   } catch (error) {
     if (error instanceof InputError) return json({ error: error.message }, error.status);
     if (error.status === 401) return json({ error: 'GitHub 授权已失效，请重新登录。' }, 401,
       { 'Set-Cookie': clearSession(request) });
     if (error.status === 404) return json({ error: '找不到这个 PR。' }, 404);
     if (review && error.status === 422) return json({ error: 'GitHub 未接受审核，请刷新或在 GitHub 上查看。' }, 422);
+    if (section === 'comment' && [403, 422].includes(error.status)) {
+      return json({ error: 'GitHub 未接受评论。请检查讨论是否锁定，或在 GitHub 上查看。' }, error.status);
+    }
     if ([403, 429].includes(error.status)) return json({ error: '暂时无法访问 GitHub，请稍后重试。' }, 503);
     console.error('GitHub PR request failed', error.status ?? error.name);
     return json({ error: '暂时无法读取或提交 PR，请稍后重试。' }, 502);

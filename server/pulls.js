@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import { InputError } from './catalog.js';
 import { github, upstream } from './github.js';
+import { catalogType, translationDiff } from './translation-diff.js';
 
 const repository = '/repos/' + upstream;
 const events = new Set(['APPROVE', 'REQUEST_CHANGES']);
@@ -19,26 +20,26 @@ function summarize(pr) {
     updatedAt: pr.updated_at, url: githubPR(pr.number) };
 }
 
-export async function listPulls(query) {
+export async function listPulls(query, token) {
   const state = query.get('state') ?? 'open';
   const page = Number(query.get('page') ?? '1');
   if (!['open', 'closed', 'all'].includes(state) || !Number.isSafeInteger(page) || page < 1) {
     throw new InputError('PR 清单参数无效。', 400);
   }
-  const results = await github(null, `${repository}/pulls?state=${state}&sort=updated&direction=desc&per_page=25&page=${page}`);
+  const results = await github(token, `${repository}/pulls?state=${state}&sort=updated&direction=desc&per_page=25&page=${page}`);
   return { pulls: results.map(summarize), hasNext: results.length === 25 };
 }
 
-export async function pullDetails(number) {
-  const pr = await pull(number);
-  return { ...summarize(pr), body: pr.body, head: pr.head.sha, headBranch: pr.head.label,
+export async function pullDetails(number, token) {
+  const pr = await pull(number, token);
+  return { ...summarize(pr), body: pr.body, head: pr.head.sha, base: pr.base.sha, headBranch: pr.head.label,
     baseBranch: pr.base.ref, files: pr.changed_files, additions: pr.additions, deletions: pr.deletions };
 }
 
-async function collect(endpoint, maxPages) {
+async function collect(endpoint, maxPages, token) {
   const items = [];
   for (let page = 1; page <= maxPages; page++) {
-    const batch = await github(null, `${endpoint}?per_page=100&page=${page}`);
+    const batch = await github(token, `${endpoint}?per_page=100&page=${page}`);
     items.push(...batch);
     if (batch.length < 100) return { items, partial: false };
   }
@@ -50,11 +51,11 @@ function message(item, kind) {
     date: item.submitted_at ?? item.created_at, url: item.html_url };
 }
 
-export async function conversation(number) {
+export async function conversation(number, token) {
   const [comments, reviews, inline] = await Promise.all([
-    collect(`${repository}/issues/${number}/comments`, 10),
-    collect(`${repository}/pulls/${number}/reviews`, 10),
-    collect(`${repository}/pulls/${number}/comments`, 10),
+    collect(`${repository}/issues/${number}/comments`, 10, token),
+    collect(`${repository}/pulls/${number}/reviews`, 10, token),
+    collect(`${repository}/pulls/${number}/comments`, 10, token),
   ]);
   const threads = new Map();
   for (const item of inline.items) {
@@ -77,16 +78,65 @@ export async function conversation(number) {
   return { messages, partial: comments.partial || reviews.partial || inline.partial };
 }
 
-export async function pullFiles(number) {
-  const pr = await pull(number);
-  const { items, partial } = await collect(`${repository}/pulls/${number}/files`, 30);
-  const current = await pull(number);
+export async function pullFiles(number, token) {
+  const pr = await pull(number, token);
+  const { items, partial } = await collect(`${repository}/pulls/${number}/files`, 30, token);
+  const current = await pull(number, token);
   if (current.head.sha !== pr.head.sha || current.base.sha !== pr.base.sha) {
     throw new InputError('PR 在加载时有更新，请刷新页面。', 409);
   }
   return { head: pr.head.sha, base: pr.base.sha, partial: partial || items.length < pr.changed_files,
-    files: items.map(file => ({ name: file.filename, status: file.status, additions: file.additions,
+    files: items.map(file => ({ name: file.filename, previousName: file.previous_filename,
+      kind: catalogType(file.filename), status: file.status, additions: file.additions,
       deletions: file.deletions, patch: file.patch })) };
+}
+
+export async function pullTranslations(number, token, file) {
+  const type = catalogType(file ?? '');
+  if (!type) throw new InputError('请选择 Classic 或 NeoUI 的语言文件。', 400);
+  const { head, base, files } = await pullFiles(number, token);
+  const change = files.find(item => item.name === file);
+  if (!change) throw new InputError('该文件不在这个 PR 的变更中。', 404);
+  const compare = await github(token, `${repository}/compare/${base}...${head}?per_page=1`);
+  const start = compare.merge_base_commit?.sha;
+  if (!revision(start)) throw new Error('Missing PR merge base');
+  const snapshots = new Map();
+  const read = (name, sha) => {
+    const path = `${repository}/contents/${encodeURI(name)}?ref=${sha}`;
+    if (!snapshots.has(path)) snapshots.set(path, github(token, path, { raw: true, missing: true }));
+    return snapshots.get(path);
+  };
+  const oldPath = change.previousName ?? file;
+  if (catalogType(oldPath) !== type) throw new InputError('这个文件的格式有变更，请查看文件差异。', 422);
+  const [before, after, ...references] = await Promise.all([
+    change.status === 'added' ? null : read(oldPath, start),
+    change.status === 'removed' ? null : read(file, head),
+    ...(type === 'neo' ? [
+      read('neo/zh-CN.json', start), read('neo/zh-CN.json', head),
+      read('neo/en-US.json', start), read('neo/en-US.json', head),
+    ] : []),
+  ]);
+  if ((change.status !== 'added' && before === null) || (change.status !== 'removed' && after === null)) {
+    throw new InputError('无法取得该文件的 PR 快照，请查看文件差异。', 409);
+  }
+  try {
+    return { head, base, changes: translationDiff(type, before, after, references) };
+  } catch {
+    throw new InputError('此文件无法解析为词条，请查看文件差异。', 422);
+  }
+}
+
+export async function submitComment(session, number, payload) {
+  const { body, thread } = payload ?? {};
+  if (typeof body !== 'string' || !body.trim() || body.length > 10000
+      || (thread !== undefined && (!Number.isSafeInteger(thread) || thread < 1))) {
+    throw new InputError('请填写评论，最多 10000 个字符。', 422);
+  }
+  await pull(number, session.token);
+  const endpoint = thread === undefined ? `${repository}/issues/${number}/comments`
+    : `${repository}/pulls/${number}/comments/${thread}/replies`;
+  const posted = await github(session.token, endpoint, { method: 'POST', body: { body: body.trim() } });
+  return message(posted, thread === undefined ? 'comment' : 'inline');
 }
 
 async function mayReview(session) {

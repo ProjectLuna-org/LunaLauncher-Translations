@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
+import { showTranslations } from './translation-view.js';
+
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const number = /^[1-9]\d{0,8}$/.test(query.get('pr') ?? '') ? Number(query.get('pr')) : 0;
-const tab = query.get('tab') === 'files' ? 'files' : 'discussion';
+const tab = query.get('tab') === 'diff' ? 'files' : query.get('tab') === 'discussion' ? 'discussion' : 'translations';
 const githubRoot = 'https://github.com/ProjectLuna-org/LunaLauncher-Translations';
 const endpoint = `/api/pulls/${number}`;
 const stateNames = { open: '开放中', closed: '已关闭', merged: '已合并', draft: '草稿',
@@ -40,7 +42,7 @@ function notice(text) {
 }
 
 async function api(path, options) {
-  const response = await fetch(path, options);
+  const response = await fetch(path, { cache: 'no-store', ...options });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error ?? '无法读取 PR。');
   return result;
@@ -108,7 +110,98 @@ function comment(message) {
     replies.append(...message.replies.map(comment));
     card.append(replies);
   }
+  if (message.kind === 'inline' && !message.reply) {
+    const reply = el('details', null, 'inline-reply');
+    const form = el('form');
+    const field = el('textarea');
+    field.required = true;
+    field.maxLength = 10000;
+    field.rows = 3;
+    field.setAttribute('aria-label', '回复行内评论');
+    const send = el('button', '发送回复');
+    const error = el('p', null, 'error');
+    error.setAttribute('role', 'alert');
+    error.hidden = true;
+    form.append(field, send, error);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      postComment(form, field, message.id);
+    });
+    reply.append(el('summary', '回复'), form);
+    card.append(reply);
+  }
   return card;
+}
+
+async function postComment(form, field, thread) {
+  const button = form.querySelector('button');
+  const error = form.querySelector('.error');
+  const body = field.value.trim();
+  if (!body || button.disabled) return;
+  button.disabled = field.disabled = true;
+  error.hidden = true;
+  try {
+    await api(endpoint + '/comment', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ body, thread }) });
+    field.value = '';
+    await loadDetail();
+    notice('已发到 GitHub。');
+  } catch (problem) {
+    error.textContent = problem.message;
+    error.hidden = false;
+  } finally {
+    button.disabled = field.disabled = false;
+  }
+}
+
+function renderCommentAccess() {
+  const enabled = Boolean(account && prInfo && tab === 'discussion');
+  $('comment-box').hidden = !enabled;
+  $('content').classList.toggle('can-comment', enabled);
+}
+
+function showFileSelector(content, pr, files, version) {
+  const supported = files.filter(file => file.kind);
+  if (!supported.length) {
+    content.replaceChildren(el('p', '这个 PR 没有可按词条显示的语言文件。', 'empty'),
+      link('查看文件差异', `?pr=${number}&tab=diff`));
+    return;
+  }
+  const selector = el('select');
+  selector.id = 'catalog-file';
+  selector.append(...supported.map(file => {
+    const option = el('option', file.name);
+    option.value = file.name;
+    return option;
+  }));
+  const label = el('label', '语言文件 ');
+  label.htmlFor = selector.id;
+  label.append(selector);
+  const toolbar = el('div', null, 'pull-toolbar');
+  toolbar.append(label, link('查看文件差异', `?pr=${number}&tab=diff`));
+  const rows = el('div');
+  content.replaceChildren(toolbar, rows);
+  let selection = 0;
+  const show = async () => {
+    const current = ++selection;
+    const file = selector.value;
+    revisions = null;
+    renderReview();
+    rows.replaceChildren(el('p', '正在加载词条…', 'empty'));
+    try {
+      const result = await api(endpoint + '/translations?' + new URLSearchParams({ file }));
+      if (version !== sequence || current !== selection) return;
+      if (result.head !== pr.head || result.base !== pr.base) throw new Error('PR 已更新，请刷新页面。');
+      showTranslations(rows, result.changes, el);
+      revisions = { head: result.head, base: result.base };
+    } catch (error) {
+      if (version === sequence && current === selection) rows.replaceChildren(el('p', error.message, 'error'));
+    } finally {
+      if (version === sequence && current === selection) renderReview();
+    }
+  };
+  selector.addEventListener('change', show);
+  return show();
 }
 
 function renderReview() {
@@ -119,7 +212,7 @@ function renderReview() {
   $('review-body').hidden = $('review-body').labels[0].hidden = $('approve').hidden = $('reject').hidden = ownPull;
   $('merge').hidden = !ownPull;
   $('review-body').disabled = $('approve').disabled = $('reject').disabled = $('merge').disabled = !revisions || submitting;
-  $('review-hint').replaceChildren(!revisions ? link('先查看文件变更', `?pr=${number}&tab=files`)
+  $('review-hint').replaceChildren(!revisions ? link('先查看译文变更', `?pr=${number}`)
     : ownPull ? '你可以按 GitHub 的分支规则合并这个 PR。' : '审核将关联你查看的提交版本。');
 }
 
@@ -133,7 +226,7 @@ async function loadDetail() {
   notice('');
   try {
     const [pr, result] = await Promise.all([
-      api(endpoint), api(endpoint + (tab === 'files' ? '/files' : '/conversation')),
+      api(endpoint), api(endpoint + (tab === 'discussion' ? '/conversation' : '/files')),
     ]);
     if (version !== sequence) return;
     prInfo = pr;
@@ -141,7 +234,10 @@ async function loadDetail() {
     $('metadata').replaceChildren(badge(pr.draft && pr.state === 'open' ? 'draft' : pr.state),
       el('span', `@${pr.author ?? 'ghost'} · ${pr.headBranch} → ${pr.baseBranch}`, 'pull-meta'));
     $('files').textContent = `文件变更 (${pr.files})`;
-    if (tab === 'files') {
+    if (tab === 'translations') {
+      await showFileSelector(content, pr, result.files, version);
+      if (version !== sequence) return;
+    } else if (tab === 'files') {
       content.replaceChildren(...result.files.map(file => {
         const card = el('details', null, 'pull-file');
         const summary = el('summary');
@@ -153,12 +249,13 @@ async function loadDetail() {
         else card.addEventListener('toggle', showPatch, { once: true });
         return card;
       }));
-      if (result.head === pr.head) revisions = { head: result.head, base: result.base };
+      if (result.head === pr.head && result.base === pr.base) revisions = { head: result.head, base: result.base };
     } else {
       content.replaceChildren(comment({ author: pr.author, date: pr.createdAt, body: pr.body || '没有说明。' }),
         ...result.messages.map(comment));
     }
     if (result.partial) content.append(link('在 GitHub 查看完整记录 ↗', pr.url));
+    renderCommentAccess();
     renderReview();
   } catch (error) {
     if (version === sequence) content.replaceChildren(el('p', error.message, 'error'));
@@ -173,6 +270,7 @@ async function loadAccountState() {
     account = session.user;
     $('login').hidden = !session.enabled || Boolean(account);
     $('identity').hidden = !account;
+    renderCommentAccess();
     if (!account) return;
     $('identity').textContent = '@' + account.login;
     if (!number) return;
@@ -185,12 +283,17 @@ async function loadAccountState() {
 
 if (number) {
   $('detail').hidden = $('back').hidden = false;
-  $('login').href += '?pr=' + number;
+  $('login').href += '?pr=' + number + (tab === 'discussion' ? '&tab=discussion' : tab === 'files' ? '&tab=diff' : '');
   $('github').href = githubRoot + '/pull/' + number;
-  $('discussion').href = '?pr=' + number;
-  $('files').href = '?pr=' + number + '&tab=files';
+  $('translations').href = '?pr=' + number;
+  $('discussion').href = '?pr=' + number + '&tab=discussion';
+  $('files').href = '?pr=' + number + '&tab=diff';
   $(tab).setAttribute('aria-current', 'page');
   $('refresh').addEventListener('click', loadDetail);
+  $('comment-form').addEventListener('submit', event => {
+    event.preventDefault();
+    postComment(event.currentTarget, $('comment-body'));
+  });
   for (const [id, event, title] of [['approve', 'APPROVE', '批准 PR'],
     ['reject', 'REQUEST_CHANGES', '请求修改'], ['merge', 'MERGE', '合并 PR']]) {
     $(id).addEventListener('click', () => {
@@ -233,6 +336,7 @@ if (number) {
   });
   loadDetail();
 } else {
+  $('login').href += '?view=pulls';
   $('list').hidden = false;
   $('state').addEventListener('change', () => { page = 1; loadList(); });
   $('previous').addEventListener('click', () => { page--; loadList(); });

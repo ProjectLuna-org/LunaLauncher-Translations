@@ -37,11 +37,21 @@
         <a id="github">在 GitHub 查看 ↗</a>
       </div>
       <nav class="pull-tabs" aria-label="PR 详情">
+        <a id="translations">译文变更</a>
         <a id="discussion">讨论</a>
         <a id="files">文件变更</a>
         <button id="refresh">刷新</button>
       </nav>
       <div id="content" aria-live="polite"></div>
+      <section id="comment-box" class="pull-review" hidden>
+        <h2>发表评论</h2>
+        <form id="comment-form">
+          <label for="comment-body">评论</label>
+          <textarea id="comment-body" rows="4" maxlength="10000" required></textarea>
+          <div class="pull-toolbar"><button class="primary">发表评论</button></div>
+          <p class="error" role="alert" hidden></p>
+        </form>
+      </section>
       <section id="review-box" class="pull-review" hidden>
         <h2>审核译文</h2>
         <p id="review-hint"></p>

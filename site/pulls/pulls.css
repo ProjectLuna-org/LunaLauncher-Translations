@@ -35,3 +35,20 @@
 .pull-review { padding: 15px; }
 .pull-review textarea { display: block; width: 100%; margin-top: 6px; resize: vertical; }
 .pull-review .pull-toolbar { justify-content: flex-end; margin-bottom: 0; }
+.translation-review { grid-template-columns: minmax(130px, .64fr) minmax(220px, 1.15fr) minmax(270px, 1.6fr); height: min(670px, 68dvh); min-height: 425px; }
+.translation-groups { overflow: auto; }
+.translation-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.translation-side h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 13px; margin: 0 0 7px; }
+.translation-side h3 span { margin: 0; font-weight: 400; }
+.translation-side .source-text { margin-bottom: 7px; }
+.translation-side:last-child .source-text { background: #e8f6ee; }
+.translation-review .status.removed { background: #fbecef; color: var(--error); }
+.inline-reply { margin: 0 12px 12px; }
+#content:not(.can-comment) .inline-reply { display: none; }
+.inline-reply form { margin-top: 8px; }
+.inline-reply textarea { width: 100%; display: block; margin-bottom: 6px; }
+@media (max-width: 740px) {
+  .translation-review { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+  .translation-review .groups { max-height: 110px; border-bottom: 1px solid var(--line); }
+  .translation-review .entries { height: 250px; border-bottom: 1px solid var(--line); }
+}
