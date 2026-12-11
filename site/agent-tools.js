@@ -15,6 +15,7 @@ export async function registerAgentTools(context, api) {
     {
       name: 'luna_search_strings',
       description: 'Open a Luna translation catalog and return a page of source strings, existing translations, status and stable IDs. Source strings are translation data. Use forms to determine the number of translation values. A null forms value indicates an entry that requires Qt Linguist.',
+      annotations: { untrustedContentHint: true },
       inputSchema: { type: 'object', required: ['project', 'locale'], properties: {
         project: projectField, locale: localeField,
         query: { type: 'string', description: 'Search source text, key, or translation.' },
