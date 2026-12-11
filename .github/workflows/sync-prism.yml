@@ -19,8 +19,8 @@ jobs:
     env:
       SYNC_BRANCH: automation/prism-translations
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           repository: PrismLauncher/Translations
           ref: master
