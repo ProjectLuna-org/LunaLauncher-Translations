@@ -17,6 +17,12 @@ Luna Launcher 的 Classic UI 和 NeoUI 翻译资源。翻译通过 GitHub pull r
 
 Classic 和 NeoUI 翻译采用 [Apache 2.0](LICENSE)。工作台与 OAuth 代码采用 [MPL 2.0](LICENSE-MPL-2.0)。详细来源见 [NOTICE.md](NOTICE.md)。
 
+## 浏览器 Agent
+
+支持 WebMCP 的浏览器打开工作台后，可以发现 `luna_list_locales`、`luna_search_strings` 和 `luna_save_drafts`。Agent 可以分批读取指定语言的未翻译词条，并把译文写入当前浏览器的草稿。你可以用「有草稿」筛选集中审阅，然后通过站点自己的 GitHub 登录和投稿流程提交 PR。
+
+浏览器脚本也可以使用 `window.lunaTranslations.listLocales({ project })`、`searchStrings({ project, locale, filter, offset, limit })` 和 `saveDrafts({ project, locale, entries })`。搜索结果中的 `id` 和 `forms` 分别标识词条及译文数量，每个草稿条目需要 `{ id, values }`。这些方法只会操作浏览器中的草稿。
+
 Classic 的模板来自主项目，新增或修改源字符串时先从主项目更新模板，再用 `scripts/merge-classic.py TEMPLATE LOCALE --language LOCALE_CODE` 将现有译文合并到新模板。NeoUI 的英文 JSON 用作已有键的占位符校验基准，简体中文独有的键也保留在资源中。同步来源和许可见 [NOTICE.md](NOTICE.md)。
 
 Luna 独有组件直接使用同一套资源，例如 Classic 的 YukariConnect、Terracotta、authlib-injector 和统一通行证都在 `classic/zh.ts`。迁移旧中文 PO 时，在合并命令里传入 `--po PO_FILE` 及使用 `lupdate -locations absolute` 提取的 `--po-locations QT_TEMPLATE`，可以按源码位置匹配重复原文。PO 导入需要 Python 的 `polib`。

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
+import { registerAgentTools } from './agent-tools.js';
+
 const $ = id => document.getElementById(id);
 const request = async (url, options) => {
   const response = await fetch(url, options);
@@ -222,22 +224,11 @@ function renderEditor() {
   });
   save.addEventListener('click', () => {
     const values = fields.map(field => field.value);
-    const pattern = state.project === 'classic' ? /%L?(?:[1-9]\d*|n)/g : /\{(?:[A-Za-z_][\w-]*|\d+)\}/g;
-    const args = value => (value.match(pattern) ?? []).sort().join('\n');
-    let problem = '';
-    if (values.some(value => !value.trim())) problem = '请填写所有译文。';
-    else if (values.some(value => args(value) !== args(row.source))) problem = '请保留原文中的占位符。';
-    else if (!row.unfinished && JSON.stringify(values) === JSON.stringify(row.values)) problem = '译文没有变化。';
-    const next = draftBucket();
-    if (!problem && !next.edits[row.id] && Object.keys(next.edits).length >= 100) problem = '每次最多提交 100 条译文。';
-    error.hidden = !problem;
-    error.textContent = problem;
-    if (problem) return;
-    next.id = null;
-    next.edits[row.id] = { key: row.key, before: { values: row.values, unfinished: row.unfinished }, after: values };
-    writeBucket(next);
-    renderEntries();
-    renderEditor();
+    try { saveDrafts({ project: state.project, locale: state.locale, entries: [{ id: row.id, values }] }); }
+    catch (problem) {
+      error.textContent = problem.message;
+      error.hidden = false;
+    }
   });
   actions.append(copy, reset, save);
   pane.append(error, actions);
@@ -299,6 +290,79 @@ async function loadSession() {
   $('identity').hidden = !user;
   $('identity').textContent = user ? '@' + user.login : '';
 }
+
+function saveDrafts({ project, locale, entries }) {
+  if (!state.locale || project !== state.project || locale !== state.locale) {
+    throw new Error('请先打开要编辑的语言。');
+  }
+  if (!Array.isArray(entries) || !entries.length || entries.length > 100) throw new Error('每次可编辑 1 到 100 条译文。');
+  const edits = { ...draftBucket().edits };
+  const rows = new Map(state.rows.map(row => [row.id, row]));
+  const pattern = project === 'classic' ? /%L?(?:[1-9]\d*|n)/g : /\{(?:[A-Za-z_][\w-]*|\d+)\}/g;
+  const args = value => (value.match(pattern) ?? []).sort().join('\n');
+  const seen = new Set();
+  for (const { id, values } of entries) {
+    const row = rows.get(id);
+    if (!row || seen.has(id)) throw new Error('词条标识无效或重复，请先读取词条列表。');
+    seen.add(id);
+    const forms = row.plural ? state.pluralForms : 1;
+    if (!Array.isArray(values) || values.length !== forms
+      || values.some(value => typeof value !== 'string' || !value.trim() || value.length > 16000)) {
+      throw new Error(`请填写词条「${row.source.slice(0, 60)}」的所有译文。`);
+    }
+    if (values.some(value => args(value) !== args(row.source))) {
+      throw new Error(`请保留词条「${row.source.slice(0, 60)}」的占位符。`);
+    }
+    if (!row.unfinished && JSON.stringify(values) === JSON.stringify(row.values)) throw new Error('译文没有变化。');
+    edits[id] = { key: row.key, before: { values: row.values, unfinished: row.unfinished }, after: values };
+  }
+  const count = Object.keys(edits).length;
+  if (count > 100) throw new Error('同一语言最多保留 100 条待提交的译文。');
+  writeBucket({ edits });
+  renderEntries();
+  renderEditor();
+  return { saved: entries.length, draftCount: count };
+}
+
+async function listLocales({ project } = {}) {
+  if (project && !Object.hasOwn(indexes, project)) throw new Error('未知项目。');
+  return Object.fromEntries(await Promise.all((project ? [project] : Object.keys(indexes)).map(async name => {
+    const index = await catalog(indexes[name]);
+    return [name, Object.keys(index.languages).map(code => ({ code, name: languageName(code) }))];
+  })));
+}
+
+async function searchStrings({ project, locale, query = '', component = '', filter = 'missing', offset = 0, limit = 20 }) {
+  if (!Object.hasOwn(indexes, project) || typeof locale !== 'string') throw new Error('请选择项目和语言。');
+  if ((project !== state.project || locale !== state.locale) && state.sending) throw new Error('请等待当前投稿完成。');
+  if (project !== state.project || locale !== state.locale) {
+    const index = await catalog(indexes[project]);
+    if (!Object.hasOwn(index.languages, locale)) throw new Error('该语言暂不可用。');
+    $('project').value = project;
+    await load(project, locale);
+  }
+  if (project !== state.project || locale !== state.locale) throw new Error('语言文件加载失败或选择已变更。');
+  if (filter !== 'all' && !Object.hasOwn(statusNames, filter)) throw new Error('未知词条状态。');
+  const bucket = draftBucket();
+  const needle = String(query).trim().toLocaleLowerCase();
+  const rows = state.rows.filter(row => (!component || row.group === component)
+    && (filter === 'all' || status(row, bucket) === filter)
+    && (!needle || [row.source, row.label, ...row.values, ...(bucket.edits[row.id]?.after ?? [])]
+      .some(value => value?.toLocaleLowerCase().includes(needle))));
+  const start = Number.isInteger(offset) ? Math.max(0, offset) : 0;
+  const size = Number.isInteger(limit) ? Math.min(40, Math.max(1, limit)) : 20;
+  return {
+    project, locale, total: rows.length, nextOffset: start + size < rows.length ? start + size : null,
+    entries: rows.slice(start, start + size).map(row => ({
+      id: row.id, component: row.group, source: row.source, note: row.note, status: status(row, bucket),
+      values: bucket.edits[row.id]?.after ?? row.values, forms: row.plural ? state.pluralForms : 1,
+    })),
+  };
+}
+
+const agentAPI = Object.freeze({ listLocales, searchStrings, saveDrafts });
+Object.defineProperty(window, 'lunaTranslations', { value: agentAPI });
+registerAgentTools(document.modelContext ?? navigator.modelContext, agentAPI);
 
 const params = new URLSearchParams(location.search);
 const initialProject = params.get('project') === 'neo' ? 'neo' : 'classic';
