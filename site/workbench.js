@@ -369,6 +369,9 @@ const initialProject = params.get('project') === 'neo' ? 'neo' : 'classic';
 const authErrors = {
   unavailable: 'GitHub 登录暂未配置。', expired: '登录请求已过期，请重新登录。',
   denied: 'GitHub 授权未完成，提交译文需要公开仓库权限。', failed: 'GitHub 登录失败，请稍后重试。',
+  exchange: '登录站点未能从 GitHub 换取令牌，请重新登录。',
+  identity: '登录站点未能读取 GitHub 账户，请重新登录。',
+  session: '登录站点未能创建会话，请重新登录。',
 };
 if (Object.hasOwn(authErrors, params.get('auth'))) notify(authErrors[params.get('auth')]);
 $('project').value = initialProject;

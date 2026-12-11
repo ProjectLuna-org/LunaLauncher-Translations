@@ -69,6 +69,7 @@ test('OAuth validates state and PKCE, and submits via the user fork with retry s
   let pull;
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     const { pathname, searchParams } = new URL(url);
+    assert.equal(init.redirect, 'manual');
     if (pathname === '/login/oauth/access_token') {
       verifier = init.body.get('code_verifier');
       assert.equal(init.body.get('client_secret'), 'oauth-secret');

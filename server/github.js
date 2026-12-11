@@ -23,7 +23,8 @@ export async function github(token, path, { method = 'GET', body, raw = false, m
       'X-GitHub-Api-Version': '2022-11-28',
     },
     body: body === undefined ? undefined : JSON.stringify(body),
-    redirect: 'error',
+    // Cloudflare Workers supports manual redirects. Reject 3xx below so the token stays on api.github.com.
+    redirect: 'manual',
   });
   if (response.status === 404 && missing) return null;
   if (!response.ok) throw new GitHubError(response.status);

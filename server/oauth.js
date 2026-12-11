@@ -100,23 +100,47 @@ export async function callback(env, request, getIdentity) {
     return redirect('/?auth=expired', clear);
   }
   const code = url.searchParams.get('code');
-  if (!code) return redirect('/?auth=denied', clear);
+  const failed = reason => {
+    const target = new URL(expected.returnTo, env.SITE_ORIGIN);
+    target.searchParams.set('auth', reason);
+    return redirect(target.pathname + target.search, clear);
+  };
+  if (!code) return failed('denied');
+
+  let stage = 'exchange';
   try {
     const response = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'LunaLauncher-Translations' },
       body: new URLSearchParams({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET,
         code, code_verifier: expected.verifier, redirect_uri: callbackURL(env) }),
+      redirect: 'manual',
     });
-    const { access_token: token, scope } = await response.json();
-    if (!response.ok || !token || !scope?.split(/[ ,]+/).some(value => ['public_repo', 'repo'].includes(value))) {
-      return redirect('/?auth=denied', clear);
+    if (!response.headers.get('Content-Type')?.includes('application/json')) {
+      console.warn('GitHub OAuth received non-JSON', response.status,
+        response.headers.get('Location') ? 'redirect' : 'no redirect');
+      return failed('exchange');
     }
+    const { access_token: token, scope, error } = await response.json();
+    if (!response.ok || typeof token !== 'string' || !token) {
+      if (error === 'bad_verification_code') return failed('expired');
+      if (error === 'access_denied') return failed('denied');
+      console.warn('GitHub OAuth exchange rejected', response.status,
+        ['incorrect_client_credentials', 'redirect_uri_mismatch', 'incorrect_code_verifier'].includes(error) ? error : 'other');
+      return failed('exchange');
+    }
+    if (typeof scope !== 'string' || !scope.split(/[ ,]+/).some(value => ['public_repo', 'repo'].includes(value))) return failed('denied');
+
+    stage = 'identity';
     const user = await getIdentity(token);
+    if (typeof user?.login !== 'string' || !Number.isSafeInteger(user.id)) throw new Error('Invalid GitHub user');
+    stage = 'session';
     const value = await seal(env, sessionCookie, { token, user: { login: user.login, id: user.id },
       expiry: Date.now() + sessionAge * 1000 });
     return redirect(expected.returnTo, clear, setCookie(request, sessionCookie, value, sessionAge));
-  } catch {
-    return redirect('/?auth=failed', clear);
+  } catch (error) {
+    console.warn('GitHub OAuth callback failed', stage, Number.isInteger(error.status) ? error.status : error.name);
+    return failed(stage);
   }
 }
