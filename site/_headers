@@ -1,0 +1,7 @@
+/index_v2.json
+  Cache-Control: public, max-age=300
+/neo/*
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/*.class
+  Cache-Control: public, max-age=31536000, immutable

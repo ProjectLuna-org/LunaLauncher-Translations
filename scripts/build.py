@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Validate and build the Classic and NeoUI language packs."""
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+QT_ARGS = re.compile(r"%L?(?:[1-9]\d*|n)")
+VUE_ARGS = re.compile(r"\{(?:[A-Za-z_][\w-]*|\d+)\}")
+
+
+def arguments(pattern, value):
+    return Counter(pattern.findall(value))
+
+
+def qt_messages(tree):
+    messages = {}
+    for context in tree.findall("context"):
+        for message in context.findall("message"):
+            key = (context.findtext("name", ""), message.findtext("source", ""),
+                   message.findtext("comment", ""), message.get("numerus") == "yes")
+            if key in messages:
+                raise ValueError(f"Duplicate Qt message: {key}")
+            messages[key] = message
+    return messages
+
+
+def qt_forms(translation):
+    if translation is None:
+        return []
+    forms = translation.findall("numerusform")
+    return [form.text or "" for form in forms] if forms else [translation.text or ""]
+
+
+def qt_stats(path, template, errors):
+    messages = qt_messages(ET.parse(path))
+    if set(messages) != set(template):
+        errors.append(f"{path.name}: message keys differ from classic/template.ts")
+    translated = fuzzy = 0
+    for key, message in messages.items():
+        translation = message.find("translation")
+        forms = qt_forms(translation)
+        if not any(forms):
+            continue
+        if translation.get("type") == "unfinished":
+            fuzzy += 1
+            continue
+        if translation.get("type") is not None:
+            errors.append(f"{path.name}: invalid translation state for {key}")
+        if bool(translation.findall("numerusform")) != key[3] or not all(forms):
+            errors.append(f"{path.name}: invalid plural forms for {key}")
+        if any(arguments(QT_ARGS, key[1]) != arguments(QT_ARGS, form) for form in forms):
+            errors.append(f"{path.name}: placeholder mismatch for {key}")
+        translated += 1
+    return {"translated": translated, "fuzzy": fuzzy, "untranslated": len(template) - translated - fuzzy}
+
+
+def no_duplicates(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON key {key!r}")
+        obj[key] = value
+    return obj
+
+
+def json_messages(path):
+    def walk(value, keys):
+        if isinstance(value, str) and keys:
+            yield keys, value
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                if not key or key in {"__proto__", "prototype", "constructor"}:
+                    raise ValueError(f"{path.name}: invalid JSON key {key!r}")
+                yield from walk(child, (*keys, key))
+        else:
+            raise ValueError(f"{path.name}: expected a string or object at {keys}")
+
+    return dict(walk(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates), ()))
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    parser.add_argument("--lrelease", default="lrelease")
+    parser.add_argument("--check", action="store_true", help="Validate sources without compiling.")
+    args = parser.parse_args()
+    errors = []
+    template = qt_messages(ET.parse(ROOT / "classic/template.ts"))
+    classic_files = {}
+    for path in sorted((ROOT / "classic").glob("*.ts")):
+        if path.stem == "template":
+            continue
+        if not re.fullmatch(r"[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*", path.stem):
+            errors.append(f"Invalid Qt locale: {path.name}")
+            continue
+        classic_files[path] = qt_stats(path, template, errors)
+
+    neo_paths = sorted((ROOT / "neo").glob("*.json"))
+    reference = {**json_messages(ROOT / "neo/zh-CN.json"), **json_messages(ROOT / "neo/en-US.json")}
+    neo_index = {}
+    for path in neo_paths:
+        if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]+)*", path.stem):
+            errors.append(f"Invalid NeoUI locale: {path.name}")
+            continue
+        messages = json_messages(path)
+        for key, translated in messages.items():
+            if key not in reference:
+                errors.append(f"{path.name}: unknown key {key}")
+            elif translated and arguments(VUE_ARGS, reference[key]) != arguments(VUE_ARGS, translated):
+                errors.append(f"{path.name}: placeholder mismatch at {key}")
+        neo_index[path.stem] = {
+            "file": path.name,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "translated": sum(bool(value.strip()) for value in messages.values()),
+            "total": len(reference),
+        }
+
+    if not classic_files or not template or not reference:
+        errors.append("Missing Classic or NeoUI messages")
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"Validated {len(classic_files)} Classic locales ({len(template)} messages), "
+          f"{len(neo_index)} NeoUI locales ({len(reference)} keys).", flush=True)
+    if args.check:
+        return
+
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    classic_index = {}
+    for path, stats in classic_files.items():
+        qm = output / f"mmc_{path.stem}.qm"
+        subprocess.run([args.lrelease, "-nounfinished", str(path), "-qm", str(qm)], check=True)
+        data = qm.read_bytes()
+        sha1 = hashlib.sha1(data).hexdigest()  # Classic index v2 compatibility.
+        filename = f"{sha1}.class"
+        qm.replace(output / filename)
+        classic_index[path.stem] = {"file": filename, "sha1": sha1, "size": len(data), **stats}
+    write_json(output / "index_v2.json",
+               {"file_type": "MMC-TRANSLATION-INDEX", "version": 2, "languages": classic_index})
+    neo_output = output / "neo"
+    neo_output.mkdir(exist_ok=True)
+    for path in neo_paths:
+        shutil.copyfile(path, neo_output / path.name)
+    write_json(neo_output / "index.json", {"version": 1, "languages": neo_index})
+    for name in ("index.html", "_headers"):
+        shutil.copyfile(ROOT / "site" / name, output / name)
+    for path in ("LICENSE", "NOTICE.md", "classic/Apache-2.0.txt"):
+        shutil.copyfile(ROOT / path, output / Path(path).name)
+
+
+if __name__ == "__main__":
+    main()

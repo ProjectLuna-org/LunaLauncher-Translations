@@ -1,0 +1,43 @@
+name: Translation packs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt Linguist tools
+        run: sudo apt-get update && sudo apt-get install -y qt6-l10n-tools
+      - name: Validate and build packs
+        run: python3 scripts/build.py --lrelease /usr/lib/qt6/bin/lrelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-packs
+          path: dist/
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CLOUDFLARE_PAGES_PROJECT != ''
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: translation-pages-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: translation-packs
+          path: dist/
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: npx --yes wrangler@4.50.0 pages deploy dist --project-name "$PAGES_PROJECT" --branch main

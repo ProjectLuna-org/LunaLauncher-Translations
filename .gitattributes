@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Qt source keys can contain literal spaces at the ends of lines.
+classic/*.ts whitespace=-blank-at-eol
