@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 
+from editor_catalogs import export_catalogs
+
 ROOT = Path(__file__).resolve().parents[1]
 QT_ARGS = re.compile(r"%L?(?:[1-9]\d*|n)")
 QT_LOCALE = re.compile(r"[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*")
@@ -156,10 +158,11 @@ def main():
     for path in neo_paths:
         shutil.copyfile(path, neo_output / path.name)
     write_json(neo_output / "index.json", {"version": 1, "languages": neo_index})
-    for name in ("index.html", "_headers"):
-        shutil.copyfile(ROOT / "site" / name, output / name)
-    for path in ("LICENSE", "NOTICE.md", "classic/Apache-2.0.txt"):
+    shutil.copytree(ROOT / "site", output, dirs_exist_ok=True)
+    export_catalogs(ROOT, output, template, classic_files, neo_index, qt_messages, qt_forms, json_messages)
+    for path in ("LICENSE", "LICENSE-MPL-2.0", "LICENSE-GPL-3.0", "NOTICE.md"):
         shutil.copyfile(ROOT / path, output / Path(path).name)
+    shutil.copyfile(ROOT / "LICENSE", output / "Apache-2.0.txt")
 
 
 if __name__ == "__main__":

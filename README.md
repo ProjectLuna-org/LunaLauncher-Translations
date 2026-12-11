@@ -13,6 +13,10 @@ Luna Launcher 的 Classic UI 和 NeoUI 翻译资源。翻译通过 GitHub pull r
 2. Classic UI 使用 Qt Linguist，保留 `context`、`source`、`comment` 和复数标记，确认完成的译文可去掉 `type="unfinished"`。NeoUI 保留 JSON 键及嵌套结构，新增语言以 `en-US.json` 为参考。两个界面均需保留源文的占位符，例如 `%1`、`%n` 和 `{name}`。
 3. 运行 `python scripts/build.py --check`，然后向本仓库的 `main` 提交 PR。PR 会自动校验并构建语言包。使用 LLM 起草时，请在提交前审阅术语、上下文和变量。
 
+也可以在 Luna 翻译工作台搜索词条、保存草稿并用 GitHub 账户提交 PR。登录使用 GitHub OAuth App 的 `public_repo` 权限。工作台会在投稿人自己的公开 fork 创建分支，并向本仓库提交 PR。草稿存在当前浏览器，提交成功后清除。每次可以提交同一个语言文件的最多 100 条译文。[打开工作台](https://i18n.sirrus.cc/)
+
+Classic 和 NeoUI 翻译采用 [Apache 2.0](LICENSE)。工作台与 OAuth 代码采用 [MPL 2.0](LICENSE-MPL-2.0)。详细来源见 [NOTICE.md](NOTICE.md)。
+
 Classic 的模板来自主项目，新增或修改源字符串时先从主项目更新模板，再用 `scripts/merge-classic.py TEMPLATE LOCALE --language LOCALE_CODE` 将现有译文合并到新模板。NeoUI 的英文 JSON 用作已有键的占位符校验基准，简体中文独有的键也保留在资源中。同步来源和许可见 [NOTICE.md](NOTICE.md)。
 
 Luna 独有组件直接使用同一套资源，例如 Classic 的 YukariConnect、Terracotta、authlib-injector 和统一通行证都在 `classic/zh.ts`。迁移旧中文 PO 时，在合并命令里传入 `--po PO_FILE` 及使用 `lupdate -locations absolute` 提取的 `--po-locations QT_TEMPLATE`，可以按源码位置匹配重复原文。PO 导入需要 Python 的 `polib`。
@@ -27,6 +31,8 @@ Luna 独有组件直接使用同一套资源，例如 Classic 的 YukariConnect�
 
 运行 `python scripts/build.py --lrelease /path/to/lrelease`，需要 Python 3 和 Qt 6 的 `lrelease`。输出位于 `dist/`。仓库的 [GitHub Actions](https://github.com/ProjectLuna-org/LunaLauncher-Translations/actions) 会上传 `translation-packs` 产物。
 
-Cloudflare Pages 使用 Direct Upload。创建生产分支为 `main` 的项目后，在 GitHub 仓库设置 Actions 变量 `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_PAGES_PROJECT`，并设置有该账户 Pages 编辑权限的 `CLOUDFLARE_API_TOKEN` secret。之后每次 `main` 构建通过都会发布到该项目，站点根路径提供 Classic 索引，`/neo/index.json` 提供 NeoUI 索引。
+Cloudflare Pages 使用 Direct Upload，项目生产分支为 `main`。从仓库根目录运行 `npm ci` 和 `npm run deploy -- --branch main` 可以一并上传 `dist/` 和 Pages Functions。在 GitHub 仓库设置 Actions 变量 `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_PAGES_PROJECT`，并设置具有 Pages 编辑权限的 `CLOUDFLARE_API_TOKEN` secret，可启用 `main` 自动发布。站点的 `/index_v2.json` 提供 Classic 索引，`/neo/index.json` 提供 NeoUI 索引。
 
-当前通过 GitHub fork 和 PR 贡献译文。启动器接入站点资源和站内 GitHub OAuth 编辑入口需要后续接入。
+在 GitHub OAuth App 设置中将 Authorization callback URL 设为 `https://i18n.sirrus.cc/api/auth/callback`。`wrangler.toml` 中的 `SITE_ORIGIN` 指定生产域名。通过 Pages 生产环境的变量或 secret 设置 `GITHUB_CLIENT_ID`，通过 secret 设置 `GITHUB_CLIENT_SECRET` 和 `SESSION_KEY`。会话密钥可用 `node -p "require('node:crypto').randomBytes(32).toString('hex')"` 生成。四项都配置后站点会开放登录。OAuth token 由 Pages Functions 使用，存放在服务器密钥加密的 HttpOnly 会话 cookie 中。
+
+本地开发可复制 `.dev.vars.example` 到 `.dev.vars` 后运行 `npm run dev`。构建 `dist/` 后可以浏览和编辑草稿。若需测试真实登录，使用回调指向本地开发源的独立 OAuth App。启动器仍需接入新的语言包地址。

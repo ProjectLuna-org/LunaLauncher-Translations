@@ -1,18 +1,81 @@
 <!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luna Launcher 翻译</title>
-<style>
-  body { margin: 4rem auto; max-width: 42rem; padding: 0 1.25rem; font: 1rem/1.65 system-ui, sans-serif; color-scheme: light dark; }
-</style>
-<main>
-  <h1>Luna Launcher 翻译</h1>
-  <p>在 GitHub 查看词条、提交译文或审阅翻译。</p>
-  <p><a href="https://github.com/ProjectLuna-org/LunaLauncher-Translations">贡献翻译</a></p>
-  <ul>
-    <li><a href="index_v2.json">Classic UI 语言包索引</a></li>
-    <li><a href="neo/index.json">NeoUI 语言包索引</a></li>
-  </ul>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luna Launcher 翻译</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <script type="module" src="/workbench.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◐</span><span>Luna Launcher</span><span class="brand-section">翻译</span></div>
+    <nav aria-label="项目链接">
+      <a href="https://github.com/ProjectLuna-org/LunaLauncher-Translations">GitHub</a>
+      <a id="login" class="button" href="/api/auth/login" hidden>登录 GitHub</a>
+      <span id="identity" hidden></span>
+      <button id="logout" hidden>退出</button>
+    </nav>
+  </header>
+  <main>
+    <section class="workspace-bar" aria-label="翻译选择">
+      <label>项目 <select id="project"><option value="classic">Classic UI</option><option value="neo">NeoUI</option></select></label>
+      <label>语言 <select id="locale" disabled></select></label>
+      <div class="coverage">
+        <progress id="progress" max="1" value="0" aria-label="翻译进度"></progress>
+        <span id="progress-label"></span>
+        <span id="missing-label" class="status missing" hidden></span>
+      </div>
+      <button id="review" class="primary" disabled>提交 PR</button>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="workspace">
+      <aside class="groups" aria-label="组件">
+        <h2>组件 <span>已翻译 / 总数</span></h2>
+        <div id="groups"></div>
+      </aside>
+      <section class="entries" aria-label="词条列表">
+        <div class="filters">
+          <label for="search" class="sr-only">搜索词条</label>
+          <input id="search" type="search" placeholder="搜索原文、译文或键…" autocomplete="off">
+          <label for="filter" class="sr-only">词条状态</label>
+          <select id="filter">
+            <option value="all">全部状态</option>
+            <option value="missing">未翻译</option>
+            <option value="unfinished">待核对</option>
+            <option value="done">已翻译</option>
+            <option value="draft">有草稿</option>
+          </select>
+        </div>
+        <div id="entry-labels" class="entry-labels"><span>原文</span><span>状态</span></div>
+        <div id="entries" class="entry-list" aria-label="搜索结果"></div>
+        <footer class="pagination">
+          <span id="page-label" aria-live="polite"></span>
+          <button id="page-prev" aria-label="上一页">‹</button>
+          <button id="page-next" aria-label="下一页">›</button>
+        </footer>
+      </section>
+      <section id="editor" class="editor" aria-label="编辑词条">
+        <p class="empty">选择一条词条开始翻译。</p>
+      </section>
+    </div>
+    <footer class="site-footer">
+      <a href="/index_v2.json">Classic 语言包</a>
+      <a href="/neo/index.json">NeoUI 语言包</a>
+      <a href="https://github.com/ProjectLuna-org/LunaLauncher-Translations/blob/main/NOTICE.md">许可</a>
+    </footer>
+  </main>
+  <dialog id="submission">
+    <form method="dialog">
+      <h2>提交翻译 PR</h2>
+      <p id="submission-summary"></p>
+      <p id="submission-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel" value="cancel">返回</button>
+        <button id="submit" type="button" class="primary">创建 GitHub PR</button>
+      </div>
+    </form>
+  </dialog>
+</body>
 </html>
