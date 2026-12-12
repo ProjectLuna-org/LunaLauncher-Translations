@@ -757,15 +757,15 @@
         <name>ApiOperationTask</name>
         <message>
             <source>The selected version did not pass validation.</source>
-            <translation type="unfinished" />
+            <translation>所选版本未通过验证。</translation>
         </message>
         <message>
             <source>Waiting for restricted downloads and confirmation</source>
-            <translation type="unfinished" />
+            <translation>等待受限下载及确认</translation>
         </message>
         <message>
             <source>Waiting for input</source>
-            <translation type="unfinished" />
+            <translation>等待输入</translation>
         </message>
     </context>
     <context>
