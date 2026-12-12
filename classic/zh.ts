@@ -53,11 +53,11 @@
         </message>
         <message>
             <source>Modrinth API</source>
-            <translation type="unfinished" />
+            <translation>Modrinth API</translation>
         </message>
         <message>
             <source>CurseForge API</source>
-            <translation type="unfinished" />
+            <translation>CurseForge API</translation>
         </message>
         <message>
             <source>Modrinth Custom API URL</source>
@@ -65,7 +65,7 @@
         </message>
         <message>
             <source>https://api.modrinth.com/v2</source>
-            <translation type="unfinished" />
+            <translation>https://api.modrinth.com/v2</translation>
         </message>
         <message>
             <source>CurseForge Custom API URL</source>
@@ -73,7 +73,7 @@
         </message>
         <message>
             <source>https://api.curseforge.com/v1</source>
-            <translation type="unfinished" />
+            <translation>https://api.curseforge.com/v1</translation>
         </message>
         <message>
             <source>Modrinth CDN Prefix</source>
@@ -85,7 +85,7 @@
         </message>
         <message>
             <source>https://cdn.modrinth.com/</source>
-            <translation type="unfinished" />
+            <translation>https://cdn.modrinth.com/</translation>
         </message>
         <message>
             <source>Base URL that replaces https://cdn.modrinth.com/ in file download links.</source>
@@ -193,7 +193,7 @@
         </message>
         <message>
             <source>BMCLAPI</source>
-            <translation type="unfinished" />
+            <translation>BMCLAPI</translation>
         </message>
         <message>
             <source>Custom</source>
@@ -201,7 +201,7 @@
         </message>
         <message>
             <source>FastMinecraftMirror</source>
-            <translation type="unfinished" />
+            <translation>FastMinecraftMirror</translation>
         </message>
         <message>
             <source>HKMC Mirror (Main)</source>
@@ -209,7 +209,7 @@
         </message>
         <message>
             <source>MCIM</source>
-            <translation type="unfinished" />
+            <translation>MCIM</translation>
         </message>
         <message>
             <source>Embedded browser</source>
@@ -237,7 +237,7 @@
         </message>
         <message>
             <source>aria2</source>
-            <translation type="unfinished" />
+            <translation>aria2</translation>
         </message>
         <message>
             <source>dotNetDownload</source>
