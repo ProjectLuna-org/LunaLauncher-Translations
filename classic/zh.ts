@@ -596,11 +596,11 @@
         </message>
         <message>
             <source>Whether a local UUID/profile/texture snapshot is available for offline authentication.</source>
-            <translation type="unfinished" />
+            <translation>本地 UUID/配置文件/纹理快照是否可用于离线认证。</translation>
         </message>
         <message>
             <source>This developer configuration only allows the DeveloperOnly profile with its default UUID.</source>
-            <translation type="unfinished" />
+            <translation>此开发者配置仅允许使用带有其默认UUID的DeveloperOnly配置文件。</translation>
         </message>
         <message>
             <source>You must add a Microsoft account that owns Minecraft before adding an offline account.</source>
@@ -647,15 +647,15 @@
         </message>
         <message>
             <source>Add &amp;Yggdrasil</source>
-            <translation type="unfinished" />
+            <translation>添加Yggdrasil账户(&amp;Y)</translation>
         </message>
         <message>
             <source>Add &amp;Enhanced Offline</source>
-            <translation type="unfinished" />
+            <translation>添加增强离线账户(&amp;EO)</translation>
         </message>
         <message>
             <source>Add &amp;UnifiedPass</source>
-            <translation type="unfinished" />
+            <translation>添加统一通行证(&amp;UP)</translation>
         </message>
         <message>
             <source>&amp;Refresh</source>
@@ -679,7 +679,7 @@
         </message>
         <message>
             <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h2 style='color: white;'&gt;Welcome!&lt;/h2&gt;&lt;p style='color: white;'&gt;If you're new here, you can select the&lt;/p&gt;&lt;p style='color: white;'&gt;"Add Microsoft"&lt;/p&gt;&lt;p style='color: white;'&gt;button to link your Microsoft account.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h2 style='color: white;'&gt;欢迎！&lt;/h2&gt;&lt;p style='color: white;'&gt;如果你刚来到这里，你可以选择&lt;/p&gt;&lt;p style='color: white;'&gt;"添加微软"&lt;/p&gt;&lt;p style='color: white;'&gt;按钮来关联你的微软账户。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
         <message>
             <source>No Microsoft Authentication client ID was set.</source>
@@ -687,7 +687,7 @@
         </message>
         <message>
             <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h2 style='color: red;'&gt;⚠️ DEVELOPER BUILD - FOR TESTING ONLY&lt;/h2&gt;&lt;p style='color: red;'&gt;&lt;b&gt;You are using a developer version with ownership checks disabled.&lt;/b&gt;&lt;/p&gt;&lt;p style='color: red;'&gt;Please ensure you are a developer and have already purchased the game.&lt;/p&gt;&lt;p style='color: red;'&gt;If you have not purchased Minecraft, please delete this launcher immediately.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h2 style='color: red;'&gt;⚠️ 开发者构建 - 仅用于测试&lt;/h2&gt;&lt;p style='color: red;'&gt;&lt;b&gt;您正在使用带有禁用所有权检查的开发者版本。&lt;/b&gt;&lt;/p&gt;&lt;p style='color: red;'&gt;请确保您是开发者且已购买该游戏。&lt;/p&gt;&lt;p style='color: red;'&gt;如果您尚未购买《Minecraft》，请立即删除此启动器。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
         <message>
             <source>Context menu</source>
@@ -695,11 +695,11 @@
         </message>
         <message>
             <source>Developer Mode Warning</source>
-            <translation type="unfinished" />
+            <translation>开发者模式警告</translation>
         </message>
         <message>
             <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h2 style='color: red;'&gt;⚠️ DEVELOPER MODE&lt;/h2&gt;&lt;p&gt;Normally, you must add a Microsoft account that owns Minecraft before you can add an offline account.&lt;/p&gt;&lt;p&gt;&lt;b&gt;You are about to add an offline account without verification.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;By proceeding, you confirm that:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;You are a developer testing this launcher&lt;/li&gt;&lt;li&gt;You have already purchased a legitimate copy of Minecraft&lt;/li&gt;&lt;li&gt;This build is for testing purposes only&lt;/li&gt;&lt;/ul&gt;&lt;p style='color: red;'&gt;If you have not purchased Minecraft, please cancel and delete this launcher.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&lt;br&gt;&lt;br&gt;Do you wish to proceed?</source>
-            <translation type="unfinished" />
+            <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h2 style='color: red;'&gt;⚠️ 开发者模式&lt;/h2&gt;&lt;p&gt;通常，在添加离线账户之前，你必须先添加一个拥有《Minecraft》的微软账户。&lt;/p&gt;&lt;p&gt;&lt;b&gt;你即将在未进行验证的情况下添加离线账户。&lt;/b&gt;&lt;/p&gt;&lt;p&gt;继续操作即表示你确认：&lt;/li&gt;&lt;ul&gt;&lt;li&gt;你是正在测试此启动器的开发者&lt;/li&gt;&lt;li&gt;你已经购买了正版《Minecraft》副本&lt;/li&gt;&lt;li&gt;本次构建仅用于测试目的&lt;/li&gt;&lt;/ul&gt;&lt;p style='color: red;'&gt;如果你尚未购买《Minecraft》，请取消并删除此启动器。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&lt;br&gt;&lt;br&gt;你是否要继续？</translation>
         </message>
         <message>
             <source>Error</source>
@@ -715,23 +715,23 @@
         </message>
         <message>
             <source>Cannot add Yggdrasil account in developer mode.</source>
-            <translation type="unfinished" />
+            <translation>在开发者模式下无法添加Yggdrasil账户。</translation>
         </message>
         <message>
             <source>You must add a Microsoft account that owns Minecraft before you can add an Yggdrasil account.&lt;br&gt;&lt;br&gt;If you have lost your account you can contact Microsoft for support.</source>
-            <translation type="unfinished" />
+            <translation>在添加Yggdrasil账户之前，必须先添加一个拥有Minecraft的微软账户。&lt;br&gt;&lt;br&gt;如果您丢失了账户，可以联系Microsoft获取支持。</translation>
         </message>
         <message>
             <source>Cannot add enhanced offline account in developer mode.</source>
-            <translation type="unfinished" />
+            <translation>在开发者模式下无法添加增强离线账户。</translation>
         </message>
         <message>
             <source>Cannot add UnifiedPass account in developer mode.</source>
-            <translation type="unfinished" />
+            <translation>无法在开发者模式下添加 UnifiedPass 账户。</translation>
         </message>
         <message>
             <source>You must add a Microsoft account that owns Minecraft before you can add an UnifiedPass account.&lt;br&gt;&lt;br&gt;If you have lost your account you can contact Microsoft for support.</source>
-            <translation type="unfinished" />
+            <translation>在添加统一通行证账户之前，您必须先添加一个拥有 Minecraft 的 微软账户。&lt;br&gt;&lt;br&gt;如果您丢失了账户，可以联系 Microsoft 获取支持。</translation>
         </message>
         <message>
             <source>Remove account?</source>
@@ -1581,11 +1581,11 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>HTTP</source>
-            <translation type="unfinished" />
+            <translation>HTTP</translation>
         </message>
         <message>
             <source>SOCKS5</source>
-            <translation type="unfinished" />
+            <translation>SOCKS5</translation>
         </message>
         <message>
             <source>aria2 proxy type:</source>
@@ -1637,7 +1637,7 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         </message>
         <message>
             <source>aria2</source>
-            <translation type="unfinished" />
+            <translation>aria2</translation>
         </message>
         <message>
             <source>A usable aria2c executable was found.</source>
@@ -1923,78 +1923,78 @@ You may solve this issue by remounting /tmp as 'exec' or setting the java.io.tmp
         <name>AuthlibInjectorDownload</name>
         <message>
             <source>Checking authlib-injector version...</source>
-            <translation type="unfinished" />
+            <translation>正在检查 authlib-injector 版本……</translation>
         </message>
         <message>
             <source>Failed to parse authlib-injector info: %1</source>
-            <translation type="unfinished" />
+            <translation>解析 authlib-injector 信息失败：%1</translation>
         </message>
         <message>
             <source>authlib-injector info missing download_url</source>
-            <translation type="unfinished" />
+            <translation>authlib-injector 信息缺失 download_url</translation>
         </message>
         <message>
             <source>Downloading authlib-injector...</source>
-            <translation type="unfinished" />
+            <translation>正在下载 authlib-injector……</translation>
         </message>
         <message>
             <source>%1 / %2 KB</source>
-            <translation type="unfinished" />
+            <translation>%1 / %2 KB</translation>
         </message>
         <message>
             <source>Failed to download authlib-injector: %1</source>
-            <translation type="unfinished" />
+            <translation>下载 authlib-injector 失败：%1</translation>
         </message>
         <message>
             <source>Failed to open authlib-injector.jar for writing: %1</source>
-            <translation type="unfinished" />
+            <translation>无法打开 authlib-injector.jar 进行写入：%1</translation>
         </message>
     </context>
     <context>
         <name>AuthlibInjectorDownloadTask</name>
         <message>
             <source>Checking authlib-injector version...</source>
-            <translation type="unfinished" />
+            <translation>正在检查 authlib-injector 版本……</translation>
         </message>
         <message>
             <source>Could not download authlib-injector metadata: %1</source>
-            <translation type="unfinished" />
+            <translation>无法下载authlib-injector元数据：%1</translation>
         </message>
         <message>
             <source>Failed to parse authlib-injector info: %1</source>
-            <translation type="unfinished" />
+            <translation>解析 authlib-injector 信息失败：%1</translation>
         </message>
         <message>
             <source>authlib-injector info missing download_url</source>
-            <translation type="unfinished" />
+            <translation>authlib-injector 信息缺失 download_url</translation>
         </message>
         <message>
             <source>authlib-injector metadata must provide an HTTPS download and a SHA-256 checksum.</source>
-            <translation type="unfinished" />
+            <translation>authlib-injector 元数据必须提供 HTTPS下载以及 SHA-256 校验和。</translation>
         </message>
         <message>
             <source>Downloading authlib-injector...</source>
-            <translation type="unfinished" />
+            <translation>正在下载 authlib-injector……</translation>
         </message>
         <message>
             <source>%1 / %2</source>
-            <translation type="unfinished" />
+            <translation>%1 / %2</translation>
         </message>
         <message>
             <source>Failed to download authlib-injector: %1</source>
-            <translation type="unfinished" />
+            <translation>下载 authlib-injector 失败：%1</translation>
         </message>
         <message>
             <source>authlib-injector download failed integrity verification.</source>
-            <translation type="unfinished" />
+            <translation>authlib-injector 下载失败，完整性验证。</translation>
         </message>
         <message>
             <source>Failed to open authlib-injector.jar for writing: %1</source>
-            <translation type="unfinished" />
+            <translation>无法打开 authlib-injector.jar 进行写入：%1</translation>
         </message>
         <message>
             <source>Could not save authlib-injector: %1</source>
-            <translation type="unfinished" />
+            <translation>无法保存 authlib-injector：%1</translation>
         </message>
     </context>
     <context>
@@ -2162,7 +2162,7 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>No compatible Java version was found. Using the configured Java path.</source>
-            <translation type="unfinished" />
+            <translation>未找到兼容的 Java 版本。正在使用配置的 Java 路径。</translation>
         </message>
         <message>
             <source>Your system (%1-%2) is not compatible with automatic Java installation. Using the default Java path.</source>
@@ -2231,7 +2231,7 @@ You may need to manually delete the file at:
         <name>BlockedModsDialog</name>
         <message>
             <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your configured global mods folder and default downloads folder are automatically checked for the downloaded mods and they will be copied to the instance if found.&lt;/p&gt;&lt;p&gt;Optionally, you may drag and drop the downloaded mods onto this dialog or add a folder to watch if you did not download the mods to a default location.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Click 'Open Missing' to open the missing download pages in your selected browser. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;您配置的全局模组文件夹和默认下载文件夹会自动检查已下载的模组，若找到则会被复制到该实例中。&lt;/p&gt;&lt;p&gt;可选地，您可以将已下载的模组拖放到此对话框中，或者如果您没有将模组下载到默认位置，则可以添加文件夹进行监控。&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;点击“打开缺失”以在所选浏览器中打开缺失的下载页面。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
         <message>
             <source>Blocked Mods</source>
@@ -2251,7 +2251,7 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>Waiting for CurseForge download...</source>
-            <translation type="unfinished" />
+            <translation>正在等待CurseForge下载……</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -2263,35 +2263,35 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>The CurseForge download provider failed. Missing pages were opened in your system browser.</source>
-            <translation type="unfinished" />
+            <translation>CurseForge下载提供商失败。系统浏览器中打开了缺失的页面。</translation>
         </message>
         <message>
             <source>Downloading %1 (%2 of %3)</source>
-            <translation type="unfinished" />
+            <translation>正在下载 %1（%3 的 %2）</translation>
         </message>
         <message>
             <source>Downloading %1 (%2 of %3) - %4 - %5/s</source>
-            <translation type="unfinished" />
+            <translation>正在下载 %1（%3 的 %2）- %4 - %5/s</translation>
         </message>
         <message>
             <source>Download stalled: %1 (%2 of %3) - retry in the browser</source>
-            <translation type="unfinished" />
+            <translation>下载停滞：%1（%3中的%2）——在浏览器中重试</translation>
         </message>
         <message>
             <source>Restarting %1 (%2 of %3)...</source>
-            <translation type="unfinished" />
+            <translation>正在重新启动 %1（%3 中的 %2）...</translation>
         </message>
         <message>
             <source>Downloaded %1 (%2 of %3)</source>
-            <translation type="unfinished" />
+            <translation>已下载 %1（%3 的 %2）</translation>
         </message>
         <message>
             <source>Downloads complete - verifying files...</source>
-            <translation type="unfinished" />
+            <translation>下载完成 - 正在验证文件……</translation>
         </message>
         <message>
             <source>A headless-capable CurseForge external tool is required for restricted files.</source>
-            <translation type="unfinished" />
+            <translation>对于受限文件，需要一款具备无头功能的CurseForge外部工具。</translation>
         </message>
         <message>
             <source>Select directory where you downloaded the mods</source>
@@ -2311,7 +2311,7 @@ You may need to manually delete the file at:
         </message>
         <message>
             <source>All mods found</source>
-            <translation type="unfinished" />
+            <translation>所有找到的Mod</translation>
         </message>
         <message>
             <source>Please download the missing mods.</source>
