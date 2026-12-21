@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Validate and build the Classic and NeoUI language packs."""
+"""Validate and build the Classic, NeoUI, and Installer language packs."""
 
 import argparse
 from collections import Counter
@@ -94,6 +94,32 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def collect_json_project(project_dir, label, errors):
+    paths = sorted((ROOT / project_dir).glob("*.json"))
+    reference = {
+        **json_messages(ROOT / f"{project_dir}/zh-CN.json"),
+        **json_messages(ROOT / f"{project_dir}/en-US.json"),
+    }
+    index = {}
+    for path in paths:
+        if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]+)*", path.stem):
+            errors.append(f"Invalid {label} locale: {path.name}")
+            continue
+        messages = json_messages(path)
+        for key, translated in messages.items():
+            if key not in reference:
+                errors.append(f"{project_dir}/{path.name}: unknown key {key}")
+            elif translated and arguments(VUE_ARGS, reference[key]) != arguments(VUE_ARGS, translated):
+                errors.append(f"{project_dir}/{path.name}: placeholder mismatch at {key}")
+        index[path.stem] = {
+            "file": path.name,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "translated": sum(bool(value.strip()) for value in messages.values()),
+            "total": len(reference),
+        }
+    return paths, reference, index
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
@@ -111,32 +137,16 @@ def main():
             continue
         classic_files[path] = qt_stats(path, template, errors)
 
-    neo_paths = sorted((ROOT / "neo").glob("*.json"))
-    reference = {**json_messages(ROOT / "neo/zh-CN.json"), **json_messages(ROOT / "neo/en-US.json")}
-    neo_index = {}
-    for path in neo_paths:
-        if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]+)*", path.stem):
-            errors.append(f"Invalid NeoUI locale: {path.name}")
-            continue
-        messages = json_messages(path)
-        for key, translated in messages.items():
-            if key not in reference:
-                errors.append(f"{path.name}: unknown key {key}")
-            elif translated and arguments(VUE_ARGS, reference[key]) != arguments(VUE_ARGS, translated):
-                errors.append(f"{path.name}: placeholder mismatch at {key}")
-        neo_index[path.stem] = {
-            "file": path.name,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "translated": sum(bool(value.strip()) for value in messages.values()),
-            "total": len(reference),
-        }
+    neo_paths, neo_reference, neo_index = collect_json_project("neo", "NeoUI", errors)
+    installer_paths, installer_reference, installer_index = collect_json_project("installer", "Installer", errors)
 
-    if not classic_files or not template or not reference:
-        errors.append("Missing Classic or NeoUI messages")
+    if not classic_files or not template or not neo_reference or not installer_reference:
+        errors.append("Missing Classic, NeoUI, or Installer messages")
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Validated {len(classic_files)} Classic locales ({len(template)} messages), "
-          f"{len(neo_index)} NeoUI locales ({len(reference)} keys).", flush=True)
+          f"{len(neo_index)} NeoUI locales ({len(neo_reference)} keys), "
+          f"{len(installer_index)} Installer locales ({len(installer_reference)} keys).", flush=True)
     if args.check:
         return
 
@@ -153,13 +163,15 @@ def main():
         classic_index[path.stem] = {"file": filename, "sha1": sha1, "size": len(data), **stats}
     write_json(output / "index_v2.json",
                {"file_type": "MMC-TRANSLATION-INDEX", "version": 2, "languages": classic_index})
-    neo_output = output / "neo"
-    neo_output.mkdir(exist_ok=True)
-    for path in neo_paths:
-        shutil.copyfile(path, neo_output / path.name)
-    write_json(neo_output / "index.json", {"version": 1, "languages": neo_index})
+    for project_dir, paths, index in (("neo", neo_paths, neo_index), ("installer", installer_paths, installer_index)):
+        project_output = output / project_dir
+        project_output.mkdir(exist_ok=True)
+        for path in paths:
+            shutil.copyfile(path, project_output / path.name)
+        write_json(project_output / "index.json", {"version": 1, "languages": index})
     shutil.copytree(ROOT / "site", output, dirs_exist_ok=True)
-    export_catalogs(ROOT, output, template, classic_files, neo_index, qt_messages, qt_forms, json_messages)
+    export_catalogs(ROOT, output, template, classic_files, neo_index, installer_index,
+                    qt_messages, qt_forms, json_messages)
     for path in ("LICENSE", "LICENSE-MPL-2.0", "LICENSE-GPL-3.0", "NOTICE.md"):
         shutil.copyfile(ROOT / path, output / Path(path).name)
     shutil.copyfile(ROOT / "LICENSE", output / "Apache-2.0.txt")

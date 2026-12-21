@@ -82,7 +82,7 @@ export async function login(env, request) {
   const reviewPR = url.searchParams.get('pr');
   const reviewTab = url.searchParams.get('tab');
   const query = new URLSearchParams();
-  if (['classic', 'neo'].includes(project)) query.set('project', project);
+  if (['classic', 'neo', 'installer'].includes(project)) query.set('project', project);
   if (locale && /^[a-zA-Z0-9_@-]{1,30}$/.test(locale)) query.set('locale', locale);
   let returnTo = query.size ? '/?' + query : '/';
   if (/^[1-9][0-9]{0,8}$/.test(reviewPR ?? '')) {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
-import { registerAgentTools } from './agent-tools.js?v=2';
+import { registerAgentTools } from './agent-tools.js?v=3';
 import { draftCloud, markActivity } from './draft-cloud.js?v=5';
-import { applyI18n, getUiLang, mountLanguageSwitcher, t } from './ui-i18n.js?v=1';
+import { applyI18n, getUiLang, mountLanguageSwitcher, t } from './ui-i18n.js?v=2';
 
 const $ = id => document.getElementById(id);
 const request = async (url, options) => {
@@ -20,8 +20,8 @@ const make = (tag, className, content) => {
 };
 const statusKeys = ['missing', 'unfinished', 'done', 'draft', 'pending'];
 const statusName = key => t('status.' + key);
-const projectNames = { classic: 'Classic UI', neo: 'NeoUI' };
-const indexes = { classic: '/index_v2.json', neo: '/neo/index.json' };
+const projectNames = { classic: 'Classic UI', neo: 'NeoUI', installer: 'Installer' };
+const indexes = { classic: '/index_v2.json', neo: '/neo/index.json', installer: '/installer/index.json' };
 const pageSize = 45;
 let displayNames = new Intl.DisplayNames([getUiLang()], { type: 'language', fallback: 'none' });
 const cache = new Map();
@@ -273,7 +273,7 @@ function pendingPreview(row) {
     else body.replaceChildren(make('p', 'empty', message));
   };
   show(row.pendingValues, t('pending.loading'));
-  const file = state.project === 'classic' ? `classic/${state.locale}.ts` : `neo/${state.locale}.json`;
+  const file = state.project === 'classic' ? `classic/${state.locale}.ts` : `${state.project}/${state.locale}.json`;
   const url = `/api/pulls/${row.pendingPR}/translations?` + new URLSearchParams({ file });
   let cached = pendingCatalogs.get(url);
   if (!cached || cached.expires <= Date.now()) {
@@ -389,7 +389,8 @@ async function load(project, locale) {
       }
       const [key, source] = entry;
       const label = key.join('.');
-      return { key, id: JSON.stringify(key), group: key[0], source, note: label, values: [values], unfinished: false, label };
+      const group = key.length === 1 && key[0].includes('.') ? key[0].split('.')[0] : key[0];
+      return { key, id: JSON.stringify(key), group, source, note: label, values: [values], unfinished: false, label };
     });
     Object.assign(state, { locale, rows, pluralForms: translations.pluralForms });
     const selection = new URLSearchParams({ project, locale });
@@ -501,7 +502,8 @@ mountLanguageSwitcher($('ui-lang'), () => {
 });
 
 const params = new URLSearchParams(location.search);
-const initialProject = params.get('project') === 'neo' ? 'neo' : 'classic';
+const requestedProject = params.get('project');
+const initialProject = Object.hasOwn(indexes, requestedProject) ? requestedProject : 'classic';
 const authErrorKeys = ['unavailable', 'expired', 'denied', 'failed', 'exchange', 'identity', 'session'];
 if (authErrorKeys.includes(params.get('auth'))) notify(t('auth.' + params.get('auth')));
 $('project').value = initialProject;

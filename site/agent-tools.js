@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-const projectField = { type: 'string', enum: ['classic', 'neo'], description: 'Launcher UI project.' };
+const projectField = { type: 'string', enum: ['classic', 'neo', 'installer'], description: 'Launcher UI project.' };
 const localeField = { type: 'string', description: 'Exact locale code returned by luna_list_locales.' };
 
 export async function registerAgentTools(context, api) {
@@ -7,7 +7,7 @@ export async function registerAgentTools(context, api) {
   const definitions = [
     {
       name: 'luna_list_locales',
-      description: 'List the available Classic UI or NeoUI translation languages and their locale codes.',
+      description: 'List the available Classic UI, NeoUI, or Installer translation languages and their locale codes.',
       annotations: { readOnlyHint: true },
       inputSchema: { type: 'object', properties: { project: projectField } },
       action: api.listLocales,

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="page.workbenchTitle">Luna Launcher 翻译</title>
   <link rel="stylesheet" href="/workbench.css?v=4">
-  <script type="module" src="/workbench.js?v=7"></script>
+  <script type="module" src="/workbench.js?v=8"></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +22,7 @@
   </header>
   <main>
     <section class="workspace-bar" data-i18n-aria-label="bar.label" aria-label="翻译选择">
-      <label><span data-i18n="bar.project">项目</span> <select id="project"><option value="classic">Classic UI</option><option value="neo">NeoUI</option></select></label>
+      <label><span data-i18n="bar.project">项目</span> <select id="project"><option value="classic">Classic UI</option><option value="neo">NeoUI</option><option value="installer">Installer</option></select></label>
       <label><span data-i18n="bar.locale">语言</span> <select id="locale" disabled></select></label>
       <div class="coverage" role="group" data-i18n-aria-label="bar.coverageLabel" aria-label="翻译进度">
         <span id="coverage-bar" class="coverage-bar" aria-hidden="true"></span>
@@ -70,6 +70,7 @@
     <footer class="site-footer">
       <a href="/index_v2.json" data-i18n="footer.classicPack">Classic 语言包</a>
       <a href="/neo/index.json" data-i18n="footer.neoPack">NeoUI 语言包</a>
+      <a href="/installer/index.json" data-i18n="footer.installerPack">安装器语言包</a>
       <a href="https://github.com/ProjectLuna-org/LunaLauncher-Translations/blob/main/NOTICE.md" data-i18n="footer.license">许可</a>
     </footer>
   </main>

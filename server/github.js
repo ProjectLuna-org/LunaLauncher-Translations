@@ -72,12 +72,14 @@ async function openPr(token, login, branch, title) {
   }
 }
 
+const projectTitles = { classic: 'Classic UI', neo: 'NeoUI', installer: 'Installer' };
+
 export async function submitTranslation(session, submission) {
   const { token, user: { login } } = session;
   const { project, locale, id, edits } = submission;
-  const target = project === 'classic' ? `classic/${locale}.ts` : `neo/${locale}.json`;
+  const target = project === 'classic' ? `classic/${locale}.ts` : `${project}/${locale}.json`;
   const branch = `luna-translation/${project}-${locale}/${id}`;
-  const title = `Translate ${project === 'classic' ? 'Classic UI' : 'NeoUI'} into ${locale}`;
+  const title = `Translate ${projectTitles[project] ?? project} into ${locale}`;
   const baseRef = await github(token, `/repos/${upstream}/git/ref/heads/${main}`);
   const base = baseRef.object.sha;
   const path = `/repos/${upstream}/contents/`;
@@ -86,7 +88,7 @@ export async function submitTranslation(session, submission) {
   const source = await raw(target);
   if (source === null || target === 'classic/template.ts') throw new InputError('该语言文件已移动或删除。', 409);
   const translations = project === 'classic' ? patchClassic(source, edits)
-    : patchNeo(source, (await Promise.all([raw('neo/en-US.json'), raw('neo/zh-CN.json')])).map(JSON.parse), edits);
+    : patchNeo(source, (await Promise.all([raw(`${project}/en-US.json`), raw(`${project}/zh-CN.json`)])).map(JSON.parse), edits);
   if (translations === source) throw new InputError('译文没有变化。');
 
   const fork = await findFork(token, login);

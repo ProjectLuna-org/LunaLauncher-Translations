@@ -10,13 +10,23 @@ def editor_json(path, value):
                     encoding="utf-8", newline="\n")
 
 
-def export_catalogs(root, output, template, classic_stats, neo_stats,
+def export_json_catalog(root, catalogs, project, stats, json_messages):
+    project_dir = catalogs / project
+    project_dir.mkdir(parents=True, exist_ok=True)
+    english = json_messages(root / f"{project}/en-US.json")
+    chinese = json_messages(root / f"{project}/zh-CN.json")
+    reference = {**chinese, **english}
+    editor_json(catalogs / f"{project}.json", list(reference.items()))
+    for locale in stats:
+        values = json_messages(root / f"{project}/{locale}.json")
+        editor_json(project_dir / f"{locale}.json", {"rows": [[values.get(key)] for key in reference]})
+
+
+def export_catalogs(root, output, template, classic_stats, neo_stats, installer_stats,
                     qt_messages, qt_forms, json_messages):
     catalogs = output / "catalogs"
     classic = catalogs / "classic"
-    neo = catalogs / "neo"
     classic.mkdir(parents=True, exist_ok=True)
-    neo.mkdir(parents=True, exist_ok=True)
     keys = list(template)
     editor_json(catalogs / "classic.json", keys)
     for path in classic_stats:
@@ -35,10 +45,5 @@ def export_catalogs(root, output, template, classic_stats, neo_stats,
             "rows": rows,
         })
 
-    english = json_messages(root / "neo/en-US.json")
-    chinese = json_messages(root / "neo/zh-CN.json")
-    reference = {**chinese, **english}
-    editor_json(catalogs / "neo.json", list(reference.items()))
-    for locale in neo_stats:
-        values = json_messages(root / f"neo/{locale}.json")
-        editor_json(neo / f"{locale}.json", {"rows": [[values.get(key)] for key in reference]})
+    export_json_catalog(root, catalogs, "neo", neo_stats, json_messages)
+    export_json_catalog(root, catalogs, "installer", installer_stats, json_messages)

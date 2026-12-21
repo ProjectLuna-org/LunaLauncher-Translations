@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseSubmission, patchClassic, patchNeo } from '../server/catalog.js';
-import { translationDiff } from '../server/translation-diff.js';
+import { parseSubmission, patchClassic, patchNeo, validLanguage } from '../server/catalog.js';
+import { catalogType, translationDiff } from '../server/translation-diff.js';
 import { onRequest } from '../functions/api/[[path]].js';
 
 const site = 'https://translations.example.com';
@@ -325,4 +325,25 @@ test('translation diffs align nested NeoUI keys and keep Qt review state and plu
   assert.equal(row.previous.unfinished, true);
   assert.equal(row.proposed.unfinished, false);
   assert.deepEqual(row.proposed.values, ['%n file', '%n files']);
+});
+
+test('Installer project supports flat dotted keys, placeholders, and PR diffs', () => {
+  assert.equal(validLanguage('installer', 'ru-RU'), true);
+  assert.equal(validLanguage('installer', 'zh-CN'), true);
+  assert.equal(catalogType('installer/ru-RU.json'), 'installer');
+  const edit = {
+    key: ['progress.installed'],
+    before: { values: [null], unfinished: false },
+    after: ['Установлено файлов: {count}.'],
+  };
+  parseSubmission({ project: 'installer', locale: 'ru-RU', id, edits: [edit] });
+  const ref = { 'progress.installed': 'Installed {count} files.' };
+  const patched = patchNeo('{}\n', [ref], [edit]);
+  assert.equal(JSON.parse(patched)['progress.installed'], 'Установлено файлов: {count}.');
+  assert.throws(() => patchNeo('{}\n', [ref], [{ ...edit, after: ['Установлено файлов.'] }]), { status: 422 });
+  const diff = translationDiff('installer', '{}', patched, [JSON.stringify(ref)]);
+  assert.equal(diff.length, 1);
+  assert.equal(diff[0].group, 'progress');
+  assert.equal(diff[0].source, 'Installed {count} files.');
+  assert.deepEqual(diff[0].proposed.values, ['Установлено файлов: {count}.']);
 });

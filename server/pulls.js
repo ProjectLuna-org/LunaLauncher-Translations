@@ -97,7 +97,7 @@ export async function pullFiles(number, token) {
 
 export async function pullTranslations(number, token, file) {
   const type = catalogType(file ?? '');
-  if (!type) throw new InputError('请选择 Classic 或 NeoUI 的语言文件。', 400);
+  if (!type) throw new InputError('请选择 Classic、NeoUI 或 Installer 的语言文件。', 400);
   const { head, base, files } = await pullFiles(number, token);
   const change = files.find(item => item.name === file);
   if (!change) throw new InputError('该文件不在这个 PR 的变更中。', 404);
@@ -120,9 +120,9 @@ export async function pullTranslations(number, token, file) {
   const [before, after, ...references] = await Promise.all([
     change.status === 'added' ? null : read(oldPath, start),
     change.status === 'removed' ? null : read(file, head),
-    ...(type === 'neo' ? [
-      read('neo/zh-CN.json', start), read('neo/zh-CN.json', head),
-      read('neo/en-US.json', start), read('neo/en-US.json', head),
+    ...(type === 'neo' || type === 'installer' ? [
+      read(`${type}/zh-CN.json`, start), read(`${type}/zh-CN.json`, head),
+      read(`${type}/en-US.json`, start), read(`${type}/en-US.json`, head),
     ] : []),
   ]);
   if ((change.status !== 'added' && before === null) || (change.status !== 'removed' && after === null)) {
@@ -190,7 +190,7 @@ export async function editPullTranslations(session, number, payload) {
   const raw = name => github(token, `${root}/contents/${encodeURI(name)}?ref=${head}`, { raw: true });
   const source = await raw(file);
   const result = project === 'classic' ? patchClassic(source, edits)
-    : patchNeo(source, (await Promise.all([raw('neo/en-US.json'), raw('neo/zh-CN.json')])).map(JSON.parse), edits);
+    : patchNeo(source, (await Promise.all([raw(`${project}/en-US.json`), raw(`${project}/zh-CN.json`)])).map(JSON.parse), edits);
   if (source === result) throw new InputError('译文没有变化。', 422);
   const original = await github(token, `${root}/git/commits/${head}`);
   try {

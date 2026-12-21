@@ -14,7 +14,7 @@ export class InputError extends Error {
 
 export function validLanguage(project, locale) {
   const language = project === 'classic' ? /^[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*$/ : /^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/;
-  return ['classic', 'neo'].includes(project) && typeof locale === 'string' && locale.length <= 30
+  return ['classic', 'neo', 'installer'].includes(project) && typeof locale === 'string' && locale.length <= 30
     && language.test(locale) && !(project === 'classic' && locale === 'template');
 }
 
@@ -141,7 +141,7 @@ export function patchNeo(source, references, edits) {
     if (typeof original !== 'string' || (existing !== undefined && typeof existing !== 'string')) {
       throw new InputError('该词条在 GitHub 上已移动或删除。', 409);
     }
-    if (edit.after.length !== 1) throw new InputError('NeoUI 词条只能提交一个译文。');
+    if (edit.after.length !== 1) throw new InputError('JSON 词条只能提交一个译文。');
     checkEdit(edit, [existing ?? null], false, original, vueArgs);
     let node = data;
     for (const part of edit.key.slice(0, -1)) {

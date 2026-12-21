@@ -95,6 +95,7 @@ export const MESSAGES = {
     // Footer & submission dialog
     'footer.classicPack': 'Classic 语言包',
     'footer.neoPack': 'NeoUI 语言包',
+    'footer.installerPack': '安装器语言包',
     'footer.license': '许可',
     'dialog.submitTitle': '提交翻译 PR',
     'dialog.submitSummary': '{project} · {language} · {count} 条译文。将使用 @{user} 的 fork 创建 PR。',
@@ -300,6 +301,7 @@ export const MESSAGES = {
 
     'footer.classicPack': 'Classic Language Packs',
     'footer.neoPack': 'NeoUI Language Packs',
+    'footer.installerPack': 'Installer Language Packs',
     'footer.license': 'License',
     'dialog.submitTitle': 'Submit Translation PR',
     'dialog.submitSummary': '{project} · {language} · {count} edits. A PR will be created from @{user}\'s fork.',
@@ -502,6 +504,7 @@ export const MESSAGES = {
 
     'footer.classicPack': 'Языковые пакеты Classic',
     'footer.neoPack': 'Языковые пакеты NeoUI',
+    'footer.installerPack': 'Языковые пакеты Installer',
     'footer.license': 'Лицензия',
     'dialog.submitTitle': 'Отправить PR с переводом',
     'dialog.submitSummary': '{project} · {language} · {count} правок. PR будет создан из форка @{user}.',
@@ -704,6 +707,7 @@ export const MESSAGES = {
 
     'footer.classicPack': 'Classic 言語パック',
     'footer.neoPack': 'NeoUI 言語パック',
+    'footer.installerPack': 'インストーラー言語パック',
     'footer.license': 'ライセンス',
     'dialog.submitTitle': '翻訳 PR を提出',
     'dialog.submitSummary': '{project} · {language} · {count} 件の訳文。@{user} のフォークから PR を作成します。',

@@ -4,6 +4,7 @@ import { qtCatalog } from './catalog.js';
 export function catalogType(path) {
   if (/^classic\/(?:template|[a-z]{2,3}(?:[_@][A-Za-z0-9]+)*)\.ts$/.test(path)) return 'classic';
   if (/^neo\/[a-z]{2,3}(?:-[A-Za-z0-9]+)*\.json$/.test(path)) return 'neo';
+  if (/^installer\/[a-z]{2,3}(?:-[A-Za-z0-9]+)*\.json$/.test(path)) return 'installer';
   return null;
 }
 
@@ -20,7 +21,8 @@ export function neoRows(text) {
   const rows = new Map();
   function walk(node, path) {
     if (typeof node === 'string' && path.length) {
-      rows.set(JSON.stringify(path), { group: path[0], note: path.join('.'), values: [node] });
+      const group = path.length === 1 && path[0].includes('.') ? path[0].split('.')[0] : path[0];
+      rows.set(JSON.stringify(path), { group, note: path.join('.'), values: [node] });
     } else if (node && typeof node === 'object' && !Array.isArray(node)) {
       for (const [key, value] of Object.entries(node)) walk(value, [...path, key]);
     } else {

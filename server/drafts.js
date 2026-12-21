@@ -89,7 +89,7 @@ async function mergedValues(requestURL, project, locale, latest, keys) {
   const cache = globalThis.caches?.default;
   const cached = await cache?.match(url.href);
   if (cached) return cached.json();
-  const file = project === 'classic' ? `classic/${locale}.ts` : `neo/${locale}.json`;
+  const file = project === 'classic' ? `classic/${locale}.ts` : `${project}/${locale}.json`;
   // Read the current default branch so a later correction wins over the archived submission.
   const source = `https://raw.githubusercontent.com/${upstream}/main/${file}?merged=${latest.merge_sha}`;
   let response = await fetch(source, { redirect: 'manual' });
