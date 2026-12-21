@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MESSAGES, UI_LANGS, normalizeUiLang, setUiLang, t } from '../site/ui-i18n.js';
+import { draftCloud } from '../site/draft-cloud.js';
 
 function placeholders(text) {
   return [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
@@ -46,4 +47,35 @@ test('t interpolates placeholders across languages', () => {
   assert.equal(t('bar.reviewCount', { count: 3 }), 'Submit PR (3)');
   setUiLang('zh-CN');
   assert.equal(t('bar.reviewCount', { count: 3 }), '提交 PR (3)');
+});
+
+test('draftCloud preserves and syncs guest drafts on login even when account has an existing revision', async () => {
+  const storage = new Map();
+  globalThis.localStorage = {
+    getItem: key => (storage.has(key) ? storage.get(key) : null),
+    setItem: (key, value) => storage.set(key, String(value)),
+    removeItem: key => storage.delete(key),
+  };
+  const guestEdit = { key: ['menu', 'welcome'], before: { values: ['Hi'], unfinished: false }, after: ['Привет'] };
+  const posted = [];
+  const cloud = draftCloud(
+    async () => ({
+      drafts: [{ project: 'neo', locale: 'ru-RU', revision: 3, edits: [] }],
+      submissions: [],
+    }),
+    async (url, body) => {
+      posted.push({ url, body });
+      return { revision: 4 };
+    },
+    () => {},
+  );
+  cloud.write('neo', 'ru-RU', { edits: { '["menu","welcome"]': guestEdit } });
+  await cloud.useAccount({ id: 99, login: 'tester' });
+  await cloud.beforeSubmit('neo', 'ru-RU');
+  const bucket = cloud.bucket('neo/ru-RU');
+  assert.ok(bucket && Object.hasOwn(bucket.edits, '["menu","welcome"]'));
+  assert.equal(posted.length, 1);
+  assert.equal(posted[0].body.revision, 3);
+  assert.equal(posted[0].body.edits.length, 1);
+  assert.equal(storage.get('luna-translations-drafts-v1'), undefined);
 });

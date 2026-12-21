@@ -69,18 +69,32 @@ export function draftCloud(request, post, onChange) {
           if (submitted && !drafts[key].unsynced) delete drafts[key];
         }
       }
+      const mergedKeys = [];
       for (const [key, bucket] of Object.entries(fromGuest)) {
-        // Any cloud row, including an emptied one, means this account already managed this bucket.
-        if (!drafts[key] && !revisions[key] && Object.keys(bucket.edits).length) {
-          drafts[key] = { ...bucket, unsynced: true };
+        const guestEdits = bucket?.edits && typeof bucket.edits === 'object' ? bucket.edits : {};
+        const guestIds = Object.keys(guestEdits);
+        if (!guestIds.length) continue;
+        const merged = drafts[key]?.edits && typeof drafts[key].edits === 'object' ? { ...drafts[key].edits } : {};
+        for (const editId of guestIds) {
+          if (Object.keys(merged).length >= 100 && !Object.hasOwn(merged, editId)) break;
+          merged[editId] = guestEdits[editId];
         }
+        drafts[key] = { ...(drafts[key] ?? {}), edits: merged, unsynced: true };
+        mergedKeys.push(key);
+      }
+      if (mergedKeys.length) {
+        const remainingGuest = { ...fromGuest };
+        for (const key of mergedKeys) delete remainingGuest[key];
+        try {
+          if (Object.keys(remainingGuest).length) localStorage.setItem(localKey, JSON.stringify(remainingGuest));
+          else localStorage.removeItem(localKey);
+        } catch {}
       }
       persist();
       onChange();
       for (const [key, bucket] of Object.entries(drafts)) {
         if (bucket.unsynced && !writes.has(key)) {
           const [project, locale] = key.split('/');
-          if (revisions[key]) continue;
           queue(project, locale, Object.values(bucket.edits)).then(() => {
             if (drafts[key] === bucket) { delete bucket.unsynced; persist(); }
           }).catch(() => {});

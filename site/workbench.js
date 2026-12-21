@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import { registerAgentTools } from './agent-tools.js?v=2';
-import { draftCloud, markActivity } from './draft-cloud.js?v=4';
+import { draftCloud, markActivity } from './draft-cloud.js?v=5';
 import { applyI18n, getUiLang, mountLanguageSwitcher, t } from './ui-i18n.js?v=1';
 
 const $ = id => document.getElementById(id);
