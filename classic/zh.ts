@@ -241,7 +241,7 @@
         </message>
         <message>
             <source>dotNetDownload</source>
-            <translation type="unfinished" />
+            <translation>dotNetDownload</translation>
         </message>
         <message>
             <source>PCL.Download library was not built or is unavailable: %1</source>
@@ -285,27 +285,27 @@
         </message>
         <message>
             <source>Java</source>
-            <translation type="unfinished" />
+            <translation>Java</translation>
         </message>
         <message>
             <source>Modrinth</source>
-            <translation type="unfinished" />
+            <translation>Modrinth</translation>
         </message>
         <message>
             <source>Forge</source>
-            <translation type="unfinished" />
+            <translation>Forge</translation>
         </message>
         <message>
             <source>Fabric</source>
-            <translation type="unfinished" />
+            <translation>Fabric</translation>
         </message>
         <message>
             <source>Quilt</source>
-            <translation type="unfinished" />
+            <translation>Quilt</translation>
         </message>
         <message>
             <source>Authlib</source>
-            <translation type="unfinished" />
+            <translation>Authlib</translation>
         </message>
         <message>
             <source>Order</source>
@@ -321,11 +321,11 @@
         </message>
         <message>
             <source>↑</source>
-            <translation type="unfinished" />
+            <translation>↑</translation>
         </message>
         <message>
             <source>↓</source>
-            <translation type="unfinished" />
+            <translation>↓</translation>
         </message>
         <message>
             <source>BMCLAPI (auto)</source>
@@ -527,7 +527,7 @@
         <message>
             <source>Yggdrasil</source>
             <comment>Account type</comment>
-            <translation type="unfinished" />
+            <translation>Yggdrasil</translation>
         </message>
         <message>
             <source>UnifiedPass</source>
@@ -546,17 +546,17 @@
         <message>
             <source>Cached</source>
             <comment>Account cache status</comment>
-            <translation type="unfinished" />
+            <translation>已缓存</translation>
         </message>
         <message>
             <source>Not cached</source>
             <comment>Account cache status</comment>
-            <translation type="unfinished" />
+            <translation>未缓存</translation>
         </message>
         <message>
             <source>Checking…</source>
             <comment>Account cache status</comment>
-            <translation type="unfinished" />
+            <translation>验证中...</translation>
         </message>
         <message>
             <source>Username</source>
@@ -576,7 +576,7 @@
         </message>
         <message>
             <source>Cache</source>
-            <translation type="unfinished" />
+            <translation>缓存</translation>
         </message>
         <message>
             <source>Minecraft username associated with the account.</source>
@@ -588,7 +588,7 @@
         </message>
         <message>
             <source>Source of the account (e.g., Microsoft, skin server name)</source>
-            <translation type="unfinished" />
+            <translation>账户来源 （例如Microsoft，你的皮肤服务器名字）</translation>
         </message>
         <message>
             <source>Current status of the account.</source>
@@ -604,19 +604,19 @@
         </message>
         <message>
             <source>You must add a Microsoft account that owns Minecraft before adding an offline account.</source>
-            <translation type="unfinished" />
+            <translation>在添加离线账户前，你必须添加一个拥有minecraft的微软账户</translation>
         </message>
         <message>
             <source>A username is required.</source>
-            <translation type="unfinished" />
+            <translation>用户名不能为空</translation>
         </message>
         <message>
             <source>A valid custom offline UUID is required.</source>
-            <translation type="unfinished" />
+            <translation>需要有效的自定义离线UUID</translation>
         </message>
         <message>
             <source>Unsupported offline UUID mode.</source>
-            <translation type="unfinished" />
+            <translation>不支持离线 UUID 模式</translation>
         </message>
     </context>
     <context>
