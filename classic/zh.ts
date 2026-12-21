@@ -15583,76 +15583,76 @@ Currently installed version: %1</source>
         <name>ServerConsolePage</name>
         <message>
             <source>Clear</source>
-            <translation type="unfinished" />
+            <translation>清除</translation>
         </message>
         <message>
             <source>Console</source>
-            <translation type="unfinished" />
+            <translation>控制台</translation>
         </message>
     </context>
     <context>
         <name>ServerEntryWidget</name>
         <message>
             <source>-</source>
-            <translation type="unfinished" />
+            <translation>-</translation>
         </message>
         <message>
             <source>99999 players</source>
-            <translation type="unfinished" />
+            <translation>99999 玩家</translation>
         </message>
         <message>
             <source>Pinging...</source>
-            <translation type="unfinished" />
+            <translation>Pinging...</translation>
         </message>
         <message>
             <source>%1 players</source>
-            <translation type="unfinished" />
+            <translation>%1 玩家</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished" />
+            <translation>离线</translation>
         </message>
         <message>
             <source>Offline: %1</source>
-            <translation type="unfinished" />
+            <translation>离线: %1</translation>
         </message>
         <message>
             <source>Refresh</source>
-            <translation type="unfinished" />
+            <translation>刷新</translation>
         </message>
     </context>
     <context>
         <name>ServerEulaPage</name>
         <message>
             <source>By changing the setting below to TRUE you are indicating your agreement to Mojang's EULA (https://aka.ms/MinecraftEULA).</source>
-            <translation type="unfinished" />
+            <translation>将下方设置改为TRUE，即表示您同意Mojang的EULA（https://aka.ms/MinecraftEULA）。</translation>
         </message>
         <message>
             <source>I agree to the Minecraft End User License Agreement</source>
-            <translation type="unfinished" />
+            <translation>我同意 《Minecraft最终用户许可协议》</translation>
         </message>
         <message>
             <source>EULA file content:</source>
-            <translation type="unfinished" />
+            <translation>EULA文件内容：</translation>
         </message>
         <message>
             <source>EULA</source>
-            <translation type="unfinished" />
+            <translation>EULA</translation>
         </message>
         <message>
             <source>Error</source>
-            <translation type="unfinished" />
+            <translation>错误</translation>
         </message>
         <message>
             <source>Failed to save eula.txt</source>
-            <translation type="unfinished" />
+            <translation>保存 eula.txt 失败</translation>
         </message>
     </context>
     <context>
         <name>ServerJavaPage</name>
         <message>
             <source>Java</source>
-            <translation type="unfinished" />
+            <translation>Java</translation>
         </message>
     </context>
     <context>
@@ -15660,105 +15660,108 @@ Currently installed version: %1</source>
         <message>
             <source>Configure the mod loader types and Minecraft version for this server instance.
 This information will be used when downloading mods from online platforms.</source>
-            <translation type="unfinished" />
+            <translation>配置服务端实例的mod加载器类型和游戏版本。
+这些信息将在从在线平台下载mod时使用。</translation>
         </message>
         <message>
             <source>e.g., 1.20.1</source>
-            <translation type="unfinished" />
+            <translation>例如. 1.20.1</translation>
         </message>
         <message>
             <source>Minecraft Version:</source>
-            <translation type="unfinished" />
+            <translation>Minecraft 版本：</translation>
         </message>
         <message>
             <source>Mod Loaders</source>
-            <translation type="unfinished" />
+            <translation>Mod加载器</translation>
         </message>
         <message>
             <source>NeoForge</source>
-            <translation type="unfinished" />
+            <translation>NeoForge</translation>
         </message>
         <message>
             <source>Forge</source>
-            <translation type="unfinished" />
+            <translation>Forge</translation>
         </message>
         <message>
             <source>Fabric</source>
-            <translation type="unfinished" />
+            <translation>Fabric</translation>
         </message>
         <message>
             <source>Quilt</source>
-            <translation type="unfinished" />
+            <translation>Quilt</translation>
         </message>
         <message>
             <source>Plugin Loaders (For Future Plugin Downloads)</source>
-            <translation type="unfinished" />
+            <translation>插件加载器（为了未来的插件下载）</translation>
         </message>
         <message>
             <source>Paper</source>
-            <translation type="unfinished" />
+            <translation>Paper</translation>
         </message>
         <message>
             <source>Spigot</source>
-            <translation type="unfinished" />
+            <translation>Spigot</translation>
         </message>
         <message>
             <source>Bukkit</source>
-            <translation type="unfinished" />
+            <translation>Bukkit</translation>
         </message>
         <message>
             <source>Purpur</source>
-            <translation type="unfinished" />
+            <translation>Purpur</translation>
         </message>
         <message>
             <source>Sponge</source>
-            <translation type="unfinished" />
+            <translation>Sponge</translation>
         </message>
         <message>
             <source>Velocity (Proxy)</source>
-            <translation type="unfinished" />
+            <translation>Velocity (Proxy)</translation>
         </message>
         <message>
             <source>Waterfall (Proxy)</source>
-            <translation type="unfinished" />
+            <translation>Waterfall (Proxy)</translation>
         </message>
         <message>
             <source>BungeeCord (Proxy)</source>
-            <translation type="unfinished" />
+            <translation>BungeeCord (Proxy)</translation>
         </message>
         <message>
             <source>Configuration Summary</source>
-            <translation type="unfinished" />
+            <translation>配置摘要</translation>
         </message>
         <message>
             <source>Mod Loader</source>
-            <translation type="unfinished" />
+            <translation>Mod加载器</translation>
         </message>
         <message>
             <source>(not set)</source>
-            <translation type="unfinished" />
+            <translation>(未设置)</translation>
         </message>
         <message>
             <source>Minecraft Version: %1</source>
-            <translation type="unfinished" />
+            <translation>Minecraft 版本: %1</translation>
         </message>
         <message>
             <source>✓ Mod Loaders: %1</source>
-            <translation type="unfinished" />
+            <translation>✓ Mod 加载器: %1</translation>
         </message>
         <message>
             <source>⚠ No mod loaders selected</source>
-            <translation type="unfinished" />
+            <translation>⚠ 没有被选择的mod加载器</translation>
         </message>
         <message>
             <source>✓ Plugin Loaders: %1 (for future plugin downloads)</source>
-            <translation type="unfinished" />
+            <translation>✓ 插件加载器: %1 (为了未来的插件下载)</translation>
         </message>
         <message>
             <source>
 
 ⚠ You should select at least one mod loader or plugin loader to enable downloading content.</source>
-            <translation type="unfinished" />
+            <translation>
+
+⚠ 您至少需要选择一个模组加载器或插件加载器来启用下载内容。</translation>
         </message>
     </context>
     <context>
@@ -20206,7 +20209,7 @@ Please set up your account according to %1.</source>
         </message>
         <message>
             <source>%1 / %2 MB</source>
-            <translation type="unfinished" />
+            <translation>%1 / %2 MB</translation>
         </message>
         <message>
             <source>Failed to download YukariConnect: %1</source>
