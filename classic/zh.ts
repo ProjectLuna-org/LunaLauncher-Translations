@@ -532,7 +532,7 @@
         <message>
             <source>UnifiedPass</source>
             <comment>Account type</comment>
-            <translation type="unfinished" />
+            <translation>统一通行证</translation>
         </message>
         <message>
             <source>Unknown</source>
